@@ -1,8 +1,8 @@
 ---
 title: 砍掉 diffTree：服务端驱动的 UI，怎么只重渲染脏的那块
 subtitle: cjxt 把「比较两棵树」换成了「记住谁脏了」
-date: 2026-11-29 09:00:00
-lastmod: 2026-11-29 09:00:00
+date: 2026-11-30 10:00:00
+lastmod: 2026-11-30 10:00:00
 slug: cjxt-no-virtual-dom
 categories:
 - 软件
@@ -12,7 +12,7 @@ tags:
 - Web
 - UI框架
 ---
-> 这篇讲实现细节，如果只想先知道 cjxt 是干什么的，看 [入门篇](https://ystyle.top/2026/11/29/cjxt-getting-started/)。
+> 这篇讲实现细节，如果只想先知道 cjxt 是干什么的，看 [入门篇](https://ystyle.top/2026/11/30/cjxt-getting-started/)。
 
 
 cjxt 是一个仓颉写的服务端驱动 UI 框架：界面跑在浏览器里，组件树跑在服务端，交互靠 WebSocket 往返。规模 243 个文件、37065 行，中心仓最新 1.5.2。

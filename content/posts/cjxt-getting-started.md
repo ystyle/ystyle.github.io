@@ -1,8 +1,8 @@
 ---
 title: 一份仓颉代码写完前后端：cjxt 入门
 subtitle: 浏览器只负责画和报事件，判断全在服务端
-date: 2026-11-29 08:00:00
-lastmod: 2026-11-29 08:00:00
+date: 2026-11-30 09:00:00
+lastmod: 2026-11-30 09:00:00
 slug: cjxt-getting-started
 categories:
 - 软件
@@ -155,5 +155,5 @@ cjxt 里这四步合成了「写一个组件，改它的 Signal」。前面那�
 
 这个框架有意思的部分在实现里：它**没有虚拟 DOM**，靠 Signal 记账只重渲脏组件；还有一轮安全测试修出来的五类问题。两件事各写了一篇：
 
-- [砍掉 diffTree：服务端驱动的 UI，怎么只重渲染脏的那块](https://ystyle.top/2026/11/29/cjxt-no-virtual-dom/)
+- [砍掉 diffTree：服务端驱动的 UI，怎么只重渲染脏的那块](https://ystyle.top/2026/11/30/cjxt-no-virtual-dom/)
 - [一轮安全测试，一个 UI 框架补了五个洞](https://ystyle.top/2026/11/30/cjxt-security-round/)

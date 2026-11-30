@@ -1,7 +1,7 @@
 ---
 title: 一轮安全测试，一个 UI 框架补了五个洞
 subtitle: 测试全过、示例站正常，不代表没被打穿的入口
-date: 2026-11-30 09:00:00
+date: 2026-11-30 11:00:00
 lastmod: 2026-11-30 09:00:00
 slug: cjxt-security-round
 categories:
@@ -12,7 +12,7 @@ tags:
 - 安全
 - Web
 ---
-> 这篇讲实现细节，如果只想先知道 cjxt 是干什么的，看 [入门篇](https://ystyle.top/2026/11/29/cjxt-getting-started/)。
+> 这篇讲实现细节，如果只想先知道 cjxt 是干什么的，看 [入门篇](https://ystyle.top/2026/11/30/cjxt-getting-started/)。
 
 
 cjxt 的测试在改之前是全过的。示例站构建正常，文档站也正常，日常用它写的几个站都跑得好好的。
