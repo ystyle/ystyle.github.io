@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Mon, 30 Nov 2026 10:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>把 Element Plus 搬进服务端驱动 UI：67 个组件，四样搬不动</title>
+				<link>https://ystyle.top/2026/11/30/cjxt-component-library/</link>
+				<pubDate>Mon, 30 Nov 2026 12:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/11/30/cjxt-component-library/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://ystyle.top/2026/11/30/cjxt-getting-started/&#34;&gt;cjxt&lt;/a&gt;&#xA; 的组件库比框架本身还大：&lt;code&gt;src/components/&lt;/code&gt; 下 67 个文件，示例站的组件目录列了 &lt;strong&gt;77 项、分 8 组&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;它没有自己发明一套设计语言，而是&lt;strong&gt;照着 Element Plus 做&lt;/strong&gt;——Props 名字、事件、样式变量都对齐 EP。这么做的好处很直接：会 Vue 的人不用重新学一遍组件怎么用。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>一轮安全测试，一个 UI 框架补了五个洞</title>
 				<link>https://ystyle.top/2026/11/30/cjxt-security-round/</link>
@@ -145,13 +152,6 @@
 				<pubDate>Thu, 22 Oct 2026 10:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/2026/10/22/sunku-cj-embedded-redis/</guid>
 				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;sunku-cj 介绍&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;API 可以一模一样，架构位置不能&lt;/em&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;sunku-cj 是仓颉生态里的「Redis 兼容本地 KV 数据库」，架在 &lt;a href=&#34;https://ystyle.top/2026/10/10/badger-cj-porting-notes/&#34;&gt;badger-cj&lt;/a&gt;&#xA; 之上。&lt;br&gt;&#xA;本文不吹它「兼容 Redis」，而是把「同构到什么程度、在哪一层不能同构」讲清楚。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>tsdb-cj 的四次静默失效：代码能跑、测试能过，但什么都没发生</title>
-				<link>https://ystyle.top/2026/10/19/tsdb-silent-failures/</link>
-				<pubDate>Mon, 19 Oct 2026 11:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/2026/10/19/tsdb-silent-failures/</guid>
-				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;tsdb-cj 排查实录&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;最危险的不是崩溃，是「看起来在工作」&lt;/em&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;tsdb-cj 是基于 &lt;a href=&#34;https://ystyle.top/2026/10/10/badger-cj-porting-notes/&#34;&gt;badger-cj&lt;/a&gt;&#xA; 的嵌入式时序数据库，&lt;br&gt;&#xA;也是&lt;a href=&#34;https://ystyle.top/2026/10/16/time-layered-memory-tower/&#34;&gt;忆时塔&lt;/a&gt;&#xA;分层记忆的存储底座。&lt;br&gt;&#xA;本文不谈它的设计，只讲一次系统性排查里挖出来的四类问题——它们的共同点是：&lt;br&gt;&#xA;&lt;strong&gt;代码能跑、测试能过、日志无错，但功能根本没生效。&lt;/strong&gt;&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

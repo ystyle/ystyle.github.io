@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Mon, 30 Nov 2026 10:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/tags/Web/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>把 Element Plus 搬进服务端驱动 UI：67 个组件，四样搬不动</title>
+				<link>https://ystyle.top/2026/11/30/cjxt-component-library/</link>
+				<pubDate>Mon, 30 Nov 2026 12:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/11/30/cjxt-component-library/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://ystyle.top/2026/11/30/cjxt-getting-started/&#34;&gt;cjxt&lt;/a&gt;&#xA; 的组件库比框架本身还大：&lt;code&gt;src/components/&lt;/code&gt; 下 67 个文件，示例站的组件目录列了 &lt;strong&gt;77 项、分 8 组&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;它没有自己发明一套设计语言，而是&lt;strong&gt;照着 Element Plus 做&lt;/strong&gt;——Props 名字、事件、样式变量都对齐 EP。这么做的好处很直接：会 Vue 的人不用重新学一遍组件怎么用。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>一轮安全测试，一个 UI 框架补了五个洞</title>
 				<link>https://ystyle.top/2026/11/30/cjxt-security-round/</link>

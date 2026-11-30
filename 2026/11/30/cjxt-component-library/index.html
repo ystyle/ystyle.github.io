@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>把 Element Plus 搬进服务端驱动 UI：67 个组件，四样搬不动 | 东方星痕</title>
+  
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <link rel="stylesheet" href="/css/chroma-fix.css">
+  
+  <link rel="stylesheet" href="/css/theme-fix.css">
+  
+  
+
+<script>var _hmt = _hmt || []</script>
+<script async src="https://hm.baidu.com/hm.js?10658703a526f24446a8cbedef8d287f"></script>
+
+
+<script>
+(function () {
+  var bp = document.createElement('script');
+  var curProtocol = window.location.protocol.split(':')[0];
+  bp.src = curProtocol === 'https'
+    ? 'https://zz.bdstatic.com/linksubmit/push.js'
+    : 'http://push.zhanzhang.baidu.com/push.js';
+  var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(bp, s);
+})();
+</script>
+
+
+</head>
+<body>
+  
+  <div id="loading" class="active"></div>
+
+  
+
+<aside id="menu">
+  <div class="inner flex-row-vertical">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menu-off">
+      <i class="icon icon-lg icon-close"></i>
+    </a>
+    <div class="brand-wrap" style="background-image:url(/img/brand.jpg)">
+      <div class="brand">
+        <a href="/" class="avatar waves-effect waves-circle waves-light">
+          <img src="/img/avatar.jpg" alt="YSTYLE">
+        </a>
+        <hgroup class="introduce">
+          <h5 class="nickname">YSTYLE</h5>
+          <a class="mail" href="mailto:lxy5266@live.com">lxy5266@live.com</a>
+        </hgroup>
+      </div>
+    </div>
+    <div class="scroll-wrap flex-col">
+      <ul class="nav">
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/">
+            <i class="icon icon-lg icon-home"></i>
+            主页
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/archives">
+            <i class="icon icon-lg icon-archives"></i>
+            归档
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/tags">
+            <i class="icon icon-lg icon-tags"></i>
+            标签
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/categories">
+            <i class="icon icon-lg icon-th-list"></i>
+            分类
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="https://github.com/ystyle" target="_blank">
+            <i class="icon icon-lg icon-github"></i>
+            项目
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="http://www.weibo.com/512308314" target="_blank">
+            <i class="icon icon-lg icon-weibo"></i>
+            微博
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/atom.xml" target="_blank">
+            <i class="icon icon-lg icon-rss"></i>
+            订阅
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/friends">
+            <i class="icon icon-lg icon-link"></i>
+            友链
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+
+
+  <main id="main">
+    
+    <header class="top-header" id="header">
+  <div class="flex-row">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light on" id="menu-toggle">
+      <i class="icon icon-lg icon-navicon"></i>
+    </a>
+    <div class="flex-col header-title ellipsis">把 Element Plus 搬进服务端驱动 UI：67 个组件，四样搬不动</div>
+    <div class="search-wrap" id="search-wrap">
+      <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="back">
+        <i class="icon icon-lg icon-chevron-left"></i>
+      </a>
+      <input type="text" id="key" class="search-input" autocomplete="off" placeholder="搜索">
+      <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="search">
+        <i class="icon icon-lg icon-search"></i>
+      </a>
+    </div>
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menuShare">
+      <i class="icon icon-lg icon-share-alt"></i>
+    </a>
+  </div>
+</header>
+
+<header class="content-header post-header">
+  <div class="container fade-scale in">
+    <h1 class="title">把 Element Plus 搬进服务端驱动 UI：67 个组件，四样搬不动</h1>
+    <h5 class="subtitle">
+      <time datetime="2026-11-30T12:00:00&#43;08:00" itemprop="datePublished" class="page-time">2026-11-30</time>
+      <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+    </h5>
+  </div>
+</header>
+
+    
+
+<div class="container body-wrap">
+  
+  <aside class="post-widget">
+    <nav class="post-toc-wrap" id="post-toc">
+      <h4>TOC</h4>
+      
+      
+
+
+
+  
+
+
+<ol class="post-toc">
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e5%85%88%e7%9c%8b%e5%ae%83%e9%95%bf%e4%bb%80%e4%b9%88%e6%a0%b7">
+    <span class="post-toc-number">1.</span> <span class="post-toc-text">先看它长什么样</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e8%83%bd%e7%85%a7%e6%90%ac%e7%9a%84%e4%b8%89%e6%a0%b7">
+    <span class="post-toc-number">2.</span> <span class="post-toc-text">能照搬的三样</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e6%b3%9b%e5%9e%8b%e6%98%af%e7%99%bd%e9%80%81%e7%9a%84">
+    <span class="post-toc-number">3.</span> <span class="post-toc-text">泛型是白送的</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e6%90%ac%e4%b8%8d%e5%8a%a8%e7%9a%84%e5%9b%9b%e6%a0%b7">
+    <span class="post-toc-number">4.</span> <span class="post-toc-text">搬不动的四样</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e8%a1%a8%e5%8d%95%e6%98%af%e5%8f%a6%e4%b8%80%e5%a5%97%e5%8f%96%e8%88%8d">
+    <span class="post-toc-number">5.</span> <span class="post-toc-text">表单是另一套取舍</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e8%bf%98%e6%b2%a1%e5%81%9a%e7%9a%84">
+    <span class="post-toc-number">6.</span> <span class="post-toc-text">还没做的</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e4%b8%80%e6%9d%a1%e7%bb%8f%e9%aa%8c">
+    <span class="post-toc-number">7.</span> <span class="post-toc-text">一条经验</span>
+  </a>
+  
+</li>
+
+  
+</ol>
+
+
+    </nav>
+  </aside>
+  
+
+  <article class="post-article article-type-post fade in" id="post-cjxt-component-library" itemprop="blogPost">
+    <div class="post-card">
+      <h1 class="post-card-title">把 Element Plus 搬进服务端驱动 UI：67 个组件，四样搬不动</h1>
+      <div class="post-meta">
+        <time class="post-time" datetime="2026-11-30T12:00:00&#43;08:00" itemprop="datePublished">2026-11-30</time>
+        
+        
+        <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+        
+      </div>
+
+      <div class="post-content" id="post-content" itemprop="postContent">
+        <p><a href="https://ystyle.top/2026/11/30/cjxt-getting-started/">cjxt</a>
+ 的组件库比框架本身还大：<code>src/components/</code> 下 67 个文件，示例站的组件目录列了 <strong>77 项、分 8 组</strong>。</p>
+<p>它没有自己发明一套设计语言，而是<strong>照着 Element Plus 做</strong>——Props 名字、事件、样式变量都对齐 EP。这么做的好处很直接：会 Vue 的人不用重新学一遍组件怎么用。</p>
+<p>但「照着做」到实现层面会撞墙：<strong>有些事只有浏览器知道，服务端推算不出来</strong>。这篇讲哪些能照搬、哪些必须重做。</p>
+<h2 id="先看它长什么样"><a href="#先看它长什么样" class="headerlink" title="先看它长什么样"></a>先看它长什么样</h2>
+
+<figure class="image-bubble">
+  <div class="img-lightbox">
+    <div class="overlay"></div>
+    <img src="/img/cjxt/03-showcase.png" alt="组件库演示站：左侧 8 组目录，右侧示例 &#43; 属性表" title="每个组件下面是示例，上面是 Props 表——kind、size、plain、round、onClick 这些名字和 Element Plus 一致">
+  </div>
+  <div class="image-caption">每个组件下面是示例，上面是 Props 表——kind、size、plain、round、onClick 这些名字和 Element Plus 一致</div>
+</figure>
+<p>演示站本身也是用 cjxt 写的（服务端驱动的，所以点左边目录切组件是一次 WS 往返，没有前端路由）。</p>
+<p>八个分组：基础 13 项、表单 14 项、数据 12 项、导航 8 项、反馈 6 项、遮罩层 5 项、展示 11 项、高级 8 项。</p>
+<h2 id="能照搬的三样"><a href="#能照搬的三样" class="headerlink" title="能照搬的三样"></a>能照搬的三样</h2>
+<p><strong>一、Props 的名字。</strong> <code>kind</code>（EP 里叫 <code>type</code>，但 <code>type</code> 在仓颉是关键字）、<code>size</code>、<code>plain</code>、<code>round</code>、<code>loading</code>、<code>disabled</code>——读者从 Vue 过来直接能用。</p>
+<p><strong>二、事件回调的形状。</strong> EP 是 <code>@click</code>，这里是 <code>.onClick({ ctx =&gt; ... })</code>，返回 <code>PatchResult</code>。语义一样：你处理完告诉框架「要不要重渲」。</p>
+<p><strong>三、样式。</strong> 这是最省事的一环：<strong>直接把 Element Plus 的原始 SCSS 编译成一份 CSS</strong>，用 <code>@EmbedString</code> 嵌进二进制。所以 398 KB 的 <code>element-plus.css</code> 是 EP 原版产物，不是仿写的。按钮的圆角、间距、色调，都跟 EP 一模一样。</p>
+<p>代价也在这一条：<strong>398 KB 全量内嵌</strong>，不管用不用得上。前面那篇算过，前端总共 477 KB，其中 82% 是这份样式。</p>
+<h2 id="泛型是白送的"><a href="#泛型是白送的" class="headerlink" title="泛型是白送的"></a>泛型是白送的</h2>
+<p>Vue 里 <code>el-table</code> 的列配置是靠对象字面量传的，类型基本靠约定。仓颉这边可以直接用泛型：</p>
+
+<figure class="image-bubble">
+  <div class="img-lightbox">
+    <div class="overlay"></div>
+    <img src="/img/cjxt/04-table.png" alt="表格组件：斑马纹、排序、多选、展开" title="属性表里 data 收 Signal 包装的泛型列表，add 是链式——行列类型对不上，编译就过不了">
+  </div>
+  <div class="image-caption">属性表里 data 收 Signal 包装的泛型列表，add 是链式——行列类型对不上，编译就过不了</div>
+</figure>
+<p>属性表里那几行值得看：</p>
+<table>
+	<thead>
+			<tr>
+					<th>Props</th>
+					<th>类型</th>
+					<th>说明</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>Table&lt;T&gt;.data</code></td>
+					<td><code>Signal&lt;ArrayList&lt;T&gt;&gt;</code></td>
+					<td>数据源，泛型行类型</td>
+			</tr>
+			<tr>
+					<td><code>Table&lt;T&gt;.add(TableColumn&lt;T&gt;)</code></td>
+					<td><code>Chain</code></td>
+					<td>加列配置，可链式</td>
+			</tr>
+			<tr>
+					<td><code>stripe / border / highlight</code></td>
+					<td><code>false</code></td>
+					<td>斑马纹 / 边框 / 高亮当前行</td>
+			</tr>
+	</tbody>
+</table>
+<p><code>ArrayList&lt;T&gt;</code> 里塞一个列类型不匹配的 <code>TableColumn</code>，<strong>编译期就报错</strong>。这是服务端驱动 + 静态语言凑一块才有的东西：EP 那套运行时校验，在这里前移成了类型检查。</p>
+<h2 id="搬不动的四样"><a href="#搬不动的四样" class="headerlink" title="搬不动的四样"></a>搬不动的四样</h2>
+<p>碰到浏览器才知道的信息，照搬就崩了。四个具体的：</p>
+<p><strong>一、滚动条尺寸。</strong> EP 的 <code>el-scrollbar</code> 要算 thumb 的长度和位置，靠的是 <code>scrollHeight / clientHeight</code>——这两个数只有浏览器知道。cjxt 的做法是：<strong>服务端只出结构骨架</strong>（<code>__wrap &gt; __view</code> + 两条 <code>__bar &gt; __thumb</code>），尺寸和位移交给前端那 68 KB 里一个 <code>attachScrollbar</code> 去算。</p>
+<p><strong>二、图片的加载态。</strong> EP 的 <code>el-image</code> 有 <code>@load</code> / <code>@error</code>，能自己切加载中、失败。服务端<strong>收不到这两个事件</strong>——图片是浏览器加载的。所以 cjxt 的 <code>Image</code> 把加载/失败态<strong>交给调用方显式驱动</strong>，自己只做 <code>loading=&quot;lazy&quot;</code> 和简化版预览遮罩。</p>
+<p><strong>三、滑块位置。</strong> EP 的 <code>el-segmented</code> 用 <code>ResizeObserver</code> 监听宽度算滑块。cjxt 改成<strong>服务端几何计算</strong>：等宽分栏下就是 <code>calc(100%/n)</code> 加 <code>translateX</code>，不需要观察者。</p>
+<p><strong>四、回到顶部。</strong> EP 的 <code>el-backtop</code> 监听滚动位置，超过阈值才显示。cjxt 的 dom command 里<strong>没有 <code>scrollTo</code></strong>——所以改成原生 <code>&lt;a href=&quot;#&quot;&gt;</code> 锚点，让浏览器自己滚。同理 <code>Affix</code> 用 CSS <code>position: sticky</code>，不挂滚动监听。</p>
+<p>这四条背后是同一件事：<strong>服务端拿不到「浏览器此刻的状态」</strong>。能改成「浏览器自己算」的就推给 CSS 或前端几行 JS，改不了的（比如图片事件）就把决策权交回给调用方。</p>
+<h2 id="表单是另一套取舍"><a href="#表单是另一套取舍" class="headerlink" title="表单是另一套取舍"></a>表单是另一套取舍</h2>
+<p>表单组件要双向绑定。EP 用 <code>v-model</code>，cjxt 用 <code>Signal</code> + <code>.bind()</code>：</p>
+
+<figure class="image-bubble">
+  <div class="img-lightbox">
+    <div class="overlay"></div>
+    <img src="/img/cjxt/05-form.png" alt="表单组件：横排/竖排/行内三种布局，必填项带红星" title="FormItem 的 label / required / error 三个 Props，和 EP 的 el-form-item 对得上">
+  </div>
+  <div class="image-caption">FormItem 的 label / required / error 三个 Props，和 EP 的 el-form-item 对得上</div>
+</figure>
+<p>有个坑值得记：<strong>输入框里的草稿文本不能存进组件的内部 Signal</strong>。因为服务端驱动下每次按键都会触发一次重渲（或者一次 bind 往返），内部 Signal 一旦被重渲覆盖，用户正在打的字就丢了。所以 <code>InputTag</code> 这类组件的草稿文本是<strong>从 action 的参数里现取</strong>的，不落在组件状态上。</p>
+<p>代价是<strong>有一帧延迟</strong>——还没做前端乐观更新。这点在打字快的时候能感觉出来。</p>
+<h2 id="还没做的"><a href="#还没做的" class="headerlink" title="还没做的"></a>还没做的</h2>
+<p>按 EP 文档里面向用户的 80 个组件页对照，已经做了 74 个。剩下的几类：</p>
+<ul>
+<li><code>Autocomplete</code>、<code>Mention</code> —— 输入即建议的交互形态，场景偏窄</li>
+<li><code>TimeSelect</code>、<code>DateTimePicker</code>、<code>TreeSelect</code> —— 组合件，底下的 <code>Select</code> / <code>DatePicker</code> / <code>TimePicker</code> / <code>Tree</code> 都就绪了</li>
+<li>EP 的 <code>SelectV2</code> / <code>TableV2</code> / <code>TreeV2</code> —— EP 是用虚拟滚动重写的；cjxt 已有自研的 <code>VirtualList</code>，<strong>先看能不能接进现有组件，够用就不盲抄</strong></li>
+<li><code>InfiniteScroll</code> —— EP 是指令式的 <code>v-infinite-scroll</code>，cjxt 没有 <code>v-</code> 指令体系，得重新设计</li>
+</ul>
+<p>最后一条是这套东西和 Vue 生态最根本的差别：<strong>没有指令（directive）这一层</strong>。Vue 里很多能力是「给 DOM 挂个指令」，服务端驱动下 DOM 不在你手里，只能改成组件 Props 或者干脆推给 CSS。</p>
+<h2 id="一条经验"><a href="#一条经验" class="headerlink" title="一条经验"></a>一条经验</h2>
+<p>搬一个成熟组件库的价值，不在于「省了设计时间」，而在于<strong>它把「一个组件该有哪些 Props」这件事替你定了</strong>。照抄 Props 名字，等于继承了一整套已经磨合过的接口设计。</p>
+<p>搬不动的地方反而更有意思：<strong>每一处搬不动，都对应着「浏览器和服务端的边界在哪」</strong>。四次撞墙，四次都逼着你想清楚「这个信息谁有」。</p>
+<hr>
+<p>仓库：<a href="https://atomgit.com/ystyle/cjxt" target="_blank" rel="noopener">atomgit.com/ystyle/cjxt</a>
+。组件在 <code>src/components/</code>，上面三张图那个演示站在 <code>examples/</code> 里——<code>cd examples &amp;&amp; cjpm build</code>，跑起来就能自己点。</p>
+
+      </div>
+
+      <blockquote class="post-copyright">
+        <div class="content">
+          <span class="post-time">
+            Last updated: <time datetime="2026-11-30T12:00:00&#43;08:00" itemprop="dateUpdated">2026-11-30 12:00:00</time>
+          </span><br>
+          本文链接：<a href="/2026/11/30/cjxt-component-library/" target="_blank" rel="external">https://ystyle.top/2026/11/30/cjxt-component-library/</a><br><span>博客内容遵循 <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">知识共享 署名 - 非商业性 - 相同方式共享 4.0协议</a></span>
+        </div>
+        <footer>
+          <a href="https://ystyle.top/">
+            <img src="/img/avatar.jpg" alt="YSTYLE">
+            YSTYLE
+          </a>
+        </footer>
+      </blockquote>
+
+      <div class="post-footer">
+        
+        <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BB%93%E9%A2%89/">仓颉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/cjxt/">cjxt</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%BB%84%E4%BB%B6%E5%BA%93/">组件库</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Web/">Web</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Element-Plus/">Element Plus</a></li></ul>
+        
+
+        
+        
+        <div class="page-share-wrap">
+          <div class="page-share" id="pageShare">
+  <ul class="reset share-icons">
+    <li>
+      <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjxt-component-library%2f&title=%e3%80%8a%e6%8a%8a%20Element%20Plus%20%e6%90%ac%e8%bf%9b%e6%9c%8d%e5%8a%a1%e7%ab%af%e9%a9%b1%e5%8a%a8%20UI%ef%bc%9a67%20%e4%b8%aa%e7%bb%84%e4%bb%b6%ef%bc%8c%e5%9b%9b%e6%a0%b7%e6%90%ac%e4%b8%8d%e5%8a%a8%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&pic=https%3a%2f%2fystyle.top%2fimg%2favatar.jpg" data-title="微博">
+        <i class="icon icon-weibo"></i>
+      </a>
+    </li>
+    <li>
+      <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+        <i class="icon icon-weixin"></i>
+      </a>
+    </li>
+    <li>
+      <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjxt-component-library%2f&title=%e3%80%8a%e6%8a%8a%20Element%20Plus%20%e6%90%ac%e8%bf%9b%e6%9c%8d%e5%8a%a1%e7%ab%af%e9%a9%b1%e5%8a%a8%20UI%ef%bc%9a67%20%e4%b8%aa%e7%bb%84%e4%bb%b6%ef%bc%8c%e5%9b%9b%e6%a0%b7%e6%90%ac%e4%b8%8d%e5%8a%a8%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&source=cjxt%20%e7%9a%84%e7%bb%84%e4%bb%b6%e5%ba%93%e6%af%94%e6%a1%86%e6%9e%b6%e6%9c%ac%e8%ba%ab%e8%bf%98%e5%a4%a7%ef%bc%9asrc%2fcomponents%2f%20%e4%b8%8b%2067%20%e4%b8%aa%e6%96%87%e4%bb%b6%ef%bc%8c%e7%a4%ba%e4%be%8b%e7%ab%99%e7%9a%84%e7%bb%84%e4%bb%b6%e7%9b%ae%e5%bd%95%e5%88%97%e4%ba%86%2077%20%e9%a1%b9%e3%80%81%e5%88%86%208%20%e7%bb%84%e3%80%82%0a%e5%ae%83%e6%b2%a1%e6%9c%89%e8%87%aa%e5%b7%b1%e5%8f%91%e6%98%8e%e4%b8%80%e5%a5%97%e8%ae%be%e8%ae%a1%e8%af%ad%e8%a8%80%ef%bc%8c%e8%80%8c%20%e2%80%a6" data-title=" QQ">
+        <i class="icon icon-qq"></i>
+      </a>
+    </li>
+    <li>
+      <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjxt-component-library%2f" data-title=" Facebook">
+        <i class="icon icon-facebook"></i>
+      </a>
+    </li>
+    <li>
+      <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=%e3%80%8a%e6%8a%8a%20Element%20Plus%20%e6%90%ac%e8%bf%9b%e6%9c%8d%e5%8a%a1%e7%ab%af%e9%a9%b1%e5%8a%a8%20UI%ef%bc%9a67%20%e4%b8%aa%e7%bb%84%e4%bb%b6%ef%bc%8c%e5%9b%9b%e6%a0%b7%e6%90%ac%e4%b8%8d%e5%8a%a8%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjxt-component-library%2f&via=https%3a%2f%2fystyle.top%2f" data-title=" Twitter">
+        <i class="icon icon-twitter"></i>
+      </a>
+    </li>
+    <li>
+      
+      <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjxt-component-library%2f" data-title=" Google+">
+        <i class="icon icon-google-plus"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+
+          <a href="javascript:;" id="shareFab" class="page-share-fab waves-effect waves-circle">
+            <i class="icon icon-share-alt icon-lg"></i>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+
+    
+    
+    
+    <nav class="post-nav flex-row flex-justify-between">
+      
+      <div class="waves-block waves-effect prev">
+        <a href="/2026/11/30/cjxt-security-round/" id="post-prev" class="post-nav-link">
+          <div class="tips"><i class="icon icon-angle-left icon-lg icon-pr"></i> 前一篇</div>
+          <h4 class="title">一轮安全测试，一个 UI 框架补了五个洞</h4>
+        </a>
+      </div>
+      
+      
+    </nav>
+    
+
+    
+    
+
+<section class="comments" id="comments">
+  <div id="gitalk-container"></div>
+  <link rel="stylesheet" href="/css/gitalk.css">
+  <script src="/js/gitalk.min.js"></script>
+  <script>
+    var id = location.pathname
+    if (location.pathname.length > 50) {
+      id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
+    }
+    const gitalk = new Gitalk({
+      clientID: '1f887c79a8b9b9fbec12',
+      clientSecret: '05033003da5f8a5809b903806420690a665b0ea0',
+      repo: 'ystyle.github.io',
+      owner: 'ystyle',
+      admin: ['ystyle'],
+      id: id,
+      title: document.title.split('|')[0],
+      distractionFreeMode: false
+    })
+    gitalk.render('gitalk-container')
+  </script>
+</section>
+
+
+  </article>
+</div>
+
+    
+<footer class="footer">
+  <div class="bottom">
+    <p>
+      <span>Power by <a href="http://ystyle.top/" target="_blank">东方星痕</a></span>
+      <span>东方星痕 &copy; 2015 - 2026</span>
+      <span><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021106688号-1</a></span>
+      <div style="width:300px;margin:0 auto; padding:20px 0;">
+        <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44010502002055" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;">
+          <img src="/img/record-icon.png" style="float:left;" alt="">
+          <p style="float:left;height:20px;line-height:20px;margin: 0px 0px 0px 5px; color:#939393;">
+            粤公网安备 44010502002055号
+          </p>
+        </a>
+      </div>
+    </p>
+  </div>
+</footer>
+
+  </main>
+
+  
+<div class="mask" id="mask"></div>
+<a href="javascript:;" id="gotop" class="waves-effect waves-circle waves-light"><span class="icon icon-lg icon-chevron-up"></span></a>
+
+  <div class="global-share" id="globalShare">
+  <ul class="reset share-icons">
+    <li>
+      <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjxt-component-library%2f&title=%e3%80%8a%e6%8a%8a%20Element%20Plus%20%e6%90%ac%e8%bf%9b%e6%9c%8d%e5%8a%a1%e7%ab%af%e9%a9%b1%e5%8a%a8%20UI%ef%bc%9a67%20%e4%b8%aa%e7%bb%84%e4%bb%b6%ef%bc%8c%e5%9b%9b%e6%a0%b7%e6%90%ac%e4%b8%8d%e5%8a%a8%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&pic=https%3a%2f%2fystyle.top%2fimg%2favatar.jpg" data-title="微博">
+        <i class="icon icon-weibo"></i>
+      </a>
+    </li>
+    <li>
+      <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+        <i class="icon icon-weixin"></i>
+      </a>
+    </li>
+    <li>
+      <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjxt-component-library%2f&title=%e3%80%8a%e6%8a%8a%20Element%20Plus%20%e6%90%ac%e8%bf%9b%e6%9c%8d%e5%8a%a1%e7%ab%af%e9%a9%b1%e5%8a%a8%20UI%ef%bc%9a67%20%e4%b8%aa%e7%bb%84%e4%bb%b6%ef%bc%8c%e5%9b%9b%e6%a0%b7%e6%90%ac%e4%b8%8d%e5%8a%a8%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&source=cjxt%20%e7%9a%84%e7%bb%84%e4%bb%b6%e5%ba%93%e6%af%94%e6%a1%86%e6%9e%b6%e6%9c%ac%e8%ba%ab%e8%bf%98%e5%a4%a7%ef%bc%9asrc%2fcomponents%2f%20%e4%b8%8b%2067%20%e4%b8%aa%e6%96%87%e4%bb%b6%ef%bc%8c%e7%a4%ba%e4%be%8b%e7%ab%99%e7%9a%84%e7%bb%84%e4%bb%b6%e7%9b%ae%e5%bd%95%e5%88%97%e4%ba%86%2077%20%e9%a1%b9%e3%80%81%e5%88%86%208%20%e7%bb%84%e3%80%82%0a%e5%ae%83%e6%b2%a1%e6%9c%89%e8%87%aa%e5%b7%b1%e5%8f%91%e6%98%8e%e4%b8%80%e5%a5%97%e8%ae%be%e8%ae%a1%e8%af%ad%e8%a8%80%ef%bc%8c%e8%80%8c%20%e2%80%a6" data-title=" QQ">
+        <i class="icon icon-qq"></i>
+      </a>
+    </li>
+    <li>
+      <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjxt-component-library%2f" data-title=" Facebook">
+        <i class="icon icon-facebook"></i>
+      </a>
+    </li>
+    <li>
+      <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=%e3%80%8a%e6%8a%8a%20Element%20Plus%20%e6%90%ac%e8%bf%9b%e6%9c%8d%e5%8a%a1%e7%ab%af%e9%a9%b1%e5%8a%a8%20UI%ef%bc%9a67%20%e4%b8%aa%e7%bb%84%e4%bb%b6%ef%bc%8c%e5%9b%9b%e6%a0%b7%e6%90%ac%e4%b8%8d%e5%8a%a8%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjxt-component-library%2f&via=https%3a%2f%2fystyle.top%2f" data-title=" Twitter">
+        <i class="icon icon-twitter"></i>
+      </a>
+    </li>
+    <li>
+      
+      <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjxt-component-library%2f" data-title=" Google+">
+        <i class="icon icon-google-plus"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+<div class="page-modal wx-share" id="wxShare">
+  <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
+  <p>扫一扫，分享到微信</p>
+  
+  <img src="" alt="微信分享二维码" id="wxShareQrcode" data-url="https://ystyle.top/2026/11/30/cjxt-component-library/">
+</div>
+
+
+  
+<div class="search-panel" id="search-panel">
+  <ul class="search-result" id="search-result"></ul>
+</div>
+<template id="search-tpl">
+<li class="item">
+  <a href="{path}" class="waves-block waves-effect">
+    <div class="title ellipsis" title="{title}">{title}</div>
+    <div class="flex-row flex-middle">
+      <div class="tags ellipsis">
+        {tags}
+      </div>
+      <time class="flex-col time">{date}</time>
+    </div>
+  </a>
+</li>
+</template>
+
+
+  
+  <script src="/js/waves.min.js"></script>
+  <script>
+  var BLOG = { ROOT: '\/', SHARE:  true , REWARD: false };
+  </script>
+  <script src="/js/main.min.js"></script>
+  
+  <script src="/js/search.min.js" defer></script>
+
+  
+  <script src="/js/qrcode.min.js"></script>
+  <script>
+  (function () {
+    var el = document.getElementById('wxShareQrcode');
+    if (!el || typeof qrcode !== 'function') return;
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(el.getAttribute('data-url'));
+      qr.make();
+      el.src = qr.createDataURL(4, 8);
+    } catch (e) {   }
+  })();
+  </script>
+
+  
+  
+<template id="title-change"
+          data-normal="欢迎回来╮(╯▽╰)╭"
+          data-leave="东方星痕的博客"></template>
+<script>
+(function () {
+  var el = document.getElementById('title-change');
+  if (!el) return;
+
+  var LEAVE = el.getAttribute('data-leave');
+  var NORMAL = el.getAttribute('data-normal');
+  var OriginTitile = document.title, titleTime;
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      document.title = LEAVE;
+      clearTimeout(titleTime);
+    } else {
+      document.title = NORMAL;
+      titleTime = setTimeout(function () {
+        document.title = OriginTitile;
+      }, 2000);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
