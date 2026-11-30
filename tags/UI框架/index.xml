@@ -18,7 +18,7 @@
 				<link>https://ystyle.top/2026/11/29/cjxt-no-virtual-dom/</link>
 				<pubDate>Sun, 29 Nov 2026 09:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/2026/11/29/cjxt-no-virtual-dom/</guid>
-				<description>&lt;p&gt;cjxt 是一个仓颉写的服务端驱动 UI 框架：界面跑在浏览器里，组件树跑在服务端，交互靠 WebSocket 往返。规模 243 个文件、37065 行，中心仓最新 1.5.2。&lt;/p&gt;&#xA;&lt;p&gt;这类框架绕不开一个问题：&lt;strong&gt;一次点击之后，怎么让浏览器看到新界面。&lt;/strong&gt;&lt;/p&gt;</description>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;这篇讲实现细节，如果只想先知道 cjxt 是干什么的，看 &lt;a href=&#34;https://ystyle.top/2026/11/29/cjxt-getting-started/&#34;&gt;入门篇&lt;/a&gt;&#xA;。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;cjxt 是一个仓颉写的服务端驱动 UI 框架：界面跑在浏览器里，组件树跑在服务端，交互靠 WebSocket 往返。规模 243 个文件、37065 行，中心仓最新 1.5.2。&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

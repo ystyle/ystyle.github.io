@@ -17,7 +17,11 @@
     <published>2026-11-30T01:00:00.000Z</published>
     <updated>2026-11-30T01:00:00.000Z</updated>
     
-    <summary type="html">&lt;p&gt;cjxt 的测试在改之前是全过的。示例站构建正常，文档站也正常，日常用它写的几个站都跑得好好的。&lt;/p&gt;
+    <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;这篇讲实现细节，如果只想先知道 cjxt 是干什么的，看 &lt;a href=&#34;https://ystyle.top/2026/11/29/cjxt-getting-started/&#34;&gt;入门篇&lt;/a&gt;
+。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;cjxt 的测试在改之前是全过的。示例站构建正常，文档站也正常，日常用它写的几个站都跑得好好的。&lt;/p&gt;
 &lt;p&gt;然后做了一轮安全测试，框架层动了五个地方。这篇把这五个洞记下来。&lt;/p&gt;</summary>
     <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
     <category term="仓颉" scheme="https://ystyle.top/tags/%E4%BB%93%E9%A2%89/"/>
@@ -48,13 +52,31 @@
     <published>2026-11-29T01:00:00.000Z</published>
     <updated>2026-11-29T01:00:00.000Z</updated>
     
-    <summary type="html">&lt;p&gt;cjxt 是一个仓颉写的服务端驱动 UI 框架：界面跑在浏览器里，组件树跑在服务端，交互靠 WebSocket 往返。规模 243 个文件、37065 行，中心仓最新 1.5.2。&lt;/p&gt;
-&lt;p&gt;这类框架绕不开一个问题：&lt;strong&gt;一次点击之后，怎么让浏览器看到新界面。&lt;/strong&gt;&lt;/p&gt;</summary>
+    <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;这篇讲实现细节，如果只想先知道 cjxt 是干什么的，看 &lt;a href=&#34;https://ystyle.top/2026/11/29/cjxt-getting-started/&#34;&gt;入门篇&lt;/a&gt;
+。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;cjxt 是一个仓颉写的服务端驱动 UI 框架：界面跑在浏览器里，组件树跑在服务端，交互靠 WebSocket 往返。规模 243 个文件、37065 行，中心仓最新 1.5.2。&lt;/p&gt;</summary>
     <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
     <category term="仓颉" scheme="https://ystyle.top/tags/%E4%BB%93%E9%A2%89/"/>
     <category term="cjxt" scheme="https://ystyle.top/tags/cjxt/"/>
     <category term="Web" scheme="https://ystyle.top/tags/Web/"/>
     <category term="UI框架" scheme="https://ystyle.top/tags/UI%E6%A1%86%E6%9E%B6/"/>
+    
+  </entry>
+  <entry>
+    <title>一份仓颉代码写完前后端：cjxt 入门</title>
+    <link href="https://ystyle.top/2026/11/29/cjxt-getting-started/"/>
+    <id>https://ystyle.top/2026/11/29/cjxt-getting-started/</id>
+    <published>2026-11-29T00:00:00.000Z</published>
+    <updated>2026-11-29T00:00:00.000Z</updated>
+    
+    <summary type="html">&lt;p&gt;cjxt 让你&lt;strong&gt;用仓颉写网页界面&lt;/strong&gt;——不写 HTML、不写 JavaScript，也不装 React/Vue。一个页面就是一个仓颉类，&lt;code&gt;render()&lt;/code&gt; 里拼出 UI，按钮上挂仓颉函数。&lt;/p&gt;</summary>
+    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
+    <category term="仓颉" scheme="https://ystyle.top/tags/%E4%BB%93%E9%A2%89/"/>
+    <category term="cjxt" scheme="https://ystyle.top/tags/cjxt/"/>
+    <category term="Web" scheme="https://ystyle.top/tags/Web/"/>
+    <category term="入门" scheme="https://ystyle.top/tags/%E5%85%A5%E9%97%A8/"/>
     
   </entry>
   <entry>
@@ -380,30 +402,6 @@
     <category term="tsdb" scheme="https://ystyle.top/tags/tsdb/"/>
     <category term="数据库" scheme="https://ystyle.top/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
     <category term="排查实录" scheme="https://ystyle.top/tags/%E6%8E%92%E6%9F%A5%E5%AE%9E%E5%BD%95/"/>
-    
-  </entry>
-  <entry>
-    <title>storm-cj 的索引代价：44 倍查询换来的写入腰斩</title>
-    <link href="https://ystyle.top/2026/10/19/bstorm-index-tradeoff/"/>
-    <id>https://ystyle.top/2026/10/19/bstorm-index-tradeoff/</id>
-    <published>2026-10-19T02:00:00.000Z</published>
-    <updated>2026-10-19T02:00:00.000Z</updated>
-    
-    <summary type="html">&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;storm-cj（bstorm）源码拆解 · 上篇&lt;/strong&gt;&lt;/p&gt;
-&lt;p align=&#34;center&#34;&gt;&lt;em&gt;把写吞吐砍掉一半，换 44 倍查询——这笔账怎么算&lt;/em&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;这是仓颉版 storm 的第一篇。上一篇关于 storm 的文章还是 2019 年写的&lt;br&gt;
-&lt;a href=&#34;/2019/12/22/how-to-use-storm-db/&#34;&gt;Go 版 storm 的使用&lt;/a&gt;
-——bstorm 的灵感就来自它，&lt;br&gt;
-但实现完全不同：Go 版架在 BoltDB 上，bstorm 架在&lt;a href=&#34;/2026/10/10/badger-cj-porting-notes/&#34;&gt;自研的 LSM 引擎 badger-cj&lt;/a&gt;
- 上。&lt;br&gt;
-本文讲索引带来的取舍，不讲 LSM 基础（那个在前四篇里）。&lt;/p&gt;</summary>
-    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
-    <category term="Cangjie" scheme="https://ystyle.top/tags/Cangjie/"/>
-    <category term="bstorm" scheme="https://ystyle.top/tags/bstorm/"/>
-    <category term="数据库" scheme="https://ystyle.top/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
-    <category term="索引" scheme="https://ystyle.top/tags/%E7%B4%A2%E5%BC%95/"/>
-    <category term="性能优化" scheme="https://ystyle.top/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/"/>
     
   </entry>
 </feed>

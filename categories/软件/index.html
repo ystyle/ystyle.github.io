@@ -183,7 +183,8 @@
         </h3>
         <div class="post-content" id="post-content" itemprop="postContent">
           
-          cjxt 的测试在改之前是全过的。示例站构建正常，文档站也正常，日常用它写的几个站都跑得好好的。
+           这篇讲实现细节，如果只想先知道 cjxt 是干什么的，看 入门篇 。
+cjxt 的测试在改之前是全过的。示例站构建正常，文档站也正常，日常用它写的几个站都跑得好好的。
 然后做了一轮安全测试，框架层动了五个地方。这篇把这五个洞记下来。
 
           <a href="/2026/11/30/cjxt-security-round/" class="post-more waves-effect waves-button">Continue reading...</a>
@@ -234,14 +235,39 @@
         </h3>
         <div class="post-content" id="post-content" itemprop="postContent">
           
-          cjxt 是一个仓颉写的服务端驱动 UI 框架：界面跑在浏览器里，组件树跑在服务端，交互靠 WebSocket 往返。规模 243 个文件、37065 行，中心仓最新 1.5.2。
-这类框架绕不开一个问题：一次点击之后，怎么让浏览器看到新界面。
+           这篇讲实现细节，如果只想先知道 cjxt 是干什么的，看 入门篇 。
+cjxt 是一个仓颉写的服务端驱动 UI 框架：界面跑在浏览器里，组件树跑在服务端，交互靠 WebSocket 往返。规模 243 个文件、37065 行，中心仓最新 1.5.2。
 
           <a href="/2026/11/29/cjxt-no-virtual-dom/" class="post-more waves-effect waves-button">Continue reading...</a>
         </div>
         <div class="post-footer">
           
           <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BB%93%E9%A2%89/">仓颉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/cjxt/">cjxt</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Web/">Web</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/UI%E6%A1%86%E6%9E%B6/">UI框架</a></li></ul>
+          
+        </div>
+      </article>
+    </li>
+    
+    <li class="post-list-item fade in">
+      <article id="post-cjxt-getting-started" class="article-card article-type-post" itemprop="blogPost">
+        <div class="post-meta">
+          <time class="post-time" datetime="2026-11-29T08:00:00&#43;08:00" itemprop="datePublished">2026-11-29</time>
+          
+          <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+          
+        </div>
+        <h3 class="post-title" itemprop="name">
+          <a class="post-title-link" href="/2026/11/29/cjxt-getting-started/">一份仓颉代码写完前后端：cjxt 入门</a>
+        </h3>
+        <div class="post-content" id="post-content" itemprop="postContent">
+          
+          cjxt 让你用仓颉写网页界面——不写 HTML、不写 JavaScript，也不装 React/Vue。一个页面就是一个仓颉类，render() 里拼出 UI，按钮上挂仓颉函数。
+
+          <a href="/2026/11/29/cjxt-getting-started/" class="post-more waves-effect waves-button">Continue reading...</a>
+        </div>
+        <div class="post-footer">
+          
+          <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BB%93%E9%A2%89/">仓颉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/cjxt/">cjxt</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Web/">Web</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%85%A5%E9%97%A8/">入门</a></li></ul>
           
         </div>
       </article>
@@ -397,35 +423,6 @@ Key 设计就是数据模型
         <div class="post-footer">
           
           <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cangjie/">Cangjie</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/">数据库</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/LSM/">LSM</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/">嵌入式</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%B4%A2%E5%BC%95/">索引</a></li></ul>
-          
-        </div>
-      </article>
-    </li>
-    
-    <li class="post-list-item fade in">
-      <article id="post-cjreg-私有中心仓" class="article-card article-type-post" itemprop="blogPost">
-        <div class="post-meta">
-          <time class="post-time" datetime="2026-11-13T10:00:00&#43;08:00" itemprop="datePublished">2026-11-13</time>
-          
-          <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
-          
-        </div>
-        <h3 class="post-title" itemprop="name">
-          <a class="post-title-link" href="/2026/11/13/cjreg-private-registry/">cjreg：用仓颉写一个私有中心仓，Web 界面不用写一行 JS</a>
-        </h3>
-        <div class="post-content" id="post-content" itemprop="postContent">
-          
-          cjreg · 仓颉私有中心仓与多仓体系
-官方仓缺的那一半，由它承接
-「仓颉生态创新开发挑战赛」技术课题作品，获优秀奖。
-仓库 atomgit.com/ystyle/cjreg ，MIT。
-官方中心仓很好，但它不解决这三件事 内网或离线环境没有仓。 中心仓在公网。流水线和构建机在网内，断网时得带着依赖跑。
-
-          <a href="/2026/11/13/cjreg-private-registry/" class="post-more waves-effect waves-button">Continue reading...</a>
-        </div>
-        <div class="post-footer">
-          
-          <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BB%93%E9%A2%89/">仓颉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cangjie/">Cangjie</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/cjreg/">cjreg</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%B8%AD%E5%BF%83%E4%BB%93/">中心仓</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/bstorm/">bstorm</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/cjxt/">cjxt</a></li></ul>
           
         </div>
       </article>
