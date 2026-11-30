@@ -4,7 +4,7 @@
   <subtitle>请你给我力量，给我方向， 用风一样的翅膀，更用力的飞翔.</subtitle>
   <link href="/atom.xml" rel="self"/>
   <link href="https://ystyle.top/"/>
-  <updated>2026-11-30T01:00:00.000Z</updated>
+  <updated>2026-11-30T03:00:00.000Z</updated>
   <id>https://ystyle.top/</id>
   <author>
     <name>YSTYLE</name>
@@ -14,11 +14,11 @@
     <title>一轮安全测试，一个 UI 框架补了五个洞</title>
     <link href="https://ystyle.top/2026/11/30/cjxt-security-round/"/>
     <id>https://ystyle.top/2026/11/30/cjxt-security-round/</id>
-    <published>2026-11-30T01:00:00.000Z</published>
+    <published>2026-11-30T03:00:00.000Z</published>
     <updated>2026-11-30T01:00:00.000Z</updated>
     
     <summary type="html">&lt;blockquote&gt;
-&lt;p&gt;这篇讲实现细节，如果只想先知道 cjxt 是干什么的，看 &lt;a href=&#34;https://ystyle.top/2026/11/29/cjxt-getting-started/&#34;&gt;入门篇&lt;/a&gt;
+&lt;p&gt;这篇讲实现细节，如果只想先知道 cjxt 是干什么的，看 &lt;a href=&#34;https://ystyle.top/2026/11/30/cjxt-getting-started/&#34;&gt;入门篇&lt;/a&gt;
 。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;cjxt 的测试在改之前是全过的。示例站构建正常，文档站也正常，日常用它写的几个站都跑得好好的。&lt;/p&gt;
@@ -28,6 +28,40 @@
     <category term="cjxt" scheme="https://ystyle.top/tags/cjxt/"/>
     <category term="安全" scheme="https://ystyle.top/tags/%E5%AE%89%E5%85%A8/"/>
     <category term="Web" scheme="https://ystyle.top/tags/Web/"/>
+    
+  </entry>
+  <entry>
+    <title>砍掉 diffTree：服务端驱动的 UI，怎么只重渲染脏的那块</title>
+    <link href="https://ystyle.top/2026/11/30/cjxt-no-virtual-dom/"/>
+    <id>https://ystyle.top/2026/11/30/cjxt-no-virtual-dom/</id>
+    <published>2026-11-30T02:00:00.000Z</published>
+    <updated>2026-11-30T02:00:00.000Z</updated>
+    
+    <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;这篇讲实现细节，如果只想先知道 cjxt 是干什么的，看 &lt;a href=&#34;https://ystyle.top/2026/11/30/cjxt-getting-started/&#34;&gt;入门篇&lt;/a&gt;
+。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;cjxt 是一个仓颉写的服务端驱动 UI 框架：界面跑在浏览器里，组件树跑在服务端，交互靠 WebSocket 往返。规模 243 个文件、37065 行，中心仓最新 1.5.2。&lt;/p&gt;</summary>
+    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
+    <category term="仓颉" scheme="https://ystyle.top/tags/%E4%BB%93%E9%A2%89/"/>
+    <category term="cjxt" scheme="https://ystyle.top/tags/cjxt/"/>
+    <category term="Web" scheme="https://ystyle.top/tags/Web/"/>
+    <category term="UI框架" scheme="https://ystyle.top/tags/UI%E6%A1%86%E6%9E%B6/"/>
+    
+  </entry>
+  <entry>
+    <title>一份仓颉代码写完前后端：cjxt 入门</title>
+    <link href="https://ystyle.top/2026/11/30/cjxt-getting-started/"/>
+    <id>https://ystyle.top/2026/11/30/cjxt-getting-started/</id>
+    <published>2026-11-30T01:00:00.000Z</published>
+    <updated>2026-11-30T01:00:00.000Z</updated>
+    
+    <summary type="html">&lt;p&gt;cjxt 让你&lt;strong&gt;用仓颉写网页界面&lt;/strong&gt;——不写 HTML、不写 JavaScript，也不装 React/Vue。一个页面就是一个仓颉类，&lt;code&gt;render()&lt;/code&gt; 里拼出 UI，按钮上挂仓颉函数。&lt;/p&gt;</summary>
+    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
+    <category term="仓颉" scheme="https://ystyle.top/tags/%E4%BB%93%E9%A2%89/"/>
+    <category term="cjxt" scheme="https://ystyle.top/tags/cjxt/"/>
+    <category term="Web" scheme="https://ystyle.top/tags/Web/"/>
+    <category term="入门" scheme="https://ystyle.top/tags/%E5%85%A5%E9%97%A8/"/>
     
   </entry>
   <entry>
@@ -43,40 +77,6 @@
     <category term="cjvs" scheme="https://ystyle.top/tags/cjvs/"/>
     <category term="工具链" scheme="https://ystyle.top/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/"/>
     <category term="版本管理" scheme="https://ystyle.top/tags/%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86/"/>
-    
-  </entry>
-  <entry>
-    <title>砍掉 diffTree：服务端驱动的 UI，怎么只重渲染脏的那块</title>
-    <link href="https://ystyle.top/2026/11/29/cjxt-no-virtual-dom/"/>
-    <id>https://ystyle.top/2026/11/29/cjxt-no-virtual-dom/</id>
-    <published>2026-11-29T01:00:00.000Z</published>
-    <updated>2026-11-29T01:00:00.000Z</updated>
-    
-    <summary type="html">&lt;blockquote&gt;
-&lt;p&gt;这篇讲实现细节，如果只想先知道 cjxt 是干什么的，看 &lt;a href=&#34;https://ystyle.top/2026/11/29/cjxt-getting-started/&#34;&gt;入门篇&lt;/a&gt;
-。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;cjxt 是一个仓颉写的服务端驱动 UI 框架：界面跑在浏览器里，组件树跑在服务端，交互靠 WebSocket 往返。规模 243 个文件、37065 行，中心仓最新 1.5.2。&lt;/p&gt;</summary>
-    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
-    <category term="仓颉" scheme="https://ystyle.top/tags/%E4%BB%93%E9%A2%89/"/>
-    <category term="cjxt" scheme="https://ystyle.top/tags/cjxt/"/>
-    <category term="Web" scheme="https://ystyle.top/tags/Web/"/>
-    <category term="UI框架" scheme="https://ystyle.top/tags/UI%E6%A1%86%E6%9E%B6/"/>
-    
-  </entry>
-  <entry>
-    <title>一份仓颉代码写完前后端：cjxt 入门</title>
-    <link href="https://ystyle.top/2026/11/29/cjxt-getting-started/"/>
-    <id>https://ystyle.top/2026/11/29/cjxt-getting-started/</id>
-    <published>2026-11-29T00:00:00.000Z</published>
-    <updated>2026-11-29T00:00:00.000Z</updated>
-    
-    <summary type="html">&lt;p&gt;cjxt 让你&lt;strong&gt;用仓颉写网页界面&lt;/strong&gt;——不写 HTML、不写 JavaScript，也不装 React/Vue。一个页面就是一个仓颉类，&lt;code&gt;render()&lt;/code&gt; 里拼出 UI，按钮上挂仓颉函数。&lt;/p&gt;</summary>
-    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
-    <category term="仓颉" scheme="https://ystyle.top/tags/%E4%BB%93%E9%A2%89/"/>
-    <category term="cjxt" scheme="https://ystyle.top/tags/cjxt/"/>
-    <category term="Web" scheme="https://ystyle.top/tags/Web/"/>
-    <category term="入门" scheme="https://ystyle.top/tags/%E5%85%A5%E9%97%A8/"/>
     
   </entry>
   <entry>
@@ -376,7 +376,7 @@
     <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
     <category term="Cangjie" scheme="https://ystyle.top/tags/Cangjie/"/>
     <category term="sunku" scheme="https://ystyle.top/tags/sunku/"/>
-    <category term="Redis" scheme="https://ystyle.top/tags/Redis/"/>
+    <category term="redis" scheme="https://ystyle.top/tags/redis/"/>
     <category term="缓存" scheme="https://ystyle.top/tags/%E7%BC%93%E5%AD%98/"/>
     <category term="数据库" scheme="https://ystyle.top/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
     

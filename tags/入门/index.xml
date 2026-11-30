@@ -10,14 +10,14 @@
 		
 		
 		
-			<lastBuildDate>Sun, 29 Nov 2026 08:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/tags/%E5%85%A5%E9%97%A8/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>一份仓颉代码写完前后端：cjxt 入门</title>
-				<link>https://ystyle.top/2026/11/29/cjxt-getting-started/</link>
-				<pubDate>Sun, 29 Nov 2026 08:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/2026/11/29/cjxt-getting-started/</guid>
+				<link>https://ystyle.top/2026/11/30/cjxt-getting-started/</link>
+				<pubDate>Mon, 30 Nov 2026 09:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/11/30/cjxt-getting-started/</guid>
 				<description>&lt;p&gt;cjxt 让你&lt;strong&gt;用仓颉写网页界面&lt;/strong&gt;——不写 HTML、不写 JavaScript，也不装 React/Vue。一个页面就是一个仓颉类，&lt;code&gt;render()&lt;/code&gt; 里拼出 UI，按钮上挂仓颉函数。&lt;/p&gt;</description>
 			</item>
 			<item>
