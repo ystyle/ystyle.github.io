@@ -4,6 +4,8 @@ subtitle: 浏览器只负责画和报事件，判断全在服务端
 date: 2026-11-30 09:00:00
 lastmod: 2026-11-30 09:00:00
 slug: cjxt-getting-started
+aliases:
+- /2026/11/29/cjxt-getting-started/
 categories:
 - 软件
 tags:

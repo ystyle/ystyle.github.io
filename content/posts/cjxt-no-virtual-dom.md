@@ -4,6 +4,8 @@ subtitle: cjxt 把「比较两棵树」换成了「记住谁脏了」
 date: 2026-11-30 10:00:00
 lastmod: 2026-11-30 10:00:00
 slug: cjxt-no-virtual-dom
+aliases:
+- /2026/11/29/cjxt-no-virtual-dom/
 categories:
 - 软件
 tags:
