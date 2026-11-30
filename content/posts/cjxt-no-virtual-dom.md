@@ -1,8 +1,8 @@
 ---
 title: 砍掉 diffTree：服务端驱动的 UI，怎么只重渲染脏的那块
 subtitle: cjxt 把「比较两棵树」换成了「记住谁脏了」
-date: 2026-12-01 08:00:00
-lastmod: 2026-12-01 08:00:00
+date: 2026-11-29 09:00:00
+lastmod: 2026-11-29 09:00:00
 slug: cjxt-no-virtual-dom
 categories:
 - 软件

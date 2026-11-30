@@ -1,8 +1,8 @@
 ---
 title: 一轮安全测试，一个 UI 框架补了五个洞
 subtitle: 测试全过、示例站正常，不代表没被打穿的入口
-date: 2026-12-02 08:00:00
-lastmod: 2026-12-02 08:00:00
+date: 2026-11-30 09:00:00
+lastmod: 2026-11-30 09:00:00
 slug: cjxt-security-round
 categories:
 - 软件
