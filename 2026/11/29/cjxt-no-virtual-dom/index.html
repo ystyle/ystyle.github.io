@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>砍掉 diffTree：服务端驱动的 UI，怎么只重渲染脏的那块 | 东方星痕</title>
+  
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <link rel="stylesheet" href="/css/chroma-fix.css">
+  
+  <link rel="stylesheet" href="/css/theme-fix.css">
+  
+  
+
+<script>var _hmt = _hmt || []</script>
+<script async src="https://hm.baidu.com/hm.js?10658703a526f24446a8cbedef8d287f"></script>
+
+
+<script>
+(function () {
+  var bp = document.createElement('script');
+  var curProtocol = window.location.protocol.split(':')[0];
+  bp.src = curProtocol === 'https'
+    ? 'https://zz.bdstatic.com/linksubmit/push.js'
+    : 'http://push.zhanzhang.baidu.com/push.js';
+  var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(bp, s);
+})();
+</script>
+
+
+</head>
+<body>
+  
+  <div id="loading" class="active"></div>
+
+  
+
+<aside id="menu">
+  <div class="inner flex-row-vertical">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menu-off">
+      <i class="icon icon-lg icon-close"></i>
+    </a>
+    <div class="brand-wrap" style="background-image:url(/img/brand.jpg)">
+      <div class="brand">
+        <a href="/" class="avatar waves-effect waves-circle waves-light">
+          <img src="/img/avatar.jpg" alt="YSTYLE">
+        </a>
+        <hgroup class="introduce">
+          <h5 class="nickname">YSTYLE</h5>
+          <a class="mail" href="mailto:lxy5266@live.com">lxy5266@live.com</a>
+        </hgroup>
+      </div>
+    </div>
+    <div class="scroll-wrap flex-col">
+      <ul class="nav">
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/">
+            <i class="icon icon-lg icon-home"></i>
+            主页
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/archives">
+            <i class="icon icon-lg icon-archives"></i>
+            归档
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/tags">
+            <i class="icon icon-lg icon-tags"></i>
+            标签
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/categories">
+            <i class="icon icon-lg icon-th-list"></i>
+            分类
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="https://github.com/ystyle" target="_blank">
+            <i class="icon icon-lg icon-github"></i>
+            项目
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="http://www.weibo.com/512308314" target="_blank">
+            <i class="icon icon-lg icon-weibo"></i>
+            微博
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/atom.xml" target="_blank">
+            <i class="icon icon-lg icon-rss"></i>
+            订阅
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/friends">
+            <i class="icon icon-lg icon-link"></i>
+            友链
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+
+
+  <main id="main">
+    
+    <header class="top-header" id="header">
+  <div class="flex-row">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light on" id="menu-toggle">
+      <i class="icon icon-lg icon-navicon"></i>
+    </a>
+    <div class="flex-col header-title ellipsis">砍掉 diffTree：服务端驱动的 UI，怎么只重渲染脏的那块</div>
+    <div class="search-wrap" id="search-wrap">
+      <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="back">
+        <i class="icon icon-lg icon-chevron-left"></i>
+      </a>
+      <input type="text" id="key" class="search-input" autocomplete="off" placeholder="搜索">
+      <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="search">
+        <i class="icon icon-lg icon-search"></i>
+      </a>
+    </div>
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menuShare">
+      <i class="icon icon-lg icon-share-alt"></i>
+    </a>
+  </div>
+</header>
+
+<header class="content-header post-header">
+  <div class="container fade-scale in">
+    <h1 class="title">砍掉 diffTree：服务端驱动的 UI，怎么只重渲染脏的那块</h1>
+    <h5 class="subtitle">
+      <time datetime="2026-11-29T09:00:00&#43;08:00" itemprop="datePublished" class="page-time">2026-11-29</time>
+      <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+    </h5>
+  </div>
+</header>
+
+    
+
+<div class="container body-wrap">
+  
+  <aside class="post-widget">
+    <nav class="post-toc-wrap" id="post-toc">
+      <h4>TOC</h4>
+      
+      
+
+
+
+  
+
+
+<ol class="post-toc">
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e5%8e%9f%e6%9d%a5%e9%82%a3%e6%9d%a1%e8%b7%af%e9%87%8d%e5%bb%ba--%e6%af%94%e8%be%83">
+    <span class="post-toc-number">1.</span> <span class="post-toc-text">原来那条路：重建 + 比较</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e7%8e%b0%e5%9c%a8%e7%9a%84%e8%b7%af%e8%ae%b0%e8%b4%a6%e4%b8%8d%e6%af%94%e8%be%83">
+    <span class="post-toc-number">2.</span> <span class="post-toc-text">现在的路：记账，不比较</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e6%8d%a2%e6%9d%a5%e4%ba%86%e4%bb%80%e4%b9%88%e4%bb%a3%e4%bb%b7%e6%98%af%e4%bb%80%e4%b9%88">
+    <span class="post-toc-number">3.</span> <span class="post-toc-text">换来了什么，代价是什么</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e8%bf%99%e6%9d%a1%e8%b7%af%e9%80%82%e5%90%88%e8%b0%81">
+    <span class="post-toc-number">4.</span> <span class="post-toc-text">这条路适合谁</span>
+  </a>
+  
+</li>
+
+  
+</ol>
+
+
+    </nav>
+  </aside>
+  
+
+  <article class="post-article article-type-post fade in" id="post-cjxt-no-virtual-dom" itemprop="blogPost">
+    <div class="post-card">
+      <h1 class="post-card-title">砍掉 diffTree：服务端驱动的 UI，怎么只重渲染脏的那块</h1>
+      <div class="post-meta">
+        <time class="post-time" datetime="2026-11-29T09:00:00&#43;08:00" itemprop="datePublished">2026-11-29</time>
+        
+        
+        <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+        
+      </div>
+
+      <div class="post-content" id="post-content" itemprop="postContent">
+        <p>cjxt 是一个仓颉写的服务端驱动 UI 框架：界面跑在浏览器里，组件树跑在服务端，交互靠 WebSocket 往返。规模 243 个文件、37065 行，中心仓最新 1.5.2。</p>
+<p>这类框架绕不开一个问题：<strong>一次点击之后，怎么让浏览器看到新界面。</strong></p>
+<p>最直觉的做法是每次把整个界面重新算一遍，再把新旧两棵树对比，只把差异发过去——这就是虚拟 DOM 那套。cjxt 最早也是这么做的，后来把这一整套砍了。</p>
+<h2 id="原来那条路重建--比较"><a href="#原来那条路重建--比较" class="headerlink" title="原来那条路：重建 + 比较"></a>原来那条路：重建 + 比较</h2>
+<p>旧的 <code>sendPatch</code> 流程是五步：</p>
+<ol>
+<li>发现状态变了</li>
+<li><strong>从根重建整棵树</strong></li>
+<li><code>diffTree</code> 全量比较新旧两棵树</li>
+<li>产出细颗粒补丁（<code>AttrPatch</code> / <code>SubtreePatch</code>）</li>
+<li>下发，前端逐个应用</li>
+</ol>
+
+<figure class="image-bubble">
+  <div class="img-lightbox">
+    <div class="overlay"></div>
+    <img src="/img/cjxt/01-patch-flow.png" alt="一次点击，服务端在两条通路上各做了什么" title="左边每次都从根重建；右边只重渲染脏掉的那块">
+  </div>
+  <div class="image-caption">左边每次都从根重建；右边只重渲染脏掉的那块</div>
+</figure>
+<p>这套流程能跑，但有两个越用越明显的问题。</p>
+<p><strong>第一个：比较的代价。</strong> 每次交互都要把几百个组件的 <code>render()</code> 全跑一遍，然后逐节点对两棵树。界面越大，一次按钮点击的成本越高——而这些计算里，绝大多数节点的结果和上次一样。</p>
+<p><strong>第二个更麻烦：handler ID 会漂。</strong> 旧实现里 action handler 的 ID 是全局递增分配的，每次重建都从头开始分配，于是同一个按钮在两次 render 里的 ID 可能不一样。客户端还拿着旧 ID 发请求，服务端已经生成新的了——就成了一个查起来很费劲的 bug。</p>
+<h2 id="现在的路记账不比较"><a href="#现在的路记账不比较" class="headerlink" title="现在的路：记账，不比较"></a>现在的路：记账，不比较</h2>
+<p>改法的核心一句话：<strong>脏的范围本来就知道，没必要再算一次。</strong></p>
+<p>于是把「比较」换成「记账」：</p>
+<p><strong>① 每个组件独立订阅。</strong> <code>Signal</code> 的值变了，不再只往全局喊一声「有东西变了」，而是通知订阅它的那个组件。每个组件有自己的 scope，触发时只做一件事——给自己打个 <code>markDirty()</code> 标记。</p>
+<p><strong>② 渲染时记下路径。</strong> 树在展开的过程中维护一个路径栈，每层递归 push/pop，组件就记住了自己在树里的位置：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>/                      div
+</span></span><span style="display:flex;"><span>/children/0            span
+</span></span><span style="display:flex;"><span>/children/1            Counter ← 记住这条
+</span></span><span style="display:flex;"><span>/children/1/children/0 text
+</span></span></code></pre></div><p>路径只在<strong>展开后的 VNode 树</strong>上追踪，不进自定义组件内部，所以不增加额外复杂度。</p>
+<p><strong>③ 收集脏组件时，父脏就跳过子。</strong> 遍历时遇到组件先看它脏不脏：脏就收进结果集、不再往下递归；不脏才继续往里走。因为父组件的子树会被整块重发，子树里的脏标记已经没有意义了。这样拿到的永远是最小集合。</p>
+<p><strong>④ 只渲染脏组件，直接发子树。</strong> 对每个脏组件重新 <code>render()</code>，把结果序列成 JSON 下发。树里带的是每个事件的 action ID，对应的 handler 表留在服务端，前端按 ID 回传。前端收到的是「替换 <code>/children/1</code> 这一整块」——<code>replaceChild</code>，不比较差异。</p>
+<p><strong>⑤ handler 表从会话树重建。</strong> 序列化只负责出 JSON，序列化返回的 handler 表不参与下发；服务端随后走一遍 <code>collectHandlersFromTree</code>，把整棵会话树的 handler 重新注册进会话。action ID 在创建 VNode 时就分配好了，所以两次渲染之间 ID 不会漂——这正好治了旧通路那个 bug。</p>
+<h2 id="换来了什么代价是什么"><a href="#换来了什么代价是什么" class="headerlink" title="换来了什么，代价是什么"></a>换来了什么，代价是什么</h2>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th>旧通路</th>
+					<th>现在</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>每次交互算多少</td>
+					<td>全树 render + 全量 diff</td>
+					<td>只算脏组件</td>
+			</tr>
+			<tr>
+					<td>下发的粒度</td>
+					<td>属性级补丁，多个</td>
+					<td>整块子树，通常一个</td>
+			</tr>
+			<tr>
+					<td>handler ID</td>
+					<td>全局递增，跨 render 会漂</td>
+					<td>跟着子树一起重发</td>
+			</tr>
+			<tr>
+					<td>前端要做的事</td>
+					<td>逐个 patch 应用</td>
+					<td><code>replaceChild</code> 一次</td>
+			</tr>
+	</tbody>
+</table>
+<p>代价也很实在：</p>
+<p><strong>路径是维护出来的。</strong> 组件得知道自己在树里的位置，这依赖渲染时压栈的顺序正确。一旦有组件被条件渲染、或者列表顺序变化，路径就可能对不上——这是这套方案最脆弱的地方。</p>
+<p><strong>整块替换比属性更新传得多。</strong> 一个组件只改了一个文字，也要把整棵子树发过去。省的是服务端 CPU，费的是带宽。这个场景里 CPU 比带宽贵，子树通常也不大，所以划算。</p>
+<p><strong>前端不再有「理解」界面的能力。</strong> 它只是个执行器：收到哪块就换哪块。好处是不会出「diff 算错导致界面和服务端不一致」这种问题，坏处是任何局部优化都得在服务端做。</p>
+<h2 id="这条路适合谁"><a href="#这条路适合谁" class="headerlink" title="这条路适合谁"></a>这条路适合谁</h2>
+<p>服务端驱动 UI 的框架（LiveView、Hotwire 这类）大多也走「服务端算、客户端换」的路子，区别在于服务端算完之后发什么：发差异、发 HTML 片段、还是发序列化的子树。</p>
+<p>cjxt 选的是最后一种，因为它保住了组件树——服务端仍然知道整个界面长什么样，只是不再需要为新旧两棵树做比较。</p>
+<p><strong>如果你的界面交互很密、状态又都小，这套记账法很划算</strong>：每次只算真正变了的那一块，而且永远不会出现「diff 漏了什么」。</p>
+<p><strong>反过来，如果一次交互会大面积改界面</strong>，那还是会退化成全量重发——记账不是魔法，它只是把「算哪些」这件事从运行时挪到了写代码的时候。</p>
+<hr>
+<p>仓库：<a href="https://atomgit.com/ystyle/cjxt" target="_blank" rel="noopener">atomgit.com/ystyle/cjxt</a>
+，中心仓 <code>cjxt</code> 最新 1.5.2。这套通路的实现集中在 <code>src/app.cj</code> 的 <code>sendPatch</code> 和 <code>src/renderctx.cj</code> 的 <code>collectDirty</code> 里。</p>
+
+      </div>
+
+      <blockquote class="post-copyright">
+        <div class="content">
+          <span class="post-time">
+            Last updated: <time datetime="2026-11-29T09:00:00&#43;08:00" itemprop="dateUpdated">2026-11-29 09:00:00</time>
+          </span><br>
+          本文链接：<a href="/2026/11/29/cjxt-no-virtual-dom/" target="_blank" rel="external">https://ystyle.top/2026/11/29/cjxt-no-virtual-dom/</a><br><span>博客内容遵循 <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">知识共享 署名 - 非商业性 - 相同方式共享 4.0协议</a></span>
+        </div>
+        <footer>
+          <a href="https://ystyle.top/">
+            <img src="/img/avatar.jpg" alt="YSTYLE">
+            YSTYLE
+          </a>
+        </footer>
+      </blockquote>
+
+      <div class="post-footer">
+        
+        <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BB%93%E9%A2%89/">仓颉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/cjxt/">cjxt</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Web/">Web</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/UI%E6%A1%86%E6%9E%B6/">UI框架</a></li></ul>
+        
+
+        
+        
+        <div class="page-share-wrap">
+          <div class="page-share" id="pageShare">
+  <ul class="reset share-icons">
+    <li>
+      <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f29%2fcjxt-no-virtual-dom%2f&title=%e3%80%8a%e7%a0%8d%e6%8e%89%20diffTree%ef%bc%9a%e6%9c%8d%e5%8a%a1%e7%ab%af%e9%a9%b1%e5%8a%a8%e7%9a%84%20UI%ef%bc%8c%e6%80%8e%e4%b9%88%e5%8f%aa%e9%87%8d%e6%b8%b2%e6%9f%93%e8%84%8f%e7%9a%84%e9%82%a3%e5%9d%97%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&pic=https%3a%2f%2fystyle.top%2fimg%2favatar.jpg" data-title="微博">
+        <i class="icon icon-weibo"></i>
+      </a>
+    </li>
+    <li>
+      <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+        <i class="icon icon-weixin"></i>
+      </a>
+    </li>
+    <li>
+      <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f29%2fcjxt-no-virtual-dom%2f&title=%e3%80%8a%e7%a0%8d%e6%8e%89%20diffTree%ef%bc%9a%e6%9c%8d%e5%8a%a1%e7%ab%af%e9%a9%b1%e5%8a%a8%e7%9a%84%20UI%ef%bc%8c%e6%80%8e%e4%b9%88%e5%8f%aa%e9%87%8d%e6%b8%b2%e6%9f%93%e8%84%8f%e7%9a%84%e9%82%a3%e5%9d%97%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&source=cjxt%20%e6%98%af%e4%b8%80%e4%b8%aa%e4%bb%93%e9%a2%89%e5%86%99%e7%9a%84%e6%9c%8d%e5%8a%a1%e7%ab%af%e9%a9%b1%e5%8a%a8%20UI%20%e6%a1%86%e6%9e%b6%ef%bc%9a%e7%95%8c%e9%9d%a2%e8%b7%91%e5%9c%a8%e6%b5%8f%e8%a7%88%e5%99%a8%e9%87%8c%ef%bc%8c%e7%bb%84%e4%bb%b6%e6%a0%91%e8%b7%91%e5%9c%a8%e6%9c%8d%e5%8a%a1%e7%ab%af%ef%bc%8c%e4%ba%a4%e4%ba%92%e9%9d%a0%20WebSocket%20%e5%be%80%e8%bf%94%e3%80%82%e8%a7%84%e6%a8%a1%20243%20%e4%b8%aa%e6%96%87%e4%bb%b6%e3%80%8137065%20%e8%a1%8c%ef%bc%8c%e4%b8%ad%e5%bf%83%20%e2%80%a6" data-title=" QQ">
+        <i class="icon icon-qq"></i>
+      </a>
+    </li>
+    <li>
+      <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fystyle.top%2f2026%2f11%2f29%2fcjxt-no-virtual-dom%2f" data-title=" Facebook">
+        <i class="icon icon-facebook"></i>
+      </a>
+    </li>
+    <li>
+      <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=%e3%80%8a%e7%a0%8d%e6%8e%89%20diffTree%ef%bc%9a%e6%9c%8d%e5%8a%a1%e7%ab%af%e9%a9%b1%e5%8a%a8%e7%9a%84%20UI%ef%bc%8c%e6%80%8e%e4%b9%88%e5%8f%aa%e9%87%8d%e6%b8%b2%e6%9f%93%e8%84%8f%e7%9a%84%e9%82%a3%e5%9d%97%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&url=https%3a%2f%2fystyle.top%2f2026%2f11%2f29%2fcjxt-no-virtual-dom%2f&via=https%3a%2f%2fystyle.top%2f" data-title=" Twitter">
+        <i class="icon icon-twitter"></i>
+      </a>
+    </li>
+    <li>
+      
+      <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f29%2fcjxt-no-virtual-dom%2f" data-title=" Google+">
+        <i class="icon icon-google-plus"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+
+          <a href="javascript:;" id="shareFab" class="page-share-fab waves-effect waves-circle">
+            <i class="icon icon-share-alt icon-lg"></i>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+
+    
+    
+    
+    <nav class="post-nav flex-row flex-justify-between">
+      
+      <div class="waves-block waves-effect prev">
+        <a href="/2026/11/27/cangjie-agent-ecosystem/" id="post-prev" class="post-nav-link">
+          <div class="tips"><i class="icon icon-angle-left icon-lg icon-pr"></i> 前一篇</div>
+          <h4 class="title">一条模型调用和一个 Agent 之间，差六块</h4>
+        </a>
+      </div>
+      
+      
+      <div class="waves-block waves-effect next">
+        <a href="/2026/11/30/cjvs-four-years/" id="post-next" class="post-nav-link">
+          <div class="tips">下一篇 <i class="icon icon-angle-right icon-lg icon-pl"></i></div>
+          <h4 class="title">切不回去了：一个版本管理工具跟着仓颉走的四年</h4>
+        </a>
+      </div>
+      
+    </nav>
+    
+
+    
+    
+
+<section class="comments" id="comments">
+  <div id="gitalk-container"></div>
+  <link rel="stylesheet" href="/css/gitalk.css">
+  <script src="/js/gitalk.min.js"></script>
+  <script>
+    var id = location.pathname
+    if (location.pathname.length > 50) {
+      id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
+    }
+    const gitalk = new Gitalk({
+      clientID: '1f887c79a8b9b9fbec12',
+      clientSecret: '05033003da5f8a5809b903806420690a665b0ea0',
+      repo: 'ystyle.github.io',
+      owner: 'ystyle',
+      admin: ['ystyle'],
+      id: id,
+      title: document.title.split('|')[0],
+      distractionFreeMode: false
+    })
+    gitalk.render('gitalk-container')
+  </script>
+</section>
+
+
+  </article>
+</div>
+
+    
+<footer class="footer">
+  <div class="bottom">
+    <p>
+      <span>Power by <a href="http://ystyle.top/" target="_blank">东方星痕</a></span>
+      <span>东方星痕 &copy; 2015 - 2026</span>
+      <span><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021106688号-1</a></span>
+      <div style="width:300px;margin:0 auto; padding:20px 0;">
+        <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44010502002055" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;">
+          <img src="/img/record-icon.png" style="float:left;" alt="">
+          <p style="float:left;height:20px;line-height:20px;margin: 0px 0px 0px 5px; color:#939393;">
+            粤公网安备 44010502002055号
+          </p>
+        </a>
+      </div>
+    </p>
+  </div>
+</footer>
+
+  </main>
+
+  
+<div class="mask" id="mask"></div>
+<a href="javascript:;" id="gotop" class="waves-effect waves-circle waves-light"><span class="icon icon-lg icon-chevron-up"></span></a>
+
+  <div class="global-share" id="globalShare">
+  <ul class="reset share-icons">
+    <li>
+      <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f29%2fcjxt-no-virtual-dom%2f&title=%e3%80%8a%e7%a0%8d%e6%8e%89%20diffTree%ef%bc%9a%e6%9c%8d%e5%8a%a1%e7%ab%af%e9%a9%b1%e5%8a%a8%e7%9a%84%20UI%ef%bc%8c%e6%80%8e%e4%b9%88%e5%8f%aa%e9%87%8d%e6%b8%b2%e6%9f%93%e8%84%8f%e7%9a%84%e9%82%a3%e5%9d%97%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&pic=https%3a%2f%2fystyle.top%2fimg%2favatar.jpg" data-title="微博">
+        <i class="icon icon-weibo"></i>
+      </a>
+    </li>
+    <li>
+      <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+        <i class="icon icon-weixin"></i>
+      </a>
+    </li>
+    <li>
+      <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f29%2fcjxt-no-virtual-dom%2f&title=%e3%80%8a%e7%a0%8d%e6%8e%89%20diffTree%ef%bc%9a%e6%9c%8d%e5%8a%a1%e7%ab%af%e9%a9%b1%e5%8a%a8%e7%9a%84%20UI%ef%bc%8c%e6%80%8e%e4%b9%88%e5%8f%aa%e9%87%8d%e6%b8%b2%e6%9f%93%e8%84%8f%e7%9a%84%e9%82%a3%e5%9d%97%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&source=cjxt%20%e6%98%af%e4%b8%80%e4%b8%aa%e4%bb%93%e9%a2%89%e5%86%99%e7%9a%84%e6%9c%8d%e5%8a%a1%e7%ab%af%e9%a9%b1%e5%8a%a8%20UI%20%e6%a1%86%e6%9e%b6%ef%bc%9a%e7%95%8c%e9%9d%a2%e8%b7%91%e5%9c%a8%e6%b5%8f%e8%a7%88%e5%99%a8%e9%87%8c%ef%bc%8c%e7%bb%84%e4%bb%b6%e6%a0%91%e8%b7%91%e5%9c%a8%e6%9c%8d%e5%8a%a1%e7%ab%af%ef%bc%8c%e4%ba%a4%e4%ba%92%e9%9d%a0%20WebSocket%20%e5%be%80%e8%bf%94%e3%80%82%e8%a7%84%e6%a8%a1%20243%20%e4%b8%aa%e6%96%87%e4%bb%b6%e3%80%8137065%20%e8%a1%8c%ef%bc%8c%e4%b8%ad%e5%bf%83%20%e2%80%a6" data-title=" QQ">
+        <i class="icon icon-qq"></i>
+      </a>
+    </li>
+    <li>
+      <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fystyle.top%2f2026%2f11%2f29%2fcjxt-no-virtual-dom%2f" data-title=" Facebook">
+        <i class="icon icon-facebook"></i>
+      </a>
+    </li>
+    <li>
+      <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=%e3%80%8a%e7%a0%8d%e6%8e%89%20diffTree%ef%bc%9a%e6%9c%8d%e5%8a%a1%e7%ab%af%e9%a9%b1%e5%8a%a8%e7%9a%84%20UI%ef%bc%8c%e6%80%8e%e4%b9%88%e5%8f%aa%e9%87%8d%e6%b8%b2%e6%9f%93%e8%84%8f%e7%9a%84%e9%82%a3%e5%9d%97%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&url=https%3a%2f%2fystyle.top%2f2026%2f11%2f29%2fcjxt-no-virtual-dom%2f&via=https%3a%2f%2fystyle.top%2f" data-title=" Twitter">
+        <i class="icon icon-twitter"></i>
+      </a>
+    </li>
+    <li>
+      
+      <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f29%2fcjxt-no-virtual-dom%2f" data-title=" Google+">
+        <i class="icon icon-google-plus"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+<div class="page-modal wx-share" id="wxShare">
+  <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
+  <p>扫一扫，分享到微信</p>
+  
+  <img src="" alt="微信分享二维码" id="wxShareQrcode" data-url="https://ystyle.top/2026/11/29/cjxt-no-virtual-dom/">
+</div>
+
+
+  
+<div class="search-panel" id="search-panel">
+  <ul class="search-result" id="search-result"></ul>
+</div>
+<template id="search-tpl">
+<li class="item">
+  <a href="{path}" class="waves-block waves-effect">
+    <div class="title ellipsis" title="{title}">{title}</div>
+    <div class="flex-row flex-middle">
+      <div class="tags ellipsis">
+        {tags}
+      </div>
+      <time class="flex-col time">{date}</time>
+    </div>
+  </a>
+</li>
+</template>
+
+
+  
+  <script src="/js/waves.min.js"></script>
+  <script>
+  var BLOG = { ROOT: '\/', SHARE:  true , REWARD: false };
+  </script>
+  <script src="/js/main.min.js"></script>
+  
+  <script src="/js/search.min.js" defer></script>
+
+  
+  <script src="/js/qrcode.min.js"></script>
+  <script>
+  (function () {
+    var el = document.getElementById('wxShareQrcode');
+    if (!el || typeof qrcode !== 'function') return;
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(el.getAttribute('data-url'));
+      qr.make();
+      el.src = qr.createDataURL(4, 8);
+    } catch (e) {   }
+  })();
+  </script>
+
+  
+  
+<template id="title-change"
+          data-normal="欢迎回来╮(╯▽╰)╭"
+          data-leave="东方星痕的博客"></template>
+<script>
+(function () {
+  var el = document.getElementById('title-change');
+  if (!el) return;
+
+  var LEAVE = el.getAttribute('data-leave');
+  var NORMAL = el.getAttribute('data-normal');
+  var OriginTitile = document.title, titleTime;
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      document.title = LEAVE;
+      clearTimeout(titleTime);
+    } else {
+      document.title = NORMAL;
+      titleTime = setTimeout(function () {
+        document.title = OriginTitile;
+      }, 2000);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

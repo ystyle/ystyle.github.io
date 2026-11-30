@@ -4,12 +4,28 @@
   <subtitle>请你给我力量，给我方向， 用风一样的翅膀，更用力的飞翔.</subtitle>
   <link href="/atom.xml" rel="self"/>
   <link href="https://ystyle.top/"/>
-  <updated>2026-11-30T00:00:00.000Z</updated>
+  <updated>2026-11-30T01:00:00.000Z</updated>
   <id>https://ystyle.top/</id>
   <author>
     <name>YSTYLE</name>
   </author>
   <generator uri="https://gohugo.io/">Hugo</generator>
+  <entry>
+    <title>一轮安全测试，一个 UI 框架补了五个洞</title>
+    <link href="https://ystyle.top/2026/11/30/cjxt-security-round/"/>
+    <id>https://ystyle.top/2026/11/30/cjxt-security-round/</id>
+    <published>2026-11-30T01:00:00.000Z</published>
+    <updated>2026-11-30T01:00:00.000Z</updated>
+    
+    <summary type="html">&lt;p&gt;cjxt 的测试在改之前是全过的。示例站构建正常，文档站也正常，日常用它写的几个站都跑得好好的。&lt;/p&gt;
+&lt;p&gt;然后做了一轮安全测试，框架层动了五个地方。这篇把这五个洞记下来。&lt;/p&gt;</summary>
+    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
+    <category term="仓颉" scheme="https://ystyle.top/tags/%E4%BB%93%E9%A2%89/"/>
+    <category term="cjxt" scheme="https://ystyle.top/tags/cjxt/"/>
+    <category term="安全" scheme="https://ystyle.top/tags/%E5%AE%89%E5%85%A8/"/>
+    <category term="Web" scheme="https://ystyle.top/tags/Web/"/>
+    
+  </entry>
   <entry>
     <title>切不回去了：一个版本管理工具跟着仓颉走的四年</title>
     <link href="https://ystyle.top/2026/11/30/cjvs-four-years/"/>
@@ -23,6 +39,22 @@
     <category term="cjvs" scheme="https://ystyle.top/tags/cjvs/"/>
     <category term="工具链" scheme="https://ystyle.top/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/"/>
     <category term="版本管理" scheme="https://ystyle.top/tags/%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86/"/>
+    
+  </entry>
+  <entry>
+    <title>砍掉 diffTree：服务端驱动的 UI，怎么只重渲染脏的那块</title>
+    <link href="https://ystyle.top/2026/11/29/cjxt-no-virtual-dom/"/>
+    <id>https://ystyle.top/2026/11/29/cjxt-no-virtual-dom/</id>
+    <published>2026-11-29T01:00:00.000Z</published>
+    <updated>2026-11-29T01:00:00.000Z</updated>
+    
+    <summary type="html">&lt;p&gt;cjxt 是一个仓颉写的服务端驱动 UI 框架：界面跑在浏览器里，组件树跑在服务端，交互靠 WebSocket 往返。规模 243 个文件、37065 行，中心仓最新 1.5.2。&lt;/p&gt;
+&lt;p&gt;这类框架绕不开一个问题：&lt;strong&gt;一次点击之后，怎么让浏览器看到新界面。&lt;/strong&gt;&lt;/p&gt;</summary>
+    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
+    <category term="仓颉" scheme="https://ystyle.top/tags/%E4%BB%93%E9%A2%89/"/>
+    <category term="cjxt" scheme="https://ystyle.top/tags/cjxt/"/>
+    <category term="Web" scheme="https://ystyle.top/tags/Web/"/>
+    <category term="UI框架" scheme="https://ystyle.top/tags/UI%E6%A1%86%E6%9E%B6/"/>
     
   </entry>
   <entry>
@@ -372,54 +404,6 @@
     <category term="数据库" scheme="https://ystyle.top/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
     <category term="索引" scheme="https://ystyle.top/tags/%E7%B4%A2%E5%BC%95/"/>
     <category term="性能优化" scheme="https://ystyle.top/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/"/>
-    
-  </entry>
-  <entry>
-    <title>给 Agent 造一座记忆塔（二）：我去测了它，错了两次</title>
-    <link href="https://ystyle.top/2026/10/16/time-layered-memory-measured/"/>
-    <id>https://ystyle.top/2026/10/16/time-layered-memory-measured/</id>
-    <published>2026-10-16T02:00:00.000Z</published>
-    <updated>2026-10-16T02:00:00.000Z</updated>
-    
-    <summary type="html">&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;忆时塔（Chronomem）实测报告 · 下篇&lt;/strong&gt;&lt;/p&gt;
-&lt;p align=&#34;center&#34;&gt;&lt;em&gt;结果最好看的部分，是「我的测量方法错了」&lt;/em&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;这是&lt;strong&gt;实证论文&lt;/strong&gt;的博客版——position 论文（AiraXiv 2610.0035）提出评估计划，&lt;br&gt;
-&lt;a href=&#34;https://ystyle.top/2026/10/16/time-layered-memory-tower/&#34;&gt;上篇&lt;/a&gt;
-讲那份设计，&lt;br&gt;
-本文报告执行结果。评估工具与原始结果归档：&lt;br&gt;
-&lt;a href=&#34;https://atomgit.com/ystyle/chronomem&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;atomgit.com/ystyle/chronomem&lt;/a&gt;
-（&lt;code&gt;bench/&lt;/code&gt; 与 &lt;code&gt;bench/results/&lt;/code&gt;）。&lt;/p&gt;</summary>
-    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
-    <category term="Cangjie" scheme="https://ystyle.top/tags/Cangjie/"/>
-    <category term="MCP" scheme="https://ystyle.top/tags/MCP/"/>
-    <category term="忆时塔" scheme="https://ystyle.top/tags/%E5%BF%86%E6%97%B6%E5%A1%94/"/>
-    <category term="Agent记忆" scheme="https://ystyle.top/tags/Agent%E8%AE%B0%E5%BF%86/"/>
-    <category term="基准测试" scheme="https://ystyle.top/tags/%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/"/>
-    
-  </entry>
-  <entry>
-    <title>给 Agent 造一座记忆塔（一）：扁平存储与一次性压缩之间</title>
-    <link href="https://ystyle.top/2026/10/16/time-layered-memory-tower/"/>
-    <id>https://ystyle.top/2026/10/16/time-layered-memory-tower/</id>
-    <published>2026-10-16T02:00:00.000Z</published>
-    <updated>2026-10-16T02:00:00.000Z</updated>
-    
-    <summary type="html">&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;忆时塔（Chronomem）设计论文导读 · 上篇&lt;/strong&gt;&lt;/p&gt;
-&lt;p align=&#34;center&#34;&gt;&lt;em&gt;扁平存储与一次性压缩之间，还缺一种记忆&lt;/em&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;这套设计我写成了 &lt;strong&gt;position 论文&lt;/strong&gt;（AiraXiv &lt;strong&gt;2610.0035&lt;/strong&gt;），&lt;br&gt;
-对应的实证论文是&lt;a href=&#34;https://ystyle.top/2026/10/16/time-layered-memory-measured/&#34;&gt;下篇&lt;/a&gt;
-的主题。&lt;br&gt;
-代码与完整技术设计：&lt;a href=&#34;https://atomgit.com/ystyle/chronomem&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;atomgit.com/ystyle/chronomem&lt;/a&gt;
-。&lt;br&gt;
-本文是博客版，讲动机与设计取舍；严格定义与参考文献见论文。&lt;/p&gt;</summary>
-    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
-    <category term="Cangjie" scheme="https://ystyle.top/tags/Cangjie/"/>
-    <category term="MCP" scheme="https://ystyle.top/tags/MCP/"/>
-    <category term="忆时塔" scheme="https://ystyle.top/tags/%E5%BF%86%E6%97%B6%E5%A1%94/"/>
-    <category term="Agent记忆" scheme="https://ystyle.top/tags/Agent%E8%AE%B0%E5%BF%86/"/>
-    <category term="chronomem" scheme="https://ystyle.top/tags/chronomem/"/>
     
   </entry>
 </feed>

@@ -10,9 +10,23 @@
 		
 		
 		
-			<lastBuildDate>Fri, 13 Nov 2026 10:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/tags/cjxt/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>一轮安全测试，一个 UI 框架补了五个洞</title>
+				<link>https://ystyle.top/2026/11/30/cjxt-security-round/</link>
+				<pubDate>Mon, 30 Nov 2026 09:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/11/30/cjxt-security-round/</guid>
+				<description>&lt;p&gt;cjxt 的测试在改之前是全过的。示例站构建正常，文档站也正常，日常用它写的几个站都跑得好好的。&lt;/p&gt;&#xA;&lt;p&gt;然后做了一轮安全测试，框架层动了五个地方。这篇把这五个洞记下来。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>砍掉 diffTree：服务端驱动的 UI，怎么只重渲染脏的那块</title>
+				<link>https://ystyle.top/2026/11/29/cjxt-no-virtual-dom/</link>
+				<pubDate>Sun, 29 Nov 2026 09:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/11/29/cjxt-no-virtual-dom/</guid>
+				<description>&lt;p&gt;cjxt 是一个仓颉写的服务端驱动 UI 框架：界面跑在浏览器里，组件树跑在服务端，交互靠 WebSocket 往返。规模 243 个文件、37065 行，中心仓最新 1.5.2。&lt;/p&gt;&#xA;&lt;p&gt;这类框架绕不开一个问题：&lt;strong&gt;一次点击之后，怎么让浏览器看到新界面。&lt;/strong&gt;&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>cjreg：用仓颉写一个私有中心仓，Web 界面不用写一行 JS</title>
 				<link>https://ystyle.top/2026/11/13/cjreg-private-registry/</link>

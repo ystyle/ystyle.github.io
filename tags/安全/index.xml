@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>安全 on 东方星痕</title>
+		<link>https://ystyle.top/tags/%E5%AE%89%E5%85%A8/</link>
+		<description>Recent content in 安全 on 东方星痕</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://ystyle.top/tags/%E5%AE%89%E5%85%A8/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>一轮安全测试，一个 UI 框架补了五个洞</title>
+				<link>https://ystyle.top/2026/11/30/cjxt-security-round/</link>
+				<pubDate>Mon, 30 Nov 2026 09:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/11/30/cjxt-security-round/</guid>
+				<description>&lt;p&gt;cjxt 的测试在改之前是全过的。示例站构建正常，文档站也正常，日常用它写的几个站都跑得好好的。&lt;/p&gt;&#xA;&lt;p&gt;然后做了一轮安全测试，框架层动了五个地方。这篇把这五个洞记下来。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
