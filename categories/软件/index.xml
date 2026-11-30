@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Fri, 27 Nov 2026 09:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Mon, 30 Nov 2026 08:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>切不回去了：一个版本管理工具跟着仓颉走的四年</title>
+				<link>https://ystyle.top/2026/11/30/cjvs-four-years/</link>
+				<pubDate>Mon, 30 Nov 2026 08:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/11/30/cjvs-four-years/</guid>
+				<description>&lt;p&gt;cjvs 是一个仓颉版本切换工具，用法跟 nvm 差不多：装一个版本、切过去、env 一下就能用。第一版提交在 &lt;strong&gt;2022-10-17&lt;/strong&gt;，手上那个包是 10 月 1 日发的 &lt;strong&gt;0.33.3&lt;/strong&gt;——内测从 2021 年 9 月的 0.20.4 一路走到这里，编译器只有内测用户拿得到。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>一条模型调用和一个 Agent 之间，差六块</title>
 				<link>https://ystyle.top/2026/11/27/cangjie-agent-ecosystem/</link>
@@ -145,13 +152,6 @@
 				<pubDate>Fri, 16 Oct 2026 10:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/2026/10/16/time-layered-memory-tower/</guid>
 				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;忆时塔（Chronomem）设计论文导读 · 上篇&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;扁平存储与一次性压缩之间，还缺一种记忆&lt;/em&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;这套设计我写成了 &lt;strong&gt;position 论文&lt;/strong&gt;（AiraXiv &lt;strong&gt;2610.0035&lt;/strong&gt;），&lt;br&gt;&#xA;对应的实证论文是&lt;a href=&#34;https://ystyle.top/2026/10/16/time-layered-memory-measured/&#34;&gt;下篇&lt;/a&gt;&#xA;的主题。&lt;br&gt;&#xA;代码与完整技术设计：&lt;a href=&#34;https://atomgit.com/ystyle/chronomem&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;atomgit.com/ystyle/chronomem&lt;/a&gt;&#xA;。&lt;br&gt;&#xA;本文是博客版，讲动机与设计取舍；严格定义与参考文献见论文。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>一段代码，两个系统：仓颉怎么处理「跨平台」这件事</title>
-				<link>https://ystyle.top/2026/10/15/cangjie-multiplatform-from-zero/</link>
-				<pubDate>Thu, 15 Oct 2026 11:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/2026/10/15/cangjie-multiplatform-from-zero/</guid>
-				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;写给第一次接触「跨平台」的仓颉学习者&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;从「为什么要跨平台」讲到亲手跑通一个例子&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;code&gt;Cangjie&lt;/code&gt; · &lt;code&gt;入门&lt;/code&gt; · &lt;code&gt;跨平台&lt;/code&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;这篇不假设你学过任何其他编程语言，也不假设你懂操作系统内部。&lt;/p&gt;&#xA;&lt;p&gt;如果你刚学仓颉，听到「跨平台」「条件编译」「common/specific」这些词一头雾水——这篇就是给你的。我们从一个最朴素的问题开始：&lt;strong&gt;同一段代码，为什么不能在所有电脑上跑？&lt;/strong&gt;&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

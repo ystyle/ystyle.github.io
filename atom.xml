@@ -4,12 +4,27 @@
   <subtitle>请你给我力量，给我方向， 用风一样的翅膀，更用力的飞翔.</subtitle>
   <link href="/atom.xml" rel="self"/>
   <link href="https://ystyle.top/"/>
-  <updated>2026-11-27T01:00:00.000Z</updated>
+  <updated>2026-11-30T00:00:00.000Z</updated>
   <id>https://ystyle.top/</id>
   <author>
     <name>YSTYLE</name>
   </author>
   <generator uri="https://gohugo.io/">Hugo</generator>
+  <entry>
+    <title>切不回去了：一个版本管理工具跟着仓颉走的四年</title>
+    <link href="https://ystyle.top/2026/11/30/cjvs-four-years/"/>
+    <id>https://ystyle.top/2026/11/30/cjvs-four-years/</id>
+    <published>2026-11-30T00:00:00.000Z</published>
+    <updated>2026-11-30T00:00:00.000Z</updated>
+    
+    <summary type="html">&lt;p&gt;cjvs 是一个仓颉版本切换工具，用法跟 nvm 差不多：装一个版本、切过去、env 一下就能用。第一版提交在 &lt;strong&gt;2022-10-17&lt;/strong&gt;，手上那个包是 10 月 1 日发的 &lt;strong&gt;0.33.3&lt;/strong&gt;——内测从 2021 年 9 月的 0.20.4 一路走到这里，编译器只有内测用户拿得到。&lt;/p&gt;</summary>
+    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
+    <category term="仓颉" scheme="https://ystyle.top/tags/%E4%BB%93%E9%A2%89/"/>
+    <category term="cjvs" scheme="https://ystyle.top/tags/cjvs/"/>
+    <category term="工具链" scheme="https://ystyle.top/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/"/>
+    <category term="版本管理" scheme="https://ystyle.top/tags/%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86/"/>
+    
+  </entry>
   <entry>
     <title>一条模型调用和一个 Agent 之间，差六块</title>
     <link href="https://ystyle.top/2026/11/27/cangjie-agent-ecosystem/"/>
@@ -307,7 +322,7 @@
     <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
     <category term="Cangjie" scheme="https://ystyle.top/tags/Cangjie/"/>
     <category term="sunku" scheme="https://ystyle.top/tags/sunku/"/>
-    <category term="redis" scheme="https://ystyle.top/tags/redis/"/>
+    <category term="Redis" scheme="https://ystyle.top/tags/Redis/"/>
     <category term="缓存" scheme="https://ystyle.top/tags/%E7%BC%93%E5%AD%98/"/>
     <category term="数据库" scheme="https://ystyle.top/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
     
@@ -405,26 +420,6 @@
     <category term="忆时塔" scheme="https://ystyle.top/tags/%E5%BF%86%E6%97%B6%E5%A1%94/"/>
     <category term="Agent记忆" scheme="https://ystyle.top/tags/Agent%E8%AE%B0%E5%BF%86/"/>
     <category term="chronomem" scheme="https://ystyle.top/tags/chronomem/"/>
-    
-  </entry>
-  <entry>
-    <title>一段代码，两个系统：仓颉怎么处理「跨平台」这件事</title>
-    <link href="https://ystyle.top/2026/10/15/cangjie-multiplatform-from-zero/"/>
-    <id>https://ystyle.top/2026/10/15/cangjie-multiplatform-from-zero/</id>
-    <published>2026-10-15T03:00:00.000Z</published>
-    <updated>2026-10-15T03:00:00.000Z</updated>
-    
-    <summary type="html">&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;写给第一次接触「跨平台」的仓颉学习者&lt;/strong&gt;&lt;/p&gt;
-&lt;p align=&#34;center&#34;&gt;&lt;em&gt;从「为什么要跨平台」讲到亲手跑通一个例子&lt;/em&gt;&lt;/p&gt;
-&lt;p align=&#34;center&#34;&gt;&lt;code&gt;Cangjie&lt;/code&gt; · &lt;code&gt;入门&lt;/code&gt; · &lt;code&gt;跨平台&lt;/code&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;这篇不假设你学过任何其他编程语言，也不假设你懂操作系统内部。&lt;/p&gt;
-&lt;p&gt;如果你刚学仓颉，听到「跨平台」「条件编译」「common/specific」这些词一头雾水——这篇就是给你的。我们从一个最朴素的问题开始：&lt;strong&gt;同一段代码，为什么不能在所有电脑上跑？&lt;/strong&gt;&lt;/p&gt;</summary>
-    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
-    <category term="Cangjie" scheme="https://ystyle.top/tags/Cangjie/"/>
-    <category term="跨平台" scheme="https://ystyle.top/tags/%E8%B7%A8%E5%B9%B3%E5%8F%B0/"/>
-    <category term="入门" scheme="https://ystyle.top/tags/%E5%85%A5%E9%97%A8/"/>
-    <category term="mmap-cj" scheme="https://ystyle.top/tags/mmap-cj/"/>
     
   </entry>
 </feed>

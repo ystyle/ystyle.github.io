@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Fri, 27 Nov 2026 09:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Mon, 30 Nov 2026 08:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/tags/%E4%BB%93%E9%A2%89/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>切不回去了：一个版本管理工具跟着仓颉走的四年</title>
+				<link>https://ystyle.top/2026/11/30/cjvs-four-years/</link>
+				<pubDate>Mon, 30 Nov 2026 08:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/11/30/cjvs-four-years/</guid>
+				<description>&lt;p&gt;cjvs 是一个仓颉版本切换工具，用法跟 nvm 差不多：装一个版本、切过去、env 一下就能用。第一版提交在 &lt;strong&gt;2022-10-17&lt;/strong&gt;，手上那个包是 10 月 1 日发的 &lt;strong&gt;0.33.3&lt;/strong&gt;——内测从 2021 年 9 月的 0.20.4 一路走到这里，编译器只有内测用户拿得到。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>一条模型调用和一个 Agent 之间，差六块</title>
 				<link>https://ystyle.top/2026/11/27/cangjie-agent-ecosystem/</link>

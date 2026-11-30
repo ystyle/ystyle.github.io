@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>切不回去了：一个版本管理工具跟着仓颉走的四年 | 东方星痕</title>
+  
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <link rel="stylesheet" href="/css/chroma-fix.css">
+  
+  <link rel="stylesheet" href="/css/theme-fix.css">
+  
+  
+
+<script>var _hmt = _hmt || []</script>
+<script async src="https://hm.baidu.com/hm.js?10658703a526f24446a8cbedef8d287f"></script>
+
+
+<script>
+(function () {
+  var bp = document.createElement('script');
+  var curProtocol = window.location.protocol.split(':')[0];
+  bp.src = curProtocol === 'https'
+    ? 'https://zz.bdstatic.com/linksubmit/push.js'
+    : 'http://push.zhanzhang.baidu.com/push.js';
+  var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(bp, s);
+})();
+</script>
+
+
+</head>
+<body>
+  
+  <div id="loading" class="active"></div>
+
+  
+
+<aside id="menu">
+  <div class="inner flex-row-vertical">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menu-off">
+      <i class="icon icon-lg icon-close"></i>
+    </a>
+    <div class="brand-wrap" style="background-image:url(/img/brand.jpg)">
+      <div class="brand">
+        <a href="/" class="avatar waves-effect waves-circle waves-light">
+          <img src="/img/avatar.jpg" alt="YSTYLE">
+        </a>
+        <hgroup class="introduce">
+          <h5 class="nickname">YSTYLE</h5>
+          <a class="mail" href="mailto:lxy5266@live.com">lxy5266@live.com</a>
+        </hgroup>
+      </div>
+    </div>
+    <div class="scroll-wrap flex-col">
+      <ul class="nav">
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/">
+            <i class="icon icon-lg icon-home"></i>
+            主页
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/archives">
+            <i class="icon icon-lg icon-archives"></i>
+            归档
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/tags">
+            <i class="icon icon-lg icon-tags"></i>
+            标签
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/categories">
+            <i class="icon icon-lg icon-th-list"></i>
+            分类
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="https://github.com/ystyle" target="_blank">
+            <i class="icon icon-lg icon-github"></i>
+            项目
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="http://www.weibo.com/512308314" target="_blank">
+            <i class="icon icon-lg icon-weibo"></i>
+            微博
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/atom.xml" target="_blank">
+            <i class="icon icon-lg icon-rss"></i>
+            订阅
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/friends">
+            <i class="icon icon-lg icon-link"></i>
+            友链
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+
+
+  <main id="main">
+    
+    <header class="top-header" id="header">
+  <div class="flex-row">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light on" id="menu-toggle">
+      <i class="icon icon-lg icon-navicon"></i>
+    </a>
+    <div class="flex-col header-title ellipsis">切不回去了：一个版本管理工具跟着仓颉走的四年</div>
+    <div class="search-wrap" id="search-wrap">
+      <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="back">
+        <i class="icon icon-lg icon-chevron-left"></i>
+      </a>
+      <input type="text" id="key" class="search-input" autocomplete="off" placeholder="搜索">
+      <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="search">
+        <i class="icon icon-lg icon-search"></i>
+      </a>
+    </div>
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menuShare">
+      <i class="icon icon-lg icon-share-alt"></i>
+    </a>
+  </div>
+</header>
+
+<header class="content-header post-header">
+  <div class="container fade-scale in">
+    <h1 class="title">切不回去了：一个版本管理工具跟着仓颉走的四年</h1>
+    <h5 class="subtitle">
+      <time datetime="2026-11-30T08:00:00&#43;08:00" itemprop="datePublished" class="page-time">2026-11-30</time>
+      <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+    </h5>
+  </div>
+</header>
+
+    
+
+<div class="container body-wrap">
+  
+  <aside class="post-widget">
+    <nav class="post-toc-wrap" id="post-toc">
+      <h4>TOC</h4>
+      
+      
+
+
+
+  
+
+
+<ol class="post-toc">
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e4%b8%80%e5%88%87%e4%b8%8d%e5%9b%9e%e5%8e%bb%e7%9a%84%e9%82%a3%e6%ac%a1%e6%a0%b9%e5%ad%90%e5%9c%a8%e7%bc%96%e8%af%91%e5%99%a8">
+    <span class="post-toc-number">1.</span> <span class="post-toc-text">一、切不回去的那次，根子在编译器</span>
+  </a>
+  
+  <ol class="post-toc-child">
+    
+    <li class="post-toc-item post-toc-level-3">
+  
+  <a class="post-toc-link" href="#%e8%bf%98%e6%9c%89%e5%8f%a6%e4%b8%80%e7%a7%8d%e5%88%87%e4%b8%8d%e5%9b%9e%e5%8e%bb%e8%b7%9f%e9%9d%99%e6%80%81%e6%b2%a1%e5%85%b3%e7%b3%bb">
+    <span class="post-toc-number">1.1.</span> <span class="post-toc-text">还有另一种切不回去，跟静态没关系</span>
+  </a>
+  
+</li>
+
+    
+  </ol>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e4%ba%8c%e7%ac%a6%e5%8f%b7%e9%93%be%e6%8e%a5%e5%85%88%e7%bb%95%e5%bc%80%e5%90%8e%e6%9d%a5%e5%b9%b2%e8%84%86%e6%8a%8a%e5%ae%83%e4%bf%ae%e4%ba%86">
+    <span class="post-toc-number">2.</span> <span class="post-toc-text">二、符号链接：先绕开，后来干脆把它修了</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e4%b8%89%e5%b9%b3%e5%8f%b0%e4%b8%89%e4%b8%aa%e7%b3%bb%e7%bb%9f%e4%bd%86%e6%88%91%e4%b8%bb%e8%a6%81%e5%9c%a8-linux-%e4%b8%8a%e6%b5%8b">
+    <span class="post-toc-number">3.</span> <span class="post-toc-text">三、平台：三个系统，但我主要在 Linux 上测</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e5%9b%9b%e4%b8%8d%e6%83%b3%e8%ae%a9%e7%94%a8%e6%88%b7%e5%85%88%e8%a3%85%e4%b8%aa-tar">
+    <span class="post-toc-number">4.</span> <span class="post-toc-text">四、不想让用户先装个 tar</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e4%ba%94%e5%8f%91%e7%89%88%e4%b9%8b%e5%89%8d%e5%be%97%e5%85%88%e6%9c%89%e8%87%aa%e5%b7%b1">
+    <span class="post-toc-number">5.</span> <span class="post-toc-text">五、发版之前，得先有自己</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e8%bf%99%e7%b1%bb%e5%b7%a5%e5%85%b7%e7%9a%84%e7%89%b9%e6%ae%8a%e4%b9%8b%e5%a4%84">
+    <span class="post-toc-number">6.</span> <span class="post-toc-text">这类工具的特殊之处</span>
+  </a>
+  
+</li>
+
+  
+</ol>
+
+
+    </nav>
+  </aside>
+  
+
+  <article class="post-article article-type-post fade in" id="post-cjvs-four-years" itemprop="blogPost">
+    <div class="post-card">
+      <h1 class="post-card-title">切不回去了：一个版本管理工具跟着仓颉走的四年</h1>
+      <div class="post-meta">
+        <time class="post-time" datetime="2026-11-30T08:00:00&#43;08:00" itemprop="datePublished">2026-11-30</time>
+        
+        
+        <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+        
+      </div>
+
+      <div class="post-content" id="post-content" itemprop="postContent">
+        <p>cjvs 是一个仓颉版本切换工具，用法跟 nvm 差不多：装一个版本、切过去、env 一下就能用。第一版提交在 <strong>2022-10-17</strong>，手上那个包是 10 月 1 日发的 <strong>0.33.3</strong>——内测从 2021 年 9 月的 0.20.4 一路走到这里，编译器只有内测用户拿得到。</p>
+<p>四年下来 131 个提交。这篇记几件当时没想到的事。</p>
+<h2 id="一切不回去的那次根子在编译器"><a href="#一切不回去的那次根子在编译器" class="headerlink" title="一、切不回去的那次，根子在编译器"></a>一、切不回去的那次，根子在编译器</h2>
+<p>版本管理工具干的事，是<strong>把一个版本的编译器换到另一个版本</strong>。这个过程会经过一个瞬间：新版本已经生效，而工具自己是按旧版本编的。如果新旧版本的运行时库不兼容，那个瞬间 cjvs 就起不来了——<strong>而它起不来，你也没有别的工具能把它换回去</strong>。</p>
+<p>最早以为这只是编译选项没调好。后来才发现，根子在编译器那边：<strong>内测期的仓颉，很长一段时间根本不支持全静态</strong>。</p>
+
+<figure class="image-bubble">
+  <div class="img-lightbox">
+    <div class="overlay"></div>
+    <img src="/img/cjvs/01-static-ability.png" alt="编译器什么时候才有能力全静态" title="0.57.3 只是半截：runtime 能静态，libsecurec 还得动态；0.58.3 的 --static 才算完整">
+  </div>
+  <div class="image-caption">0.57.3 只是半截：runtime 能静态，libsecurec 还得动态；0.58.3 的 --static 才算完整</div>
+</figure>
+<p>图里那几段结论，是拿内测的 SDK 和编译文档逐版对出来的：0.53.4 到 0.57.2 只有 <code>--static-std</code> / <code>--static-libs</code>，而文档写明后者不含「std 及运行时模块」；0.57.3 的 SDK 里第一次出现 <code>libcangjie-runtime.a</code>，编译器也给了个<strong>没写进文档</strong>的 <code>--static-runtime</code>，但 <code>libsecurec.so</code> 还是动态的，换个机器就报 <code>cannot open shared object file</code>。</p>
+<p>边界很干净：0.57.3 不认 <code>--static</code>，0.58.3 不认 <code>--static-runtime</code>。按 SDK 包的时间，0.57.3 是 2024-11、0.58.3 是 2025-01（它的文档在 2024-12 就构建好了）。</p>
+<p>之后的发展是：0.59.6（2025-03）、0.60.5（2025-04），然后 <strong>1.0.0 在 2025-07-01 发布</strong>，内测结束。</p>
+<p><strong>所以「一个二进制跑遍所有版本」这件事，0.58.3 之前根本做不到。</strong> 工具自己就得靠运行时装起来，而它要切的那个版本，可能正好不认识这个运行时。</p>
+<p>还有一层容易忽略的边界：<code>--static</code> 静态的是仓颉自己的库，glibc、libstdc++ 仍然是动态的。它解决的是「不依赖仓颉运行时」，不是「什么都不依赖」。</p>
+<p>这种跟版节奏是能对上日期的。翻提交记录和 SDK 包的时间：</p>
+<table>
+	<thead>
+			<tr>
+					<th>编译器包</th>
+					<th>包的时间</th>
+					<th>cjvs 跟上的提交</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0.36.4</td>
+					<td>2023-01-07</td>
+					<td>2023-01-07（同一天）</td>
+			</tr>
+			<tr>
+					<td>0.38.2</td>
+					<td>2023-04-04</td>
+					<td>2023-04-04（同一天）</td>
+			</tr>
+			<tr>
+					<td>0.39.4</td>
+					<td>2023-06-30</td>
+					<td>2023-07-03（三天后）</td>
+			</tr>
+			<tr>
+					<td>0.53.4</td>
+					<td>2024-07-15</td>
+					<td>2024-07-15（同一天）</td>
+			</tr>
+	</tbody>
+</table>
+<p>工具是长在编译器发版节奏上的——它不发版，你也不用慌；它一发版，你就得跟。</p>
+<p>而 cjvs 自己的编译选项曲线，正好是这条能力线的影子：</p>
+<table>
+	<thead>
+			<tr>
+					<th>时间</th>
+					<th>compile-option</th>
+					<th>状态</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>2024-07</td>
+					<td><code>--static-std</code></td>
+					<td>那个年代能力就这么点</td>
+			</tr>
+			<tr>
+					<td>2024-12</td>
+					<td><code>--static-runtime --static-std --static-libs</code></td>
+					<td>用上了 0.57.3 那个未文档化的开关</td>
+			</tr>
+			<tr>
+					<td>2025-03</td>
+					<td><code>--static-std --static-libs</code></td>
+					<td>退回一步</td>
+			</tr>
+			<tr>
+					<td>2025-12</td>
+					<td>（清空）</td>
+					<td>全静态没了</td>
+			</tr>
+			<tr>
+					<td>2026-03</td>
+					<td><code>-Woff unused</code></td>
+					<td>只关告警，还是没静态</td>
+			</tr>
+			<tr>
+					<td>2026-04</td>
+					<td><code>--static</code></td>
+					<td>换回整包静态</td>
+			</tr>
+			<tr>
+					<td>2026-08</td>
+					<td><code>-O2 --static -Woff driver-arg -Woff unused</code></td>
+					<td>加上优化，现在是这个</td>
+			</tr>
+	</tbody>
+</table>
+<p>六次改动，来回三次。<strong>其中有个值得注意的滞后</strong>：<code>--static</code> 在 0.58.3（2025-01）就有了，cjvs 到 2026-04 才用上——中间一年多，它还在用「部分静态 + 关告警」撑着。</p>
+<p>这不是「配置没管好」，是<strong>编译器能力在变，工具只能跟着走</strong>。而且每次改都不会报错：编出来的还是能跑的二进制，只是悄悄多了一个运行时依赖，等下一个不兼容版本发布才在用户那边炸开。</p>
+<p>而让它切不回去的，也不止静态这一件事。</p>
+<h3 id="还有另一种切不回去跟静态没关系"><a href="#还有另一种切不回去跟静态没关系" class="headerlink" title="还有另一种切不回去，跟静态没关系"></a>还有另一种切不回去，跟静态没关系</h3>
+<p>当时同一版本号底下不止一套产物。包名上留着痕迹：0.33.3 到 0.37.2 有 <code>-jet</code> 的包，0.51.4 有 <code>-cjvm</code> 的包——native 一套、虚拟机一套，<strong>两者的环境变量布局不一样</strong>。</p>
+<p>切到虚拟机那套之后，环境变量还是 native 的形状；再想切回来，工具按新形状去找旧路径，找不到。于是又卡住了。</p>
+<p><strong>这跟静态那个坑不是一类。</strong> 静态是「编译器能力还不够」，这个是「同一版本号底下有两个东西，而工具假设只有一个」——建模少了一个维度。补起来也不难，难的是当时没意识到版本号不是主键。</p>
+<p>公测把虚拟机版去掉了。包名上能看出分界：0.51.4（2024-05）还有 <code>-cjvm</code>，公测之后的 0.53.4（2024-07）就只剩 native。工具这边少了一整个维度要管。</p>
+<h2 id="二符号链接先绕开后来干脆把它修了"><a href="#二符号链接先绕开后来干脆把它修了" class="headerlink" title="二、符号链接：先绕开，后来干脆把它修了"></a>二、符号链接：先绕开，后来干脆把它修了</h2>
+<p><code>env</code> 命令要干的事，是把当前版本的工具链塞进 <code>PATH</code> 和 <code>LD_LIBRARY_PATH</code>。最自然的做法是维护一个 <code>current</code> 符号链接，指向正在用的版本目录。</p>
+<p>cjpm 当时读不了符号链接，所以有了两套并存的写法：</p>
+<table>
+	<thead>
+			<tr>
+					<th>用法</th>
+					<th>做法</th>
+					<th>状态</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>cjvs env &lt;shell&gt; -stdx</code></td>
+					<td>通过符号链接导出 <code>CANGJIE_STDX_PATH</code></td>
+					<td>当时不可用（cjpm 读不了）</td>
+			</tr>
+			<tr>
+					<td><code>cjvs stdx-env</code></td>
+					<td>直接导出真实路径</td>
+					<td>推荐</td>
+			</tr>
+	</tbody>
+</table>
+<p>帮助文本里那句 <code>cjpm cannot read symlinks yet</code> 留了很久，代码注释里也有（<code>src/env/command.cj</code>）。</p>
+<p>但这件事没停在「绕开」。<strong>2025-12-30，这个限制在 cangjie_tools 那边被修掉了</strong>——PR #438「支持在 bin-dependencies 的 path-option 中使用符号链接」，关联 issue #266，已合入主线。</p>
+<p>这比绕开有意思：工具的作者同时也是使用者，撞到的问题在框架层，就去框架层改了。<strong>上游修好之后，本地那套绕法就从「必须」变成了「兼容」。</strong></p>
+<h2 id="三平台三个系统但我主要在-linux-上测"><a href="#三平台三个系统但我主要在-linux-上测" class="headerlink" title="三、平台：三个系统，但我主要在 Linux 上测"></a>三、平台：三个系统，但我主要在 Linux 上测</h2>
+<p>现在的 cjvs 三个平台都有成品包：Linux x64、Windows x64、macOS arm64。</p>
+<p>不过这条路我不算完整走过。内测期三大系统应该都有包，但我主要在 Linux 上测，哪个系统先在哪个内测版本上有的，说不准。能确定的是 cjvs 自己这边的节奏：Windows 2025-03 才有初步支持（powershell），2025-07 因为换 shell 实现暂时不可用，2025-08 恢复，顺带加了 elvish 和 nushell。</p>
+<p>补齐的过程里，符号链接又出来挡了一次路——<strong>Windows 上创建符号链接要特权</strong>：非管理员 PowerShell 里得先开「开发人员模式」，还不够就得去 <code>secpol.msc → 本地策略 → 用户权限分配 → 创建符号链接</code> 把当前用户加进去。</p>
+<p>最后一个选项是：干脆只在管理员会话里加载。所以 README 里那一段读起来像 Windows 疑难杂症合集，其实是同一个 API 约束的不同后果。</p>
+<h2 id="四不想让用户先装个-tar"><a href="#四不想让用户先装个-tar" class="headerlink" title="四、不想让用户先装个 tar"></a>四、不想让用户先装个 tar</h2>
+<p>早期解压是调系统命令。Linux/macOS 上一般没事，Windows 上不一定——用户可能连 <code>tar</code> 都没有，或者版本太老不认某些参数。</p>
+<p><strong>2026-08-04 改成内建：<code>ystyle::tar</code> + zlib 流式解压，不再碰系统 <code>tar</code>。</strong> zip 那边更早就是自己实现的（<code>ystyle::zip</code>）。</p>
+<p>代价是多两个依赖、多几百行解压代码；换来的是「装工具」这一步不再有环境前提。对一个所有人都要先装的东西来说，这笔账是划算的——<strong>安装器不该有自己的前置条件</strong>。</p>
+<p>同一条思路还体现在版本索引上：<code>1.1.0-android</code>、<code>-ohos</code>、<code>-ios</code> 这些交叉编译版本也要能识别，因为它们同样是「一个可以切过去的版本」。</p>
+<h2 id="五发版之前得先有自己"><a href="#五发版之前得先有自己" class="headerlink" title="五、发版之前，得先有自己"></a>五、发版之前，得先有自己</h2>
+<p>2026-07 加 CI 的时候碰到一个循环依赖：构建 cjvs 需要仓颉工具链，而装工具链最方便的方式就是用 cjvs。</p>
+<p>当时的解法是<strong>用上一版引导</strong>：从 Releases 下 <code>v0.3.9</code> 的 cjvs，用它 <code>cjvs install 1.1.0</code>，再拿 1.1.0 编新版本。这个绕法没留多久——后来 CI 改成直接用 <code>setup-cangjie</code> 装工具链，不再依赖自己。</p>
+<p>还有一件跟着生态走的事：<strong>cjvs 是 2026-03-27 上的中心仓</strong>（0.3.6）。仓颉的中心仓 2026-01-06 才开不删档内测、2026-03-08 正式上线——也就是说它是上线后三周内进的，<code>cjpm install cjvs</code> 这条路从那时起才通。</p>
+<p>发版方式也改过一次。2026-10-06 之前是手工出包，那次改成<strong>推 tag 自动建 Release</strong>：</p>
+<pre tabindex="0"><code>git tag v0.4.2 &amp;&amp; git push origin v0.4.2
+</code></pre><p>一条命令，CI 负责编三个平台、打包、传 Release。这类工具最怕「我忘了发某个平台」——现在不会了。</p>
+<h2 id="这类工具的特殊之处"><a href="#这类工具的特殊之处" class="headerlink" title="这类工具的特殊之处"></a>这类工具的特殊之处</h2>
+<p>普通软件的编译选项是内部细节，改坏了最多性能差一点。版本管理工具不一样：<strong>它得在任何版本下都能跑，包括它自己还不认识的那个版本</strong>。</p>
+<table>
+	<thead>
+			<tr>
+					<th>看起来是</th>
+					<th>其实是</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>调编译选项</td>
+					<td>在追编译器能力</td>
+			</tr>
+			<tr>
+					<td>一个版本号</td>
+					<td>底下可能有两套产物</td>
+			</tr>
+			<tr>
+					<td>一个符号链接</td>
+					<td>跨平台、跨工具的硬约束</td>
+			</tr>
+			<tr>
+					<td>多写几百行解压</td>
+					<td>安装器不该有前置条件</td>
+			</tr>
+			<tr>
+					<td>一个循环依赖</td>
+					<td>自举意味着先有鸡还是先有蛋</td>
+			</tr>
+	</tbody>
+</table>
+<p>现在 cjvs 是 0.4.2，<code>cjvs</code> 已上中心仓（官方组织，<code>cjpm install cjvs-0.4.2</code>），支持 bash / zsh / fish / elvish / nushell / powershell 六种 shell，也能管 stdx 的静态库和动态库。四年里那些来回，最后都变成了 README 里几行不起眼的说明。</p>
+<hr>
+<p>仓库：<a href="https://atomgit.com/ystyle/cjvs" target="_blank" rel="noopener">atomgit.com/ystyle/cjvs</a>
+。安装：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cjpm install cjvs-0.4.2
+</span></span><span style="display:flex;"><span>cjvs install 1.2.0
+</span></span><span style="display:flex;"><span>cjvs use 1.2.0
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">eval</span> <span style="color:#0a3069">&#34;</span><span style="color:#cf222e">$(</span>cjvs env bash<span style="color:#cf222e">)</span><span style="color:#0a3069">&#34;</span>
+</span></span></code></pre></div>
+      </div>
+
+      <blockquote class="post-copyright">
+        <div class="content">
+          <span class="post-time">
+            Last updated: <time datetime="2026-11-30T08:00:00&#43;08:00" itemprop="dateUpdated">2026-11-30 08:00:00</time>
+          </span><br>
+          本文链接：<a href="/2026/11/30/cjvs-four-years/" target="_blank" rel="external">https://ystyle.top/2026/11/30/cjvs-four-years/</a><br><span>博客内容遵循 <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">知识共享 署名 - 非商业性 - 相同方式共享 4.0协议</a></span>
+        </div>
+        <footer>
+          <a href="https://ystyle.top/">
+            <img src="/img/avatar.jpg" alt="YSTYLE">
+            YSTYLE
+          </a>
+        </footer>
+      </blockquote>
+
+      <div class="post-footer">
+        
+        <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BB%93%E9%A2%89/">仓颉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/cjvs/">cjvs</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%B7%A5%E5%85%B7%E9%93%BE/">工具链</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86/">版本管理</a></li></ul>
+        
+
+        
+        
+        <div class="page-share-wrap">
+          <div class="page-share" id="pageShare">
+  <ul class="reset share-icons">
+    <li>
+      <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjvs-four-years%2f&title=%e3%80%8a%e5%88%87%e4%b8%8d%e5%9b%9e%e5%8e%bb%e4%ba%86%ef%bc%9a%e4%b8%80%e4%b8%aa%e7%89%88%e6%9c%ac%e7%ae%a1%e7%90%86%e5%b7%a5%e5%85%b7%e8%b7%9f%e7%9d%80%e4%bb%93%e9%a2%89%e8%b5%b0%e7%9a%84%e5%9b%9b%e5%b9%b4%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&pic=https%3a%2f%2fystyle.top%2fimg%2favatar.jpg" data-title="微博">
+        <i class="icon icon-weibo"></i>
+      </a>
+    </li>
+    <li>
+      <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+        <i class="icon icon-weixin"></i>
+      </a>
+    </li>
+    <li>
+      <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjvs-four-years%2f&title=%e3%80%8a%e5%88%87%e4%b8%8d%e5%9b%9e%e5%8e%bb%e4%ba%86%ef%bc%9a%e4%b8%80%e4%b8%aa%e7%89%88%e6%9c%ac%e7%ae%a1%e7%90%86%e5%b7%a5%e5%85%b7%e8%b7%9f%e7%9d%80%e4%bb%93%e9%a2%89%e8%b5%b0%e7%9a%84%e5%9b%9b%e5%b9%b4%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&source=cjvs%20%e6%98%af%e4%b8%80%e4%b8%aa%e4%bb%93%e9%a2%89%e7%89%88%e6%9c%ac%e5%88%87%e6%8d%a2%e5%b7%a5%e5%85%b7%ef%bc%8c%e7%94%a8%e6%b3%95%e8%b7%9f%20nvm%20%e5%b7%ae%e4%b8%8d%e5%a4%9a%ef%bc%9a%e8%a3%85%e4%b8%80%e4%b8%aa%e7%89%88%e6%9c%ac%e3%80%81%e5%88%87%e8%bf%87%e5%8e%bb%e3%80%81env%20%e4%b8%80%e4%b8%8b%e5%b0%b1%e8%83%bd%e7%94%a8%e3%80%82%e7%ac%ac%e4%b8%80%e7%89%88%e6%8f%90%e4%ba%a4%e5%9c%a8%202022-10-17%ef%bc%8c%e6%89%8b%e4%b8%8a%e9%82%a3%e4%b8%aa%e5%8c%85%e6%98%af%2010%20%e6%9c%88%201%20%e2%80%a6" data-title=" QQ">
+        <i class="icon icon-qq"></i>
+      </a>
+    </li>
+    <li>
+      <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjvs-four-years%2f" data-title=" Facebook">
+        <i class="icon icon-facebook"></i>
+      </a>
+    </li>
+    <li>
+      <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=%e3%80%8a%e5%88%87%e4%b8%8d%e5%9b%9e%e5%8e%bb%e4%ba%86%ef%bc%9a%e4%b8%80%e4%b8%aa%e7%89%88%e6%9c%ac%e7%ae%a1%e7%90%86%e5%b7%a5%e5%85%b7%e8%b7%9f%e7%9d%80%e4%bb%93%e9%a2%89%e8%b5%b0%e7%9a%84%e5%9b%9b%e5%b9%b4%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjvs-four-years%2f&via=https%3a%2f%2fystyle.top%2f" data-title=" Twitter">
+        <i class="icon icon-twitter"></i>
+      </a>
+    </li>
+    <li>
+      
+      <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjvs-four-years%2f" data-title=" Google+">
+        <i class="icon icon-google-plus"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+
+          <a href="javascript:;" id="shareFab" class="page-share-fab waves-effect waves-circle">
+            <i class="icon icon-share-alt icon-lg"></i>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+
+    
+    
+    
+    <nav class="post-nav flex-row flex-justify-between">
+      
+      <div class="waves-block waves-effect prev">
+        <a href="/2026/11/27/cangjie-agent-ecosystem/" id="post-prev" class="post-nav-link">
+          <div class="tips"><i class="icon icon-angle-left icon-lg icon-pr"></i> 前一篇</div>
+          <h4 class="title">一条模型调用和一个 Agent 之间，差六块</h4>
+        </a>
+      </div>
+      
+      
+    </nav>
+    
+
+    
+    
+
+<section class="comments" id="comments">
+  <div id="gitalk-container"></div>
+  <link rel="stylesheet" href="/css/gitalk.css">
+  <script src="/js/gitalk.min.js"></script>
+  <script>
+    var id = location.pathname
+    if (location.pathname.length > 50) {
+      id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
+    }
+    const gitalk = new Gitalk({
+      clientID: '1f887c79a8b9b9fbec12',
+      clientSecret: '05033003da5f8a5809b903806420690a665b0ea0',
+      repo: 'ystyle.github.io',
+      owner: 'ystyle',
+      admin: ['ystyle'],
+      id: id,
+      title: document.title.split('|')[0],
+      distractionFreeMode: false
+    })
+    gitalk.render('gitalk-container')
+  </script>
+</section>
+
+
+  </article>
+</div>
+
+    
+<footer class="footer">
+  <div class="bottom">
+    <p>
+      <span>Power by <a href="http://ystyle.top/" target="_blank">东方星痕</a></span>
+      <span>东方星痕 &copy; 2015 - 2026</span>
+      <span><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021106688号-1</a></span>
+      <div style="width:300px;margin:0 auto; padding:20px 0;">
+        <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44010502002055" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;">
+          <img src="/img/record-icon.png" style="float:left;" alt="">
+          <p style="float:left;height:20px;line-height:20px;margin: 0px 0px 0px 5px; color:#939393;">
+            粤公网安备 44010502002055号
+          </p>
+        </a>
+      </div>
+    </p>
+  </div>
+</footer>
+
+  </main>
+
+  
+<div class="mask" id="mask"></div>
+<a href="javascript:;" id="gotop" class="waves-effect waves-circle waves-light"><span class="icon icon-lg icon-chevron-up"></span></a>
+
+  <div class="global-share" id="globalShare">
+  <ul class="reset share-icons">
+    <li>
+      <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjvs-four-years%2f&title=%e3%80%8a%e5%88%87%e4%b8%8d%e5%9b%9e%e5%8e%bb%e4%ba%86%ef%bc%9a%e4%b8%80%e4%b8%aa%e7%89%88%e6%9c%ac%e7%ae%a1%e7%90%86%e5%b7%a5%e5%85%b7%e8%b7%9f%e7%9d%80%e4%bb%93%e9%a2%89%e8%b5%b0%e7%9a%84%e5%9b%9b%e5%b9%b4%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&pic=https%3a%2f%2fystyle.top%2fimg%2favatar.jpg" data-title="微博">
+        <i class="icon icon-weibo"></i>
+      </a>
+    </li>
+    <li>
+      <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+        <i class="icon icon-weixin"></i>
+      </a>
+    </li>
+    <li>
+      <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjvs-four-years%2f&title=%e3%80%8a%e5%88%87%e4%b8%8d%e5%9b%9e%e5%8e%bb%e4%ba%86%ef%bc%9a%e4%b8%80%e4%b8%aa%e7%89%88%e6%9c%ac%e7%ae%a1%e7%90%86%e5%b7%a5%e5%85%b7%e8%b7%9f%e7%9d%80%e4%bb%93%e9%a2%89%e8%b5%b0%e7%9a%84%e5%9b%9b%e5%b9%b4%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&source=cjvs%20%e6%98%af%e4%b8%80%e4%b8%aa%e4%bb%93%e9%a2%89%e7%89%88%e6%9c%ac%e5%88%87%e6%8d%a2%e5%b7%a5%e5%85%b7%ef%bc%8c%e7%94%a8%e6%b3%95%e8%b7%9f%20nvm%20%e5%b7%ae%e4%b8%8d%e5%a4%9a%ef%bc%9a%e8%a3%85%e4%b8%80%e4%b8%aa%e7%89%88%e6%9c%ac%e3%80%81%e5%88%87%e8%bf%87%e5%8e%bb%e3%80%81env%20%e4%b8%80%e4%b8%8b%e5%b0%b1%e8%83%bd%e7%94%a8%e3%80%82%e7%ac%ac%e4%b8%80%e7%89%88%e6%8f%90%e4%ba%a4%e5%9c%a8%202022-10-17%ef%bc%8c%e6%89%8b%e4%b8%8a%e9%82%a3%e4%b8%aa%e5%8c%85%e6%98%af%2010%20%e6%9c%88%201%20%e2%80%a6" data-title=" QQ">
+        <i class="icon icon-qq"></i>
+      </a>
+    </li>
+    <li>
+      <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjvs-four-years%2f" data-title=" Facebook">
+        <i class="icon icon-facebook"></i>
+      </a>
+    </li>
+    <li>
+      <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=%e3%80%8a%e5%88%87%e4%b8%8d%e5%9b%9e%e5%8e%bb%e4%ba%86%ef%bc%9a%e4%b8%80%e4%b8%aa%e7%89%88%e6%9c%ac%e7%ae%a1%e7%90%86%e5%b7%a5%e5%85%b7%e8%b7%9f%e7%9d%80%e4%bb%93%e9%a2%89%e8%b5%b0%e7%9a%84%e5%9b%9b%e5%b9%b4%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjvs-four-years%2f&via=https%3a%2f%2fystyle.top%2f" data-title=" Twitter">
+        <i class="icon icon-twitter"></i>
+      </a>
+    </li>
+    <li>
+      
+      <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https%3a%2f%2fystyle.top%2f2026%2f11%2f30%2fcjvs-four-years%2f" data-title=" Google+">
+        <i class="icon icon-google-plus"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+<div class="page-modal wx-share" id="wxShare">
+  <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
+  <p>扫一扫，分享到微信</p>
+  
+  <img src="" alt="微信分享二维码" id="wxShareQrcode" data-url="https://ystyle.top/2026/11/30/cjvs-four-years/">
+</div>
+
+
+  
+<div class="search-panel" id="search-panel">
+  <ul class="search-result" id="search-result"></ul>
+</div>
+<template id="search-tpl">
+<li class="item">
+  <a href="{path}" class="waves-block waves-effect">
+    <div class="title ellipsis" title="{title}">{title}</div>
+    <div class="flex-row flex-middle">
+      <div class="tags ellipsis">
+        {tags}
+      </div>
+      <time class="flex-col time">{date}</time>
+    </div>
+  </a>
+</li>
+</template>
+
+
+  
+  <script src="/js/waves.min.js"></script>
+  <script>
+  var BLOG = { ROOT: '\/', SHARE:  true , REWARD: false };
+  </script>
+  <script src="/js/main.min.js"></script>
+  
+  <script src="/js/search.min.js" defer></script>
+
+  
+  <script src="/js/qrcode.min.js"></script>
+  <script>
+  (function () {
+    var el = document.getElementById('wxShareQrcode');
+    if (!el || typeof qrcode !== 'function') return;
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(el.getAttribute('data-url'));
+      qr.make();
+      el.src = qr.createDataURL(4, 8);
+    } catch (e) {   }
+  })();
+  </script>
+
+  
+  
+<template id="title-change"
+          data-normal="欢迎回来╮(╯▽╰)╭"
+          data-leave="东方星痕的博客"></template>
+<script>
+(function () {
+  var el = document.getElementById('title-change');
+  if (!el) return;
+
+  var LEAVE = el.getAttribute('data-leave');
+  var NORMAL = el.getAttribute('data-normal');
+  var OriginTitile = document.title, titleTime;
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      document.title = LEAVE;
+      clearTimeout(titleTime);
+    } else {
+      document.title = NORMAL;
+      titleTime = setTimeout(function () {
+        document.title = OriginTitile;
+      }, 2000);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
