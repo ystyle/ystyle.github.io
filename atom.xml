@@ -4,12 +4,29 @@
   <subtitle>请你给我力量，给我方向， 用风一样的翅膀，更用力的飞翔.</subtitle>
   <link href="/atom.xml" rel="self"/>
   <link href="https://ystyle.top/"/>
-  <updated>2026-11-30T04:00:00.000Z</updated>
+  <updated>2026-11-30T06:00:00.000Z</updated>
   <id>https://ystyle.top/</id>
   <author>
     <name>YSTYLE</name>
   </author>
   <generator uri="https://gohugo.io/">Hugo</generator>
+  <entry>
+    <title>服务端驱动 UI 里，鉴权该写在哪</title>
+    <link href="https://ystyle.top/2026/11/30/cjxt-session-auth/"/>
+    <id>https://ystyle.top/2026/11/30/cjxt-session-auth/</id>
+    <published>2026-11-30T06:00:00.000Z</published>
+    <updated>2026-11-30T06:00:00.000Z</updated>
+    
+    <summary type="html">&lt;p&gt;前后端分离的鉴权套路大家都熟：登录拿 token，接口带 &lt;code&gt;Authorization&lt;/code&gt;，中间件校验，401 就跳登录页。&lt;/p&gt;
+&lt;p&gt;服务端驱动 UI 把这些环节&lt;strong&gt;全摊在服务端&lt;/strong&gt;，于是问题变成另一种形状：&lt;strong&gt;页面怎么拦、操作怎么拦、刷新怎么恢复&lt;/strong&gt;，三件事分别落在不同地方。这篇按 cjxt 的三层来讲。&lt;/p&gt;</summary>
+    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
+    <category term="仓颉" scheme="https://ystyle.top/tags/%E4%BB%93%E9%A2%89/"/>
+    <category term="cjxt" scheme="https://ystyle.top/tags/cjxt/"/>
+    <category term="Web" scheme="https://ystyle.top/tags/Web/"/>
+    <category term="鉴权" scheme="https://ystyle.top/tags/%E9%89%B4%E6%9D%83/"/>
+    <category term="会话" scheme="https://ystyle.top/tags/%E4%BC%9A%E8%AF%9D/"/>
+    
+  </entry>
   <entry>
     <title>把 Element Plus 搬进服务端驱动 UI：67 个组件，四样搬不动</title>
     <link href="https://ystyle.top/2026/11/30/cjxt-component-library/"/>
@@ -375,27 +392,6 @@
     <category term="Cangjie" scheme="https://ystyle.top/tags/Cangjie/"/>
     <category term="holt" scheme="https://ystyle.top/tags/holt/"/>
     <category term="图数据库" scheme="https://ystyle.top/tags/%E5%9B%BE%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
-    <category term="数据库" scheme="https://ystyle.top/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
-    
-  </entry>
-  <entry>
-    <title>sunku-cj：当 Redis 的 API 装进进程内</title>
-    <link href="https://ystyle.top/2026/10/22/sunku-cj-embedded-redis/"/>
-    <id>https://ystyle.top/2026/10/22/sunku-cj-embedded-redis/</id>
-    <published>2026-10-22T02:00:00.000Z</published>
-    <updated>2026-10-22T02:00:00.000Z</updated>
-    
-    <summary type="html">&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;sunku-cj 介绍&lt;/strong&gt;&lt;/p&gt;
-&lt;p align=&#34;center&#34;&gt;&lt;em&gt;API 可以一模一样，架构位置不能&lt;/em&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;sunku-cj 是仓颉生态里的「Redis 兼容本地 KV 数据库」，架在 &lt;a href=&#34;/2026/10/10/badger-cj-porting-notes/&#34;&gt;badger-cj&lt;/a&gt;
- 之上。&lt;br&gt;
-本文不吹它「兼容 Redis」，而是把「同构到什么程度、在哪一层不能同构」讲清楚。&lt;/p&gt;</summary>
-    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
-    <category term="Cangjie" scheme="https://ystyle.top/tags/Cangjie/"/>
-    <category term="sunku" scheme="https://ystyle.top/tags/sunku/"/>
-    <category term="Redis" scheme="https://ystyle.top/tags/Redis/"/>
-    <category term="缓存" scheme="https://ystyle.top/tags/%E7%BC%93%E5%AD%98/"/>
     <category term="数据库" scheme="https://ystyle.top/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
     
   </entry>

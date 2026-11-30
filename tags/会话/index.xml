@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>会话 on 东方星痕</title>
+		<link>https://ystyle.top/tags/%E4%BC%9A%E8%AF%9D/</link>
+		<description>Recent content in 会话 on 东方星痕</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 30 Nov 2026 14:00:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://ystyle.top/tags/%E4%BC%9A%E8%AF%9D/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>服务端驱动 UI 里，鉴权该写在哪</title>
+				<link>https://ystyle.top/2026/11/30/cjxt-session-auth/</link>
+				<pubDate>Mon, 30 Nov 2026 14:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/11/30/cjxt-session-auth/</guid>
+				<description>&lt;p&gt;前后端分离的鉴权套路大家都熟：登录拿 token，接口带 &lt;code&gt;Authorization&lt;/code&gt;，中间件校验，401 就跳登录页。&lt;/p&gt;&#xA;&lt;p&gt;服务端驱动 UI 把这些环节&lt;strong&gt;全摊在服务端&lt;/strong&gt;，于是问题变成另一种形状：&lt;strong&gt;页面怎么拦、操作怎么拦、刷新怎么恢复&lt;/strong&gt;，三件事分别落在不同地方。这篇按 cjxt 的三层来讲。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
