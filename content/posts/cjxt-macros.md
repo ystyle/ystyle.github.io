@@ -52,9 +52,7 @@ RouteRegistry.global().register(
 
 ## 为什么不用运行时反射
 
-先纠正一个想当然的说法：**仓颉是有反射的**。
-
-`std.reflect` 里有 `TypeInfo`，也有 `PackageInfo`——后者能列出包里所有 `public` 全局类型（`PackageInfo.typeInfos`）。也就是说，理论上可以在启动时扫一遍包，把标了 `@Page` 的类找出来，再注册。
+仓颉有反射：`std.reflect` 里有 `TypeInfo`，也有 `PackageInfo`——后者能列出包里所有 `public` 全局类型（`PackageInfo.typeInfos`）。也就是说，启动时扫一遍包、把标了 `@Page` 的类找出来再注册，这条路是通的。
 
 cjxt 也确实用了反射，但只用在一个很窄的地方：**拿类型名当 Map 的 key**。
 
@@ -72,7 +70,7 @@ let key = TypeInfo.of<T>().qualifiedName
 
 还有一条更实际的：`@importCSS` 要**读文件、编 sass、算 hash**，这些是构建期行为。放运行时做等于每次启动重算一遍，部署时还得带着源 CSS。
 
-**所以不是「没有反射」，是「宏更适合这件事」**：宏把活干在编译期，产物是普通代码，运行期零开销。
+**所以选宏的理由是它更适合这件事**：活干在编译期，产物就是普通代码，运行期零开销。
 
 ## 顺带解决的是一个老问题
 
