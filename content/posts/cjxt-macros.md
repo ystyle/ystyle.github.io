@@ -95,20 +95,39 @@ let css = cssModule([
 
 ## 代价一：拼 Token 很难读
 
-宏返回的是 `Tokens`，不是字符串。想把一段代码插进去，得一个 token 一个 token 地拼：
+宏返回的是 `Tokens`，不是字符串。为了不让这件事太苦，仓颉提供了 `quote`：直接写代码模板，用 `$(...)` 插值。
 
 ```cangjie
-reg = reg + Token(TokenKind.LPAREN)
-reg = reg + Token(TokenKind.COMMA)
-reg = reg + Token(TokenKind.IDENTIFIER,
-                      guard)
+quote(_props[$(k)] = $(v))
 ```
 
-`@Page` 这个宏里，光是拼那一次 `register(...)` 调用，就有二十多行这样的语句。
+cjxt 也确实用了——`src/macros/client_macros.cj` 里那些静态骨架基本全是 `quote` 写的。
 
-**为什么不用字符串拼？** 因为宏的输出必须是 token 流，而且要把用户写的标识符原样带过去——字符串拼的话，`needLogin` 到了生成代码里就是个普通字符串，不再是「引用那个函数」。
+但 `quote` 解决不了三种情况，而这三种正好是 `@Page` 的主体：
 
-代价是可读性。这段代码读起来像汇编，改一个参数位置要数 token。
+**一、名字要变成标识符。** 插值一个 `String`，得到的是**字符串字面量**。要把 `"needLogin"` 插成「对那个函数的引用」，还得再包一层：
+
+```cangjie
+quote($(Token(TokenKind.IDENTIFIER,
+              name)))
+```
+
+这行本身就说明了：**「名字 → 标识符」这一步，quote 帮不上忙**。
+
+**二、变长结构。** 参数个数不固定时模板写不出来。`client_macros` 里构造 `init(...)` 就是纯循环拼的：
+
+```cangjie
+initTokens = initTokens + Token(
+    TokenKind.IDENTIFIER, name)
+initTokens = initTokens + Token(
+    TokenKind.COLON)
+```
+
+**三、可选参数。** `@Page` 里除了路径，标题、守卫、布局都能省。为这几种组合各写一份 quote 模板，不如直接拼一套 if。
+
+所以 `page_macro.cj` 里留着 28 处手工 `Token(...)`，`define_css.cj` 里 11 处——**不是不知道 quote，是这些地方 quote 不划算**。实际写法是「能模板化的用 quote，变长和可选的部分手工拼」。
+
+代价是可读性。手工拼的那部分读起来像汇编，改一个参数位置要数 token。
 
 ## 代价二：报错指向生成的代码
 
