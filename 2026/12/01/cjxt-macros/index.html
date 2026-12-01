@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@Page 不是注解，是编译期插了一段代码 | 东方星痕</title>
+  
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <link rel="stylesheet" href="/css/chroma-fix.css">
+  
+  <link rel="stylesheet" href="/css/theme-fix.css">
+  
+  
+
+<script>var _hmt = _hmt || []</script>
+<script async src="https://hm.baidu.com/hm.js?10658703a526f24446a8cbedef8d287f"></script>
+
+
+<script>
+(function () {
+  var bp = document.createElement('script');
+  var curProtocol = window.location.protocol.split(':')[0];
+  bp.src = curProtocol === 'https'
+    ? 'https://zz.bdstatic.com/linksubmit/push.js'
+    : 'http://push.zhanzhang.baidu.com/push.js';
+  var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(bp, s);
+})();
+</script>
+
+
+</head>
+<body>
+  
+  <div id="loading" class="active"></div>
+
+  
+
+<aside id="menu">
+  <div class="inner flex-row-vertical">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menu-off">
+      <i class="icon icon-lg icon-close"></i>
+    </a>
+    <div class="brand-wrap" style="background-image:url(/img/brand.jpg)">
+      <div class="brand">
+        <a href="/" class="avatar waves-effect waves-circle waves-light">
+          <img src="/img/avatar.jpg" alt="YSTYLE">
+        </a>
+        <hgroup class="introduce">
+          <h5 class="nickname">YSTYLE</h5>
+          <a class="mail" href="mailto:lxy5266@live.com">lxy5266@live.com</a>
+        </hgroup>
+      </div>
+    </div>
+    <div class="scroll-wrap flex-col">
+      <ul class="nav">
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/">
+            <i class="icon icon-lg icon-home"></i>
+            主页
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/archives">
+            <i class="icon icon-lg icon-archives"></i>
+            归档
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/tags">
+            <i class="icon icon-lg icon-tags"></i>
+            标签
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/categories">
+            <i class="icon icon-lg icon-th-list"></i>
+            分类
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="https://github.com/ystyle" target="_blank">
+            <i class="icon icon-lg icon-github"></i>
+            项目
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="http://www.weibo.com/512308314" target="_blank">
+            <i class="icon icon-lg icon-weibo"></i>
+            微博
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/atom.xml" target="_blank">
+            <i class="icon icon-lg icon-rss"></i>
+            订阅
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/friends">
+            <i class="icon icon-lg icon-link"></i>
+            友链
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+
+
+  <main id="main">
+    
+    <header class="top-header" id="header">
+  <div class="flex-row">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light on" id="menu-toggle">
+      <i class="icon icon-lg icon-navicon"></i>
+    </a>
+    <div class="flex-col header-title ellipsis">@Page 不是注解，是编译期插了一段代码</div>
+    <div class="search-wrap" id="search-wrap">
+      <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="back">
+        <i class="icon icon-lg icon-chevron-left"></i>
+      </a>
+      <input type="text" id="key" class="search-input" autocomplete="off" placeholder="搜索">
+      <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="search">
+        <i class="icon icon-lg icon-search"></i>
+      </a>
+    </div>
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menuShare">
+      <i class="icon icon-lg icon-share-alt"></i>
+    </a>
+  </div>
+</header>
+
+<header class="content-header post-header">
+  <div class="container fade-scale in">
+    <h1 class="title">@Page 不是注解，是编译期插了一段代码</h1>
+    <h5 class="subtitle">
+      <time datetime="2026-12-01T10:00:00&#43;08:00" itemprop="datePublished" class="page-time">2026-12-01</time>
+      <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+    </h5>
+  </div>
+</header>
+
+    
+
+<div class="container body-wrap">
+  
+  <aside class="post-widget">
+    <nav class="post-toc-wrap" id="post-toc">
+      <h4>TOC</h4>
+      
+      
+
+
+
+  
+
+
+<ol class="post-toc">
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#page-%e5%b1%95%e5%bc%80%e6%88%90%e4%bb%80%e4%b9%88">
+    <span class="post-toc-number">1.</span> <span class="post-toc-text">@Page 展开成什么</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e4%b8%ba%e4%bb%80%e4%b9%88%e8%a6%81%e7%bc%96%e8%af%91%e6%9c%9f%e5%81%9a">
+    <span class="post-toc-number">2.</span> <span class="post-toc-text">为什么要编译期做</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#importcss-%e4%b9%9f%e6%98%af%e5%90%8c%e4%b8%80%e5%a5%97%e8%b7%af">
+    <span class="post-toc-number">3.</span> <span class="post-toc-text">@importCSS 也是同一套路</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e4%bb%a3%e4%bb%b7%e4%b8%80%e6%8b%bc-token-%e5%be%88%e9%9a%be%e8%af%bb">
+    <span class="post-toc-number">4.</span> <span class="post-toc-text">代价一：拼 Token 很难读</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e4%bb%a3%e4%bb%b7%e4%ba%8c%e6%8a%a5%e9%94%99%e6%8c%87%e5%90%91%e7%94%9f%e6%88%90%e7%9a%84%e4%bb%a3%e7%a0%81">
+    <span class="post-toc-number">5.</span> <span class="post-toc-text">代价二：报错指向生成的代码</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e4%bb%a3%e4%bb%b7%e4%b8%89%e7%bc%93%e5%ad%98%e7%9b%ae%e5%bd%95%e4%b8%8d%e8%83%bd%e6%8c%89-cwd-%e5%ae%9a%e4%bd%8d">
+    <span class="post-toc-number">6.</span> <span class="post-toc-text">代价三：缓存目录不能按 cwd 定位</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e4%b8%80%e4%b8%aa%e5%8a%a0%e5%88%86%e7%9a%84%e8%ae%be%e8%ae%a1%e5%8f%af%e9%80%89%e4%be%9d%e8%b5%96%e4%b8%8d%e8%af%a5%e5%8f%98%e7%a1%ac%e4%be%9d%e8%b5%96">
+    <span class="post-toc-number">7.</span> <span class="post-toc-text">一个加分的设计：可选依赖不该变硬依赖</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e4%bb%80%e4%b9%88%e6%97%b6%e5%80%99%e8%af%a5%e7%94%a8%e5%ae%8f">
+    <span class="post-toc-number">8.</span> <span class="post-toc-text">什么时候该用宏</span>
+  </a>
+  
+</li>
+
+  
+</ol>
+
+
+    </nav>
+  </aside>
+  
+
+  <article class="post-article article-type-post fade in" id="post-cjxt-macros" itemprop="blogPost">
+    <div class="post-card">
+      <h1 class="post-card-title">@Page 不是注解，是编译期插了一段代码</h1>
+      <div class="post-meta">
+        <time class="post-time" datetime="2026-12-01T10:00:00&#43;08:00" itemprop="datePublished">2026-12-01</time>
+        
+        
+        <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+        
+      </div>
+
+      <div class="post-content" id="post-content" itemprop="postContent">
+        <p>cjxt 里最像「魔法」的两个东西是 <code>@Page</code> 和 <code>@importCSS</code>。写一行 <code>@Page[&quot;/about&quot;, &quot;关于我们&quot;]</code>，路由就注册好了；写一行 <code>@importCSS(&quot;style.css&quot;)</code>，样式就有了作用域。</p>
+<p>它们看起来像注解，实际上是<strong>代码生成</strong>——编译期把「你懒得手写的那段代码」拼出来，插在你写的东西后面。</p>
+<p>整套宏一共 428 行，在 <code>src/macros/</code> 下。这篇讲它怎么拼、为什么要拼、以及拼 Token 的代价。</p>
+<h2 id="page-展开成什么"><a href="#page-展开成什么" class="headerlink" title="@Page 展开成什么"></a>@Page 展开成什么</h2>
+<p>先看结果。你写：</p>
+<pre tabindex="0"><code class="language-cangjie" data-lang="cangjie">@Page[&#34;/about&#34;, &#34;关于我们&#34;, needLogin]
+class AboutPage &lt;: Component { ... }
+</code></pre><p>宏在<strong>类定义之后</strong>插入一行等价于：</p>
+<pre tabindex="0"><code class="language-cangjie" data-lang="cangjie">RouteRegistry.global().register(
+    &#34;/about&#34;, { =&gt; AboutPage() },
+    &#34;关于我们&#34;, needLogin)
+</code></pre><p>也就是说，注册路由这件事被从「手写」变成「编译器替你写」。<code>RouteRegistry</code> 是个全局注册表，框架启动时读它建路由表。</p>
+<p>那宏怎么知道该填什么？它<strong>解析你写的 attribute</strong>：</p>
+<table>
+	<thead>
+			<tr>
+					<th>位置</th>
+					<th>取什么</th>
+					<th>用途</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>第 1 个字符串</td>
+					<td><code>&quot;/about&quot;</code></td>
+					<td>路径</td>
+			</tr>
+			<tr>
+					<td>第 2 个字符串</td>
+					<td><code>&quot;关于我们&quot;</code></td>
+					<td>页面标题</td>
+			</tr>
+			<tr>
+					<td>字符串之后的标识符</td>
+					<td><code>needLogin</code></td>
+					<td>守卫函数</td>
+			</tr>
+			<tr>
+					<td>再往后一个</td>
+					<td><code>siteLayout</code></td>
+					<td>布局函数</td>
+			</tr>
+			<tr>
+					<td>类定义里的类名</td>
+					<td><code>AboutPage</code></td>
+					<td>工厂函数 <code>{ =&gt; AboutPage() }</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>注意它<strong>不是按位置硬取</strong>——字符串和标识符分开扫，因为 <code>@Page</code> 的四个参数里有俩可选。写成 <code>@Page[&quot;/about&quot;, &quot;关于我们&quot;]</code> 也是合法的，那时守卫和布局就不传。</p>
+<h2 id="为什么要编译期做"><a href="#为什么要编译期做" class="headerlink" title="为什么要编译期做"></a>为什么要编译期做</h2>
+<p>静态语言没有运行时反射，<strong>没法在启动时「扫描所有类、找到标了 @Page 的那些」</strong>。所以这个注册动作只能发生在两个地方：要么你自己手写，要么编译器替你写。</p>
+<p>手写的问题很具体：路由一多，注册代码和类定义隔了几百行，加一个页面要改两个地方，忘一个就是 404。</p>
+<p>宏把这两件事绑在一起了：<strong>声明路由的地方，就是写页面的地方</strong>。</p>
+<h2 id="importcss-也是同一套路"><a href="#importcss-也是同一套路" class="headerlink" title="@importCSS 也是同一套路"></a>@importCSS 也是同一套路</h2>
+<p>它做的更多：读文件、可选编 SCSS、给类名加内容 hash、生成一张映射表。</p>
+<p>展开后大致是：</p>
+<pre tabindex="0"><code class="language-cangjie" data-lang="cangjie">let css = cssModule([
+    (&#34;card&#34;, &#34;card_8387104332281640942&#34;),
+    (&#34;_css&#34;, &#34;…整份 CSS 全文…&#34;),
+])
+</code></pre><p>所以 <code>cls(&quot;card&quot;)</code> 只是查这张表。这部分细节留到下一篇讲——那里有它自己的取舍。</p>
+<h2 id="代价一拼-token-很难读"><a href="#代价一拼-token-很难读" class="headerlink" title="代价一：拼 Token 很难读"></a>代价一：拼 Token 很难读</h2>
+<p>宏返回的是 <code>Tokens</code>，不是字符串。想把一段代码插进去，得一个 token 一个 token 地拼：</p>
+<pre tabindex="0"><code class="language-cangjie" data-lang="cangjie">reg = reg + Token(TokenKind.LPAREN)
+reg = reg + Token(TokenKind.COMMA)
+reg = reg + Token(TokenKind.IDENTIFIER,
+                      guard)
+</code></pre><p><code>@Page</code> 这个宏里，光是拼那一次 <code>register(...)</code> 调用，就有二十多行这样的语句。</p>
+<p><strong>为什么不用字符串拼？</strong> 因为宏的输出必须是 token 流，而且要把用户写的标识符原样带过去——字符串拼的话，<code>needLogin</code> 到了生成代码里就是个普通字符串，不再是「引用那个函数」。</p>
+<p>代价是可读性。这段代码读起来像汇编，改一个参数位置要数 token。</p>
+<h2 id="代价二报错指向生成的代码"><a href="#代价二报错指向生成的代码" class="headerlink" title="代价二：报错指向生成的代码"></a>代价二：报错指向生成的代码</h2>
+<p>宏展开后的代码不是人写的，编译器报错时行号会指到展开结果里。<strong>你写的那行没错，错在宏拼出来的东西</strong>——但错误信息不会这么告诉你。</p>
+<p>所以宏本身的逻辑必须自己先兜住：<code>@Page</code> 里那些 <code>if (className == &quot;&quot;) { return input }</code>、<code>if (path == &quot;&quot;) { return input }</code>，都是在<strong>宁可什么都不做也不要生成半截代码</strong>。生成错了比不生成更难查。</p>
+<h2 id="代价三缓存目录不能按-cwd-定位"><a href="#代价三缓存目录不能按-cwd-定位" class="headerlink" title="代价三：缓存目录不能按 cwd 定位"></a>代价三：缓存目录不能按 cwd 定位</h2>
+<p>这条是踩出来的。</p>
+<p><code>@importCSS</code> 要编 SCSS、存中间产物，得有个缓存目录。最直觉的写法是按当前工作目录拼 <code>target/.css-cache/</code>——<strong>在 workspace 里会漂</strong>。</p>
+<p>源码里那段注释写得很直白：</p>
+<blockquote>
+<p>宏在同一 cjc 进程里可能被多个包先后展开，按 cwd 相对写会随工作目录漂移（workspace 下尤其明显）。</p>
+</blockquote>
+<p>所以现在改成「按项目目录定位」：先解析出项目根，再拼 <code>target/.css-cache/</code>。宏在编译期跑，拿不到运行时的任何上下文，<strong>它能信任的只有自己解析出来的路径</strong>。</p>
+<h2 id="一个加分的设计可选依赖不该变硬依赖"><a href="#一个加分的设计可选依赖不该变硬依赖" class="headerlink" title="一个加分的设计：可选依赖不该变硬依赖"></a>一个加分的设计：可选依赖不该变硬依赖</h2>
+<p><code>@importCSS</code> 支持 <code>.scss</code>，靠的是调系统 <code>sass</code>。但<strong>没装 sass 不该让整个项目编译失败</strong>——SCSS 只是可选增强。</p>
+<p>所以执行失败时它降级：把原文当 CSS 直接输出，顺手打一行提示。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>sass 执行失败，@importCSS[sass] /
+</span></span><span style="display:flex;"><span>@importCSS(.scss) 将按原文输出
+</span></span></code></pre></div><p>这里有个细节容易写错：<code>executeWithOutput</code> 在命令不存在时<strong>是抛异常，不是返回非零码</strong>。所以必须用 <code>try</code> 兜住，否则「没装 sass」会变成编译错误。</p>
+<h2 id="什么时候该用宏"><a href="#什么时候该用宏" class="headerlink" title="什么时候该用宏"></a>什么时候该用宏</h2>
+<p>这套东西的判据很短：</p>
+<p><strong>「有没有一段代码，每次都要写，而且完全由已有的声明推出来」</strong>——有，就用宏。路由注册是典型：路径、标题、守卫、类名都已经写在那了，注册语句只是搬运。</p>
+<p>反过来，<strong>宏里不要放业务逻辑</strong>。它的输出没人读得懂，出错没人查得动。cjxt 的两个宏都只做「搬运 + 生成声明」，一行业务判断都没有。</p>
+<hr>
+<p>仓库：<a href="https://atomgit.com/ystyle/cjxt" target="_blank" rel="noopener">atomgit.com/ystyle/cjxt</a>
+，宏在 <code>src/macros/</code>（<code>page_macro.cj</code> 90 行、<code>define_css.cj</code> 256 行）。上一篇讲<a href="https://ystyle.top/2026/11/30/cjxt-component-library/">组件库</a>
+，下一篇讲样式隔离。</p>
+
+      </div>
+
+      <blockquote class="post-copyright">
+        <div class="content">
+          <span class="post-time">
+            Last updated: <time datetime="2026-12-01T10:00:00&#43;08:00" itemprop="dateUpdated">2026-12-01 10:00:00</time>
+          </span><br>
+          本文链接：<a href="/2026/12/01/cjxt-macros/" target="_blank" rel="external">https://ystyle.top/2026/12/01/cjxt-macros/</a><br><span>博客内容遵循 <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">知识共享 署名 - 非商业性 - 相同方式共享 4.0协议</a></span>
+        </div>
+        <footer>
+          <a href="https://ystyle.top/">
+            <img src="/img/avatar.jpg" alt="YSTYLE">
+            YSTYLE
+          </a>
+        </footer>
+      </blockquote>
+
+      <div class="post-footer">
+        
+        <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BB%93%E9%A2%89/">仓颉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/cjxt/">cjxt</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%AE%8F/">宏</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Web/">Web</a></li></ul>
+        
+
+        
+        
+        <div class="page-share-wrap">
+          <div class="page-share" id="pageShare">
+  <ul class="reset share-icons">
+    <li>
+      <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f01%2fcjxt-macros%2f&title=%e3%80%8a%40Page%20%e4%b8%8d%e6%98%af%e6%b3%a8%e8%a7%a3%ef%bc%8c%e6%98%af%e7%bc%96%e8%af%91%e6%9c%9f%e6%8f%92%e4%ba%86%e4%b8%80%e6%ae%b5%e4%bb%a3%e7%a0%81%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&pic=https%3a%2f%2fystyle.top%2fimg%2favatar.jpg" data-title="微博">
+        <i class="icon icon-weibo"></i>
+      </a>
+    </li>
+    <li>
+      <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+        <i class="icon icon-weixin"></i>
+      </a>
+    </li>
+    <li>
+      <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f01%2fcjxt-macros%2f&title=%e3%80%8a%40Page%20%e4%b8%8d%e6%98%af%e6%b3%a8%e8%a7%a3%ef%bc%8c%e6%98%af%e7%bc%96%e8%af%91%e6%9c%9f%e6%8f%92%e4%ba%86%e4%b8%80%e6%ae%b5%e4%bb%a3%e7%a0%81%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&source=cjxt%20%e9%87%8c%e6%9c%80%e5%83%8f%e3%80%8c%e9%ad%94%e6%b3%95%e3%80%8d%e7%9a%84%e4%b8%a4%e4%b8%aa%e4%b8%9c%e8%a5%bf%e6%98%af%20%40Page%20%e5%92%8c%20%40importCSS%e3%80%82%e5%86%99%e4%b8%80%e8%a1%8c%20%40Page%5b%26quot%3b%2fabout%26quot%3b%2c%20%26quot%3b%e5%85%b3%e4%ba%8e%e6%88%91%e4%bb%ac%20%e2%80%a6" data-title=" QQ">
+        <i class="icon icon-qq"></i>
+      </a>
+    </li>
+    <li>
+      <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fystyle.top%2f2026%2f12%2f01%2fcjxt-macros%2f" data-title=" Facebook">
+        <i class="icon icon-facebook"></i>
+      </a>
+    </li>
+    <li>
+      <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=%e3%80%8a%40Page%20%e4%b8%8d%e6%98%af%e6%b3%a8%e8%a7%a3%ef%bc%8c%e6%98%af%e7%bc%96%e8%af%91%e6%9c%9f%e6%8f%92%e4%ba%86%e4%b8%80%e6%ae%b5%e4%bb%a3%e7%a0%81%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&url=https%3a%2f%2fystyle.top%2f2026%2f12%2f01%2fcjxt-macros%2f&via=https%3a%2f%2fystyle.top%2f" data-title=" Twitter">
+        <i class="icon icon-twitter"></i>
+      </a>
+    </li>
+    <li>
+      
+      <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f01%2fcjxt-macros%2f" data-title=" Google+">
+        <i class="icon icon-google-plus"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+
+          <a href="javascript:;" id="shareFab" class="page-share-fab waves-effect waves-circle">
+            <i class="icon icon-share-alt icon-lg"></i>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+
+    
+    
+    
+    <nav class="post-nav flex-row flex-justify-between">
+      
+      <div class="waves-block waves-effect prev">
+        <a href="/2026/11/30/cjxt-session-auth/" id="post-prev" class="post-nav-link">
+          <div class="tips"><i class="icon icon-angle-left icon-lg icon-pr"></i> 前一篇</div>
+          <h4 class="title">服务端驱动 UI 里，鉴权该写在哪</h4>
+        </a>
+      </div>
+      
+      
+      <div class="waves-block waves-effect next">
+        <a href="/2026/12/01/cjxt-css-scope/" id="post-next" class="post-nav-link">
+          <div class="tips">下一篇 <i class="icon icon-angle-right icon-lg icon-pl"></i></div>
+          <h4 class="title">类名后面那串数字：把 CSS Modules 搬进仓颉宏</h4>
+        </a>
+      </div>
+      
+    </nav>
+    
+
+    
+    
+
+<section class="comments" id="comments">
+  <div id="gitalk-container"></div>
+  <link rel="stylesheet" href="/css/gitalk.css">
+  <script src="/js/gitalk.min.js"></script>
+  <script>
+    var id = location.pathname
+    if (location.pathname.length > 50) {
+      id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
+    }
+    const gitalk = new Gitalk({
+      clientID: '1f887c79a8b9b9fbec12',
+      clientSecret: '05033003da5f8a5809b903806420690a665b0ea0',
+      repo: 'ystyle.github.io',
+      owner: 'ystyle',
+      admin: ['ystyle'],
+      id: id,
+      title: document.title.split('|')[0],
+      distractionFreeMode: false
+    })
+    gitalk.render('gitalk-container')
+  </script>
+</section>
+
+
+  </article>
+</div>
+
+    
+<footer class="footer">
+  <div class="bottom">
+    <p>
+      <span>Power by <a href="http://ystyle.top/" target="_blank">东方星痕</a></span>
+      <span>东方星痕 &copy; 2015 - 2026</span>
+      <span><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021106688号-1</a></span>
+      <div style="width:300px;margin:0 auto; padding:20px 0;">
+        <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44010502002055" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;">
+          <img src="/img/record-icon.png" style="float:left;" alt="">
+          <p style="float:left;height:20px;line-height:20px;margin: 0px 0px 0px 5px; color:#939393;">
+            粤公网安备 44010502002055号
+          </p>
+        </a>
+      </div>
+    </p>
+  </div>
+</footer>
+
+  </main>
+
+  
+<div class="mask" id="mask"></div>
+<a href="javascript:;" id="gotop" class="waves-effect waves-circle waves-light"><span class="icon icon-lg icon-chevron-up"></span></a>
+
+  <div class="global-share" id="globalShare">
+  <ul class="reset share-icons">
+    <li>
+      <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f01%2fcjxt-macros%2f&title=%e3%80%8a%40Page%20%e4%b8%8d%e6%98%af%e6%b3%a8%e8%a7%a3%ef%bc%8c%e6%98%af%e7%bc%96%e8%af%91%e6%9c%9f%e6%8f%92%e4%ba%86%e4%b8%80%e6%ae%b5%e4%bb%a3%e7%a0%81%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&pic=https%3a%2f%2fystyle.top%2fimg%2favatar.jpg" data-title="微博">
+        <i class="icon icon-weibo"></i>
+      </a>
+    </li>
+    <li>
+      <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+        <i class="icon icon-weixin"></i>
+      </a>
+    </li>
+    <li>
+      <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f01%2fcjxt-macros%2f&title=%e3%80%8a%40Page%20%e4%b8%8d%e6%98%af%e6%b3%a8%e8%a7%a3%ef%bc%8c%e6%98%af%e7%bc%96%e8%af%91%e6%9c%9f%e6%8f%92%e4%ba%86%e4%b8%80%e6%ae%b5%e4%bb%a3%e7%a0%81%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&source=cjxt%20%e9%87%8c%e6%9c%80%e5%83%8f%e3%80%8c%e9%ad%94%e6%b3%95%e3%80%8d%e7%9a%84%e4%b8%a4%e4%b8%aa%e4%b8%9c%e8%a5%bf%e6%98%af%20%40Page%20%e5%92%8c%20%40importCSS%e3%80%82%e5%86%99%e4%b8%80%e8%a1%8c%20%40Page%5b%26quot%3b%2fabout%26quot%3b%2c%20%26quot%3b%e5%85%b3%e4%ba%8e%e6%88%91%e4%bb%ac%20%e2%80%a6" data-title=" QQ">
+        <i class="icon icon-qq"></i>
+      </a>
+    </li>
+    <li>
+      <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fystyle.top%2f2026%2f12%2f01%2fcjxt-macros%2f" data-title=" Facebook">
+        <i class="icon icon-facebook"></i>
+      </a>
+    </li>
+    <li>
+      <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=%e3%80%8a%40Page%20%e4%b8%8d%e6%98%af%e6%b3%a8%e8%a7%a3%ef%bc%8c%e6%98%af%e7%bc%96%e8%af%91%e6%9c%9f%e6%8f%92%e4%ba%86%e4%b8%80%e6%ae%b5%e4%bb%a3%e7%a0%81%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&url=https%3a%2f%2fystyle.top%2f2026%2f12%2f01%2fcjxt-macros%2f&via=https%3a%2f%2fystyle.top%2f" data-title=" Twitter">
+        <i class="icon icon-twitter"></i>
+      </a>
+    </li>
+    <li>
+      
+      <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f01%2fcjxt-macros%2f" data-title=" Google+">
+        <i class="icon icon-google-plus"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+<div class="page-modal wx-share" id="wxShare">
+  <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
+  <p>扫一扫，分享到微信</p>
+  
+  <img src="" alt="微信分享二维码" id="wxShareQrcode" data-url="https://ystyle.top/2026/12/01/cjxt-macros/">
+</div>
+
+
+  
+<div class="search-panel" id="search-panel">
+  <ul class="search-result" id="search-result"></ul>
+</div>
+<template id="search-tpl">
+<li class="item">
+  <a href="{path}" class="waves-block waves-effect">
+    <div class="title ellipsis" title="{title}">{title}</div>
+    <div class="flex-row flex-middle">
+      <div class="tags ellipsis">
+        {tags}
+      </div>
+      <time class="flex-col time">{date}</time>
+    </div>
+  </a>
+</li>
+</template>
+
+
+  
+  <script src="/js/waves.min.js"></script>
+  <script>
+  var BLOG = { ROOT: '\/', SHARE:  true , REWARD: false };
+  </script>
+  <script src="/js/main.min.js"></script>
+  
+  <script src="/js/search.min.js" defer></script>
+
+  
+  <script src="/js/qrcode.min.js"></script>
+  <script>
+  (function () {
+    var el = document.getElementById('wxShareQrcode');
+    if (!el || typeof qrcode !== 'function') return;
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(el.getAttribute('data-url'));
+      qr.make();
+      el.src = qr.createDataURL(4, 8);
+    } catch (e) {   }
+  })();
+  </script>
+
+  
+  
+<template id="title-change"
+          data-normal="欢迎回来╮(╯▽╰)╭"
+          data-leave="东方星痕的博客"></template>
+<script>
+(function () {
+  var el = document.getElementById('title-change');
+  if (!el) return;
+
+  var LEAVE = el.getAttribute('data-leave');
+  var NORMAL = el.getAttribute('data-normal');
+  var OriginTitile = document.title, titleTime;
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      document.title = LEAVE;
+      clearTimeout(titleTime);
+    } else {
+      document.title = NORMAL;
+      titleTime = setTimeout(function () {
+        document.title = OriginTitile;
+      }, 2000);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

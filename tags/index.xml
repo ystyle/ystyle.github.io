@@ -10,28 +10,42 @@
 		
 		
 		
-			<lastBuildDate>Mon, 30 Nov 2026 14:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Tue, 01 Dec 2026 12:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>cjxt</title>
 				<link>https://ystyle.top/tags/cjxt/</link>
-				<pubDate>Mon, 30 Nov 2026 14:00:00 +0800</pubDate>
+				<pubDate>Tue, 01 Dec 2026 12:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/tags/cjxt/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>CSS</title>
+				<link>https://ystyle.top/tags/CSS/</link>
+				<pubDate>Tue, 01 Dec 2026 12:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/tags/CSS/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Web</title>
 				<link>https://ystyle.top/tags/Web/</link>
-				<pubDate>Mon, 30 Nov 2026 14:00:00 +0800</pubDate>
+				<pubDate>Tue, 01 Dec 2026 12:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/tags/Web/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>仓颉</title>
 				<link>https://ystyle.top/tags/%E4%BB%93%E9%A2%89/</link>
-				<pubDate>Mon, 30 Nov 2026 14:00:00 +0800</pubDate>
+				<pubDate>Tue, 01 Dec 2026 12:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/tags/%E4%BB%93%E9%A2%89/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>宏</title>
+				<link>https://ystyle.top/tags/%E5%AE%8F/</link>
+				<pubDate>Tue, 01 Dec 2026 12:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/tags/%E5%AE%8F/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -137,20 +151,6 @@
 				<link>https://ystyle.top/tags/HTTP/</link>
 				<pubDate>Fri, 27 Nov 2026 08:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/tags/HTTP/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>tachyon</title>
-				<link>https://ystyle.top/tags/tachyon/</link>
-				<pubDate>Fri, 27 Nov 2026 08:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/tags/tachyon/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>性能</title>
-				<link>https://ystyle.top/tags/%E6%80%A7%E8%83%BD/</link>
-				<pubDate>Fri, 27 Nov 2026 08:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/tags/%E6%80%A7%E8%83%BD/</guid>
 				<description></description>
 			</item>
 	</channel>

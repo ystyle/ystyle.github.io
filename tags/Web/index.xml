@@ -10,9 +10,23 @@
 		
 		
 		
-			<lastBuildDate>Mon, 30 Nov 2026 14:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Tue, 01 Dec 2026 12:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/tags/Web/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>类名后面那串数字：把 CSS Modules 搬进仓颉宏</title>
+				<link>https://ystyle.top/2026/12/01/cjxt-css-scope/</link>
+				<pubDate>Tue, 01 Dec 2026 12:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/01/cjxt-css-scope/</guid>
+				<description>&lt;p&gt;写页面时最烦的事之一，是&lt;strong&gt;两个组件用了同一个类名&lt;/strong&gt;。&lt;code&gt;.card&lt;/code&gt; 在 A 组件里是圆角白底，在 B 组件里是虚线框，谁后加载谁赢。&lt;/p&gt;&#xA;&lt;p&gt;前端生态的解法是 CSS Modules 或 scoped CSS：&lt;strong&gt;编译期给类名加个后缀&lt;/strong&gt;，把作用域关进模块里。cjxt 用的是同一招，只不过执行者是仓颉宏。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>@Page 不是注解，是编译期插了一段代码</title>
+				<link>https://ystyle.top/2026/12/01/cjxt-macros/</link>
+				<pubDate>Tue, 01 Dec 2026 10:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/01/cjxt-macros/</guid>
+				<description>&lt;p&gt;cjxt 里最像「魔法」的两个东西是 &lt;code&gt;@Page&lt;/code&gt; 和 &lt;code&gt;@importCSS&lt;/code&gt;。写一行 &lt;code&gt;@Page[&amp;quot;/about&amp;quot;, &amp;quot;关于我们&amp;quot;]&lt;/code&gt;，路由就注册好了；写一行 &lt;code&gt;@importCSS(&amp;quot;style.css&amp;quot;)&lt;/code&gt;，样式就有了作用域。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>服务端驱动 UI 里，鉴权该写在哪</title>
 				<link>https://ystyle.top/2026/11/30/cjxt-session-auth/</link>

@@ -10,9 +10,23 @@
 		
 		
 		
-			<lastBuildDate>Mon, 30 Nov 2026 14:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Tue, 01 Dec 2026 12:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>类名后面那串数字：把 CSS Modules 搬进仓颉宏</title>
+				<link>https://ystyle.top/2026/12/01/cjxt-css-scope/</link>
+				<pubDate>Tue, 01 Dec 2026 12:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/01/cjxt-css-scope/</guid>
+				<description>&lt;p&gt;写页面时最烦的事之一，是&lt;strong&gt;两个组件用了同一个类名&lt;/strong&gt;。&lt;code&gt;.card&lt;/code&gt; 在 A 组件里是圆角白底，在 B 组件里是虚线框，谁后加载谁赢。&lt;/p&gt;&#xA;&lt;p&gt;前端生态的解法是 CSS Modules 或 scoped CSS：&lt;strong&gt;编译期给类名加个后缀&lt;/strong&gt;，把作用域关进模块里。cjxt 用的是同一招，只不过执行者是仓颉宏。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>@Page 不是注解，是编译期插了一段代码</title>
+				<link>https://ystyle.top/2026/12/01/cjxt-macros/</link>
+				<pubDate>Tue, 01 Dec 2026 10:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/01/cjxt-macros/</guid>
+				<description>&lt;p&gt;cjxt 里最像「魔法」的两个东西是 &lt;code&gt;@Page&lt;/code&gt; 和 &lt;code&gt;@importCSS&lt;/code&gt;。写一行 &lt;code&gt;@Page[&amp;quot;/about&amp;quot;, &amp;quot;关于我们&amp;quot;]&lt;/code&gt;，路由就注册好了；写一行 &lt;code&gt;@importCSS(&amp;quot;style.css&amp;quot;)&lt;/code&gt;，样式就有了作用域。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>服务端驱动 UI 里，鉴权该写在哪</title>
 				<link>https://ystyle.top/2026/11/30/cjxt-session-auth/</link>
@@ -138,20 +152,6 @@
 				<pubDate>Mon, 26 Oct 2026 11:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/2026/10/26/atelier-lessons-in-corrections/</guid>
 				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;atelier 源码拆解 · 二&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;代码注释里留下的那些判断失误&lt;/em&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://ystyle.top/2026/10/26/atelier-agent-harness/&#34;&gt;上一篇&lt;/a&gt;&#xA;讲 atelier 长什么样。&lt;br&gt;&#xA;这篇讲它是怎么长成这样的——&lt;strong&gt;包括三次判断被自己推翻&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;本文的依据全部来自代码注释与提交记录。凡是文中提到的教训，代码里都留着对应痕迹。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>把模型变成 Agent 的那层脚手架：atelier</title>
-				<link>https://ystyle.top/2026/10/26/atelier-agent-harness/</link>
-				<pubDate>Mon, 26 Oct 2026 10:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/2026/10/26/atelier-agent-harness/</guid>
-				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;atelier 源码拆解 · 一&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;把模型变成 Agent，中间差着一层&lt;/em&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;atelier 是一个纯仓颉实现的 &lt;strong&gt;Agent Harness&lt;/strong&gt;——按它自己的说法，&lt;br&gt;&#xA;「把模型变成 Agent 的那层脚手架」。三个成员合计 &lt;strong&gt;22947 行&lt;/strong&gt;（不含测试）、&lt;br&gt;&#xA;&lt;strong&gt;1029 个测试用例&lt;/strong&gt;。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>holt-cj 1.1.0：从 720 行长到 3300 行的图数据库</title>
-				<link>https://ystyle.top/2026/10/22/holt-cj-graph-db/</link>
-				<pubDate>Thu, 22 Oct 2026 10:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/2026/10/22/holt-cj-graph-db/</guid>
-				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;holt-cj 1.1.0 介绍&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;能力补齐了，限制也写清楚了&lt;/em&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;holt-cj 是基于 &lt;a href=&#34;https://ystyle.top/2026/10/10/badger-cj-porting-notes/&#34;&gt;badger-cj&lt;/a&gt;&#xA; 的嵌入式图数据库。&lt;br&gt;&#xA;这个库在 1.1.0 里做了一次大改：&lt;strong&gt;实现从 720 行长到 3273 行&lt;/strong&gt;，&lt;br&gt;&#xA;补上了属性索引、变长遍历和图算法。本文按新版重写。&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>
