@@ -195,8 +195,17 @@
   
   <li class="post-toc-item post-toc-level-2">
   
-  <a class="post-toc-link" href="#%e4%b8%ba%e4%bb%80%e4%b9%88%e8%a6%81%e7%bc%96%e8%af%91%e6%9c%9f%e5%81%9a">
-    <span class="post-toc-number">2.</span> <span class="post-toc-text">为什么要编译期做</span>
+  <a class="post-toc-link" href="#%e4%b8%ba%e4%bb%80%e4%b9%88%e4%b8%8d%e7%94%a8%e8%bf%90%e8%a1%8c%e6%97%b6%e5%8f%8d%e5%b0%84">
+    <span class="post-toc-number">2.</span> <span class="post-toc-text">为什么不用运行时反射</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e9%a1%ba%e5%b8%a6%e8%a7%a3%e5%86%b3%e7%9a%84%e6%98%af%e4%b8%80%e4%b8%aa%e8%80%81%e9%97%ae%e9%a2%98">
+    <span class="post-toc-number">3.</span> <span class="post-toc-text">顺带解决的是一个老问题</span>
   </a>
   
 </li>
@@ -205,7 +214,7 @@
   <li class="post-toc-item post-toc-level-2">
   
   <a class="post-toc-link" href="#importcss-%e4%b9%9f%e6%98%af%e5%90%8c%e4%b8%80%e5%a5%97%e8%b7%af">
-    <span class="post-toc-number">3.</span> <span class="post-toc-text">@importCSS 也是同一套路</span>
+    <span class="post-toc-number">4.</span> <span class="post-toc-text">@importCSS 也是同一套路</span>
   </a>
   
 </li>
@@ -214,7 +223,7 @@
   <li class="post-toc-item post-toc-level-2">
   
   <a class="post-toc-link" href="#%e4%bb%a3%e4%bb%b7%e4%b8%80%e6%8b%bc-token-%e5%be%88%e9%9a%be%e8%af%bb">
-    <span class="post-toc-number">4.</span> <span class="post-toc-text">代价一：拼 Token 很难读</span>
+    <span class="post-toc-number">5.</span> <span class="post-toc-text">代价一：拼 Token 很难读</span>
   </a>
   
 </li>
@@ -223,7 +232,7 @@
   <li class="post-toc-item post-toc-level-2">
   
   <a class="post-toc-link" href="#%e4%bb%a3%e4%bb%b7%e4%ba%8c%e6%8a%a5%e9%94%99%e6%8c%87%e5%90%91%e7%94%9f%e6%88%90%e7%9a%84%e4%bb%a3%e7%a0%81">
-    <span class="post-toc-number">5.</span> <span class="post-toc-text">代价二：报错指向生成的代码</span>
+    <span class="post-toc-number">6.</span> <span class="post-toc-text">代价二：报错指向生成的代码</span>
   </a>
   
 </li>
@@ -232,7 +241,7 @@
   <li class="post-toc-item post-toc-level-2">
   
   <a class="post-toc-link" href="#%e4%bb%a3%e4%bb%b7%e4%b8%89%e7%bc%93%e5%ad%98%e7%9b%ae%e5%bd%95%e4%b8%8d%e8%83%bd%e6%8c%89-cwd-%e5%ae%9a%e4%bd%8d">
-    <span class="post-toc-number">6.</span> <span class="post-toc-text">代价三：缓存目录不能按 cwd 定位</span>
+    <span class="post-toc-number">7.</span> <span class="post-toc-text">代价三：缓存目录不能按 cwd 定位</span>
   </a>
   
 </li>
@@ -241,7 +250,7 @@
   <li class="post-toc-item post-toc-level-2">
   
   <a class="post-toc-link" href="#%e4%b8%80%e4%b8%aa%e5%8a%a0%e5%88%86%e7%9a%84%e8%ae%be%e8%ae%a1%e5%8f%af%e9%80%89%e4%be%9d%e8%b5%96%e4%b8%8d%e8%af%a5%e5%8f%98%e7%a1%ac%e4%be%9d%e8%b5%96">
-    <span class="post-toc-number">7.</span> <span class="post-toc-text">一个加分的设计：可选依赖不该变硬依赖</span>
+    <span class="post-toc-number">8.</span> <span class="post-toc-text">一个加分的设计：可选依赖不该变硬依赖</span>
   </a>
   
 </li>
@@ -250,7 +259,7 @@
   <li class="post-toc-item post-toc-level-2">
   
   <a class="post-toc-link" href="#%e4%bb%80%e4%b9%88%e6%97%b6%e5%80%99%e8%af%a5%e7%94%a8%e5%ae%8f">
-    <span class="post-toc-number">8.</span> <span class="post-toc-text">什么时候该用宏</span>
+    <span class="post-toc-number">9.</span> <span class="post-toc-text">什么时候该用宏</span>
   </a>
   
 </li>
@@ -325,9 +334,18 @@ class AboutPage &lt;: Component { ... }
 	</tbody>
 </table>
 <p>注意它<strong>不是按位置硬取</strong>——字符串和标识符分开扫，因为 <code>@Page</code> 的四个参数里有俩可选。写成 <code>@Page[&quot;/about&quot;, &quot;关于我们&quot;]</code> 也是合法的，那时守卫和布局就不传。</p>
-<h2 id="为什么要编译期做"><a href="#为什么要编译期做" class="headerlink" title="为什么要编译期做"></a>为什么要编译期做</h2>
-<p>静态语言没有运行时反射，<strong>没法在启动时「扫描所有类、找到标了 @Page 的那些」</strong>。所以这个注册动作只能发生在两个地方：要么你自己手写，要么编译器替你写。</p>
-<p>手写的问题很具体：路由一多，注册代码和类定义隔了几百行，加一个页面要改两个地方，忘一个就是 404。</p>
+<h2 id="为什么不用运行时反射"><a href="#为什么不用运行时反射" class="headerlink" title="为什么不用运行时反射"></a>为什么不用运行时反射</h2>
+<p>仓颉有反射：<code>std.reflect</code> 里有 <code>TypeInfo</code>，也有 <code>PackageInfo</code>——后者能列出包里所有 <code>public</code> 全局类型（<code>PackageInfo.typeInfos</code>）。也就是说，启动时扫一遍包、把标了 <code>@Page</code> 的类找出来再注册，这条路是通的。</p>
+<p>cjxt 也确实用了反射，但只用在一个很窄的地方：<strong>拿类型名当 Map 的 key</strong>。</p>
+<pre tabindex="0"><code class="language-cangjie" data-lang="cangjie">let key = TypeInfo.of&lt;T&gt;().qualifiedName
+</code></pre><p>路由注册没用它，理由三条：</p>
+<p><strong>一、能力有缺口。</strong> 1.0.0 的反射文档里明确写着：尚不支持函数类型、元组类型、<code>enum</code> 类型（早期的反射更不完整）。而 <code>@Page</code> 的守卫和布局参数<strong>正是函数引用</strong>——这条正好落在缺口里。</p>
+<p><strong>二、只看得见 <code>public</code>。</strong> 全局变量、函数、成员都得是 <code>public</code> 才可见。页面类本身没问题，但辅助结构一旦不是 public 就抓不到。</p>
+<p><strong>三、失败会推迟到运行时。</strong> 宏生成的是 <code>AboutPage()</code> 直接构造，编译完就是一段普通代码；反射那条路要查包、按名找类型、拿构造函数再调用——名字写错、类型没加载，都要等启动才知道。</p>
+<p>还有一条更实际的：<code>@importCSS</code> 要<strong>读文件、编 sass、算 hash</strong>，这些是构建期行为。放运行时做等于每次启动重算一遍，部署时还得带着源 CSS。</p>
+<p><strong>所以选宏的理由是它更适合这件事</strong>：活干在编译期，产物就是普通代码，运行期零开销。</p>
+<h2 id="顺带解决的是一个老问题"><a href="#顺带解决的是一个老问题" class="headerlink" title="顺带解决的是一个老问题"></a>顺带解决的是一个老问题</h2>
+<p>就算抛开反射，手写注册也很烦：路由一多，注册代码和类定义隔了几百行，加一个页面要改两个地方，忘一个就是 404。</p>
 <p>宏把这两件事绑在一起了：<strong>声明路由的地方，就是写页面的地方</strong>。</p>
 <h2 id="importcss-也是同一套路"><a href="#importcss-也是同一套路" class="headerlink" title="@importCSS 也是同一套路"></a>@importCSS 也是同一套路</h2>
 <p>它做的更多：读文件、可选编 SCSS、给类名加内容 hash、生成一张映射表。</p>
@@ -338,14 +356,22 @@ class AboutPage &lt;: Component { ... }
 ])
 </code></pre><p>所以 <code>cls(&quot;card&quot;)</code> 只是查这张表。这部分细节留到下一篇讲——那里有它自己的取舍。</p>
 <h2 id="代价一拼-token-很难读"><a href="#代价一拼-token-很难读" class="headerlink" title="代价一：拼 Token 很难读"></a>代价一：拼 Token 很难读</h2>
-<p>宏返回的是 <code>Tokens</code>，不是字符串。想把一段代码插进去，得一个 token 一个 token 地拼：</p>
-<pre tabindex="0"><code class="language-cangjie" data-lang="cangjie">reg = reg + Token(TokenKind.LPAREN)
-reg = reg + Token(TokenKind.COMMA)
-reg = reg + Token(TokenKind.IDENTIFIER,
-                      guard)
-</code></pre><p><code>@Page</code> 这个宏里，光是拼那一次 <code>register(...)</code> 调用，就有二十多行这样的语句。</p>
-<p><strong>为什么不用字符串拼？</strong> 因为宏的输出必须是 token 流，而且要把用户写的标识符原样带过去——字符串拼的话，<code>needLogin</code> 到了生成代码里就是个普通字符串，不再是「引用那个函数」。</p>
-<p>代价是可读性。这段代码读起来像汇编，改一个参数位置要数 token。</p>
+<p>宏返回的是 <code>Tokens</code>，不是字符串。为了不让这件事太苦，仓颉提供了 <code>quote</code>：直接写代码模板，用 <code>$(...)</code> 插值。</p>
+<pre tabindex="0"><code class="language-cangjie" data-lang="cangjie">quote(_props[$(k)] = $(v))
+</code></pre><p>cjxt 也确实用了——<code>src/macros/client_macros.cj</code> 里那些静态骨架基本全是 <code>quote</code> 写的。</p>
+<p>但 <code>quote</code> 解决不了三种情况，而这三种正好是 <code>@Page</code> 的主体：</p>
+<p><strong>一、名字要变成标识符。</strong> 插值一个 <code>String</code>，得到的是<strong>字符串字面量</strong>。要把 <code>&quot;needLogin&quot;</code> 插成「对那个函数的引用」，还得再包一层：</p>
+<pre tabindex="0"><code class="language-cangjie" data-lang="cangjie">quote($(Token(TokenKind.IDENTIFIER,
+              name)))
+</code></pre><p>这行本身就说明了：<strong>「名字 → 标识符」这一步，quote 帮不上忙</strong>。</p>
+<p><strong>二、变长结构。</strong> 参数个数不固定时模板写不出来。<code>client_macros</code> 里构造 <code>init(...)</code> 就是纯循环拼的：</p>
+<pre tabindex="0"><code class="language-cangjie" data-lang="cangjie">initTokens = initTokens + Token(
+    TokenKind.IDENTIFIER, name)
+initTokens = initTokens + Token(
+    TokenKind.COLON)
+</code></pre><p><strong>三、可选参数。</strong> <code>@Page</code> 里除了路径，标题、守卫、布局都能省。为这几种组合各写一份 quote 模板，不如直接拼一套 if。</p>
+<p>所以 <code>page_macro.cj</code> 里留着 28 处手工 <code>Token(...)</code>，<code>define_css.cj</code> 里 11 处——<strong>不是不知道 quote，是这些地方 quote 不划算</strong>。实际写法是「能模板化的用 quote，变长和可选的部分手工拼」。</p>
+<p>代价是可读性。手工拼的那部分读起来像汇编，改一个参数位置要数 token。</p>
 <h2 id="代价二报错指向生成的代码"><a href="#代价二报错指向生成的代码" class="headerlink" title="代价二：报错指向生成的代码"></a>代价二：报错指向生成的代码</h2>
 <p>宏展开后的代码不是人写的，编译器报错时行号会指到展开结果里。<strong>你写的那行没错，错在宏拼出来的东西</strong>——但错误信息不会这么告诉你。</p>
 <p>所以宏本身的逻辑必须自己先兜住：<code>@Page</code> 里那些 <code>if (className == &quot;&quot;) { return input }</code>、<code>if (path == &quot;&quot;) { return input }</code>，都是在<strong>宁可什么都不做也不要生成半截代码</strong>。生成错了比不生成更难查。</p>
