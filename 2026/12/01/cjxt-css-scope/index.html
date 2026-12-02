@@ -222,8 +222,17 @@
   
   <li class="post-toc-item post-toc-level-2">
   
+  <a class="post-toc-link" href="#%e5%93%aa%e4%ba%9b%e9%80%89%e6%8b%a9%e5%99%a8%e4%b8%8d%e5%8f%97%e5%bd%b1%e5%93%8d">
+    <span class="post-toc-number">5.</span> <span class="post-toc-text">哪些选择器不受影响</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
   <a class="post-toc-link" href="#%e9%82%a3%e6%9d%a1%e4%be%8b%e5%a4%96element-plus">
-    <span class="post-toc-number">5.</span> <span class="post-toc-text">那条例外：Element Plus</span>
+    <span class="post-toc-number">6.</span> <span class="post-toc-text">那条例外：Element Plus</span>
   </a>
   
 </li>
@@ -232,7 +241,7 @@
   <li class="post-toc-item post-toc-level-2">
   
   <a class="post-toc-link" href="#%e4%b8%a4%e6%9d%a1%e8%be%b9%e7%95%8c%e7%9a%84%e6%80%bb%e7%bb%93">
-    <span class="post-toc-number">6.</span> <span class="post-toc-text">两条边界的总结</span>
+    <span class="post-toc-number">7.</span> <span class="post-toc-text">两条边界的总结</span>
   </a>
   
 </li>
@@ -320,6 +329,43 @@ public func cls(n: String): String {
 </table>
 <p><strong>业务侧只做一件事：把全文交进去。</strong> 两种承载自动都对。</p>
 <p>这里有一条明确的反面写法，示例代码的注释里专门警告过：<strong>不要用 <code>AppConfig(cssBundle:)</code> + <code>serveStatic</code></strong>。两个原因——那条路只在 HTTP 下成立（<code>file://</code> 取不到绝对路径资源），而且宏已经把各模块汇总写过一次 <code>bundle.css</code>，再挂一次等于同一份 CSS 跑两套通道。</p>
+<h2 id="哪些选择器不受影响"><a href="#哪些选择器不受影响" class="headerlink" title="哪些选择器不受影响"></a>哪些选择器不受影响</h2>
+<p>改写只认「<code>.</code> 加类名」。所以下面这些<strong>原样保留</strong>：</p>
+<table>
+	<thead>
+			<tr>
+					<th>写法</th>
+					<th>会被改写吗</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>.card</code></td>
+					<td>会 → <code>card_8387…</code></td>
+			</tr>
+			<tr>
+					<td><code>body</code> / <code>*</code></td>
+					<td>不会</td>
+			</tr>
+			<tr>
+					<td><code>#app</code></td>
+					<td>不会</td>
+			</tr>
+			<tr>
+					<td><code>:root</code></td>
+					<td>不会</td>
+			</tr>
+			<tr>
+					<td><code>[data-state=&quot;open&quot;]</code></td>
+					<td>不会</td>
+			</tr>
+	</tbody>
+</table>
+<p>这不是省事，是<strong>整套方案能工作的前提</strong>。实测演示站的模块 CSS 里，<code>.</code> 开头的选择器全变了，而这两行原样出去：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-css" data-lang="css"><span style="display:flex;"><span><span style="color:#0550ae">*</span> <span style="color:#1f2328">{</span> <span style="color:#cf222e">margin</span><span style="color:#1f2328">:</span> <span style="color:#0550ae">0</span><span style="color:#1f2328">;</span> <span style="color:#cf222e">padding</span><span style="color:#1f2328">:</span> <span style="color:#0550ae">0</span><span style="color:#1f2328">;</span> <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#0550ae">body</span> <span style="color:#1f2328">{</span> <span style="color:#cf222e">background</span><span style="color:#1f2328">:</span> <span style="color:#0550ae">#f0f2f5</span><span style="color:#1f2328">;</span> <span style="color:#1f2328">}</span>
+</span></span></code></pre></div><p>同样，EP 的设计变量全挂在 <code>:root</code> 上（<code>--el-color-primary</code> 那一串），要是被改写，主题体系当场就崩。</p>
+<p><strong>但复合选择器要小心</strong>：<code>html.dark</code> 这种写法里，<code>html</code> 不动，<code>.dark</code> 会被改成 <code>.dark_8387…</code>——于是你的暗色规则和别人的对不上。要么把这类全局开关放进不走宏的那份 CSS，要么约定用属性选择器（<code>[data-theme=&quot;dark&quot;]</code>）。</p>
 <h2 id="那条例外element-plus"><a href="#那条例外element-plus" class="headerlink" title="那条例外：Element Plus"></a>那条例外：Element Plus</h2>
 <p>组件库前面讲过，样式是<strong>直接把 EP 原始 SCSS 编译出来</strong>的。那份 CSS 走的是另一条路——<strong>不加 hash，保持全局 BEM 类名</strong>。</p>
 <p>为什么不能一起 hash 掉？因为那是别人写好的样式，<code>.el-button</code>、<code>.el-input__inner</code> 这些类名散落在几万行 CSS 和一套 SCSS 变量体系里。给它统一加后缀，等于把 EP 的样式重写一遍。</p>
