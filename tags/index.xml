@@ -10,9 +10,44 @@
 		
 		
 		
-			<lastBuildDate>Tue, 01 Dec 2026 12:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Thu, 17 Dec 2026 10:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Agent</title>
+				<link>https://ystyle.top/tags/Agent/</link>
+				<pubDate>Thu, 17 Dec 2026 10:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/tags/Agent/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>仓颉</title>
+				<link>https://ystyle.top/tags/%E4%BB%93%E9%A2%89/</link>
+				<pubDate>Thu, 17 Dec 2026 10:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/tags/%E4%BB%93%E9%A2%89/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>上下文压缩</title>
+				<link>https://ystyle.top/tags/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8E%8B%E7%BC%A9/</link>
+				<pubDate>Thu, 17 Dec 2026 10:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/tags/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8E%8B%E7%BC%A9/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>实测</title>
+				<link>https://ystyle.top/tags/%E5%AE%9E%E6%B5%8B/</link>
+				<pubDate>Thu, 17 Dec 2026 10:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/tags/%E5%AE%9E%E6%B5%8B/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>摘要</title>
+				<link>https://ystyle.top/tags/%E6%91%98%E8%A6%81/</link>
+				<pubDate>Thu, 17 Dec 2026 10:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/tags/%E6%91%98%E8%A6%81/</guid>
+				<description></description>
+			</item>
 			<item>
 				<title>cjxt</title>
 				<link>https://ystyle.top/tags/cjxt/</link>
@@ -32,13 +67,6 @@
 				<link>https://ystyle.top/tags/Web/</link>
 				<pubDate>Tue, 01 Dec 2026 12:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/tags/Web/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>仓颉</title>
-				<link>https://ystyle.top/tags/%E4%BB%93%E9%A2%89/</link>
-				<pubDate>Tue, 01 Dec 2026 12:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/tags/%E4%BB%93%E9%A2%89/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -123,34 +151,6 @@
 				<link>https://ystyle.top/tags/ACP/</link>
 				<pubDate>Fri, 27 Nov 2026 09:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/tags/ACP/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Agent</title>
-				<link>https://ystyle.top/tags/Agent/</link>
-				<pubDate>Fri, 27 Nov 2026 09:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/tags/Agent/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>MCP</title>
-				<link>https://ystyle.top/tags/MCP/</link>
-				<pubDate>Fri, 27 Nov 2026 09:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/tags/MCP/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>生态</title>
-				<link>https://ystyle.top/tags/%E7%94%9F%E6%80%81/</link>
-				<pubDate>Fri, 27 Nov 2026 09:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/tags/%E7%94%9F%E6%80%81/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>HTTP</title>
-				<link>https://ystyle.top/tags/HTTP/</link>
-				<pubDate>Fri, 27 Nov 2026 08:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/tags/HTTP/</guid>
 				<description></description>
 			</item>
 	</channel>

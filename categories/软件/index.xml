@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Tue, 01 Dec 2026 12:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Thu, 17 Dec 2026 10:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>上下文压缩之后，它还剩下多少记忆？</title>
+				<link>https://ystyle.top/2026/12/17/agent-compaction-summary-template/</link>
+				<pubDate>Thu, 17 Dec 2026 10:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/17/agent-compaction-summary-template/</guid>
+				<description>&lt;p&gt;starline（星痕的炼金工房）是我的常驻个人 Agent，也接在 QQ 上聊天。它跑久了，上下文总会满：压缩不是把旧消息删掉，而是把它们换成一份摘要——之后每一轮，模型都从这份摘要接着往下想。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>类名后面那串数字：把 CSS Modules 搬进仓颉宏</title>
 				<link>https://ystyle.top/2026/12/01/cjxt-css-scope/</link>
@@ -145,13 +152,6 @@
 				<pubDate>Mon, 26 Oct 2026 17:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/2026/10/26/atelier-getting-started/</guid>
 				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;atelier 源码拆解 · 零&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;先能跑起来，再谈它怎么实现&lt;/em&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://ystyle.top/2026/10/26/atelier-agent-harness/&#34;&gt;第一篇&lt;/a&gt;&#xA;讲它要解决哪六个问题，&lt;br&gt;&#xA;&lt;a href=&#34;https://ystyle.top/2026/10/26/atelier-lessons-in-corrections/&#34;&gt;第二篇&lt;/a&gt;&#xA;讲它踩过的坑。&lt;br&gt;&#xA;但两篇都默认你已经知道它是什么、怎么装、怎么跑——&lt;strong&gt;这篇补上&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;如果你只想知道「这东西跟我有关系吗」，看第一节就够。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>atelier 是被这些错误判断磨出来的</title>
-				<link>https://ystyle.top/2026/10/26/atelier-lessons-in-corrections/</link>
-				<pubDate>Mon, 26 Oct 2026 11:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/2026/10/26/atelier-lessons-in-corrections/</guid>
-				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;atelier 源码拆解 · 二&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;代码注释里留下的那些判断失误&lt;/em&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://ystyle.top/2026/10/26/atelier-agent-harness/&#34;&gt;上一篇&lt;/a&gt;&#xA;讲 atelier 长什么样。&lt;br&gt;&#xA;这篇讲它是怎么长成这样的——&lt;strong&gt;包括三次判断被自己推翻&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;本文的依据全部来自代码注释与提交记录。凡是文中提到的教训，代码里都留着对应痕迹。&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>
