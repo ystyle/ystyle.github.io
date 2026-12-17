@@ -10,9 +10,30 @@
 		
 		
 		
-			<lastBuildDate>Sat, 14 Nov 2026 10:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Thu, 17 Dec 2026 11:20:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/tags/Cangjie/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>一个工作区一个版本号：cjpm-ws 的 lockstep 版本与批量发布</title>
+				<link>https://ystyle.top/2026/12/17/cjpm-ws-lockstep/</link>
+				<pubDate>Thu, 17 Dec 2026 11:20:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/17/cjpm-ws-lockstep/</guid>
+				<description>&lt;p&gt;cjpm-ws 是 cjpm 工作区（&lt;code&gt;[workspace]&lt;/code&gt;）的增强工具，通过 cjpm 的命令扩展机制挂在 &lt;code&gt;cjpm ws&lt;/code&gt; 下面，命令有 &lt;code&gt;init&lt;/code&gt; / &lt;code&gt;check&lt;/code&gt; / &lt;code&gt;sync&lt;/code&gt; / &lt;code&gt;bump&lt;/code&gt; / &lt;code&gt;bundle&lt;/code&gt; / &lt;code&gt;publish&lt;/code&gt; / &lt;code&gt;tag&lt;/code&gt; 七条。它补的是 cjpm 目前缺的三样东西：&lt;strong&gt;统一的版本号（lockstep）&lt;/strong&gt;、&lt;strong&gt;共享依赖对齐&lt;/strong&gt;、&lt;strong&gt;按拓扑序批量发布&lt;/strong&gt;。当前 0.1.7。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>先发谁、谁要升依赖：cjdep 怎么给一堆本地包排发布顺序</title>
+				<link>https://ystyle.top/2026/12/17/cjdep-publish-order/</link>
+				<pubDate>Thu, 17 Dec 2026 11:10:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/17/cjdep-publish-order/</guid>
+				<description>&lt;p&gt;cjdep 是一个仓颉依赖分析与发布顺序工具（当前 1.4.0）：扫描一个目录下的仓颉包（单项目或 &lt;code&gt;[workspace]&lt;/code&gt;），把本地 &lt;code&gt;path&lt;/code&gt; 依赖和 &lt;code&gt;cjpm.toml&lt;/code&gt; 里声明的版本连成一张依赖图，再对照中心仓，回答三个问题——哪些包需要发布、按什么顺序发、哪些依赖的版本旧了。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>用仓颉分析仓颉：调用图、死代码，和一次 stdx.syntax 重构</title>
+				<link>https://ystyle.top/2026/12/17/codegraph-cj/</link>
+				<pubDate>Thu, 17 Dec 2026 11:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/17/codegraph-cj/</guid>
+				<description>&lt;p&gt;codegraph 是一个用仓颉写的代码静态分析工具。给它一个项目路径，它扫一遍所有 &lt;code&gt;.cj&lt;/code&gt; 文件，输出类依赖图、方法调用链图、未使用代码标记和一份统计报告，文本和 Graphviz DOT 两种格式。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>一块 LSM 地基，五个可嵌入数据库</title>
 				<link>https://ystyle.top/2026/11/14/cangjie-embedded-databases/</link>
@@ -131,27 +152,6 @@
 				<pubDate>Mon, 12 Oct 2026 10:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/2026/10/12/badger-cj-benchmark-audit/</guid>
 				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;从 Go 移植 BadgerDB 到仓颉（三）&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;重跑一遍基准，三个结论都翻了&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;code&gt;Cangjie&lt;/code&gt; · &lt;code&gt;基准测试&lt;/code&gt; · &lt;code&gt;badger-cj&lt;/code&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;这是系列第三篇。前两篇讲&lt;a href=&#34;https://ystyle.top/2026/10/10/badger-cj-porting-notes/&#34;&gt;实现&lt;/a&gt;&#xA;与&lt;a href=&#34;https://ystyle.top/2026/10/11/badger-cj-perf-and-false-alarm/&#34;&gt;优化&lt;/a&gt;&#xA;，&lt;br&gt;&#xA;本篇讲&lt;strong&gt;复核&lt;/strong&gt;：把积累半年的基准数据重跑一遍之后，有三条结论被推翻，&lt;br&gt;&#xA;而且方向都是反的。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>把 BadgerDB 移植到仓颉（二）：十次优化与一次误判</title>
-				<link>https://ystyle.top/2026/10/11/badger-cj-perf-and-false-alarm/</link>
-				<pubDate>Sun, 11 Oct 2026 10:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/2026/10/11/badger-cj-perf-and-false-alarm/</guid>
-				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;从 Go 移植 BadgerDB 到仓颉（二）&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;十次优化，和一次「我以为是编译器 bug」的乌龙&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;code&gt;Cangjie&lt;/code&gt; · &lt;code&gt;性能优化&lt;/code&gt; · &lt;code&gt;badger-cj&lt;/code&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;这是系列第二篇。第一篇讲&lt;a href=&#34;https://ystyle.top/2026/10/10/badger-cj-porting-notes/&#34;&gt;无锁跳表的实现&lt;/a&gt;&#xA;，&lt;br&gt;&#xA;本篇讲&lt;strong&gt;怎么把它调快&lt;/strong&gt;，以及一个把我引向错误方向的排查。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>把 BadgerDB 移植到仓颉（一）：没有裸指针怎么做无锁跳表</title>
-				<link>https://ystyle.top/2026/10/10/badger-cj-porting-notes/</link>
-				<pubDate>Sat, 10 Oct 2026 10:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/2026/10/10/badger-cj-porting-notes/</guid>
-				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;从 Go 移植 BadgerDB 到仓颉（一）&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;仓颉没有裸指针，于是我把节点指针换成了数组下标&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;code&gt;Cangjie&lt;/code&gt; · &lt;code&gt;LSM-Tree&lt;/code&gt; · &lt;code&gt;badger-cj&lt;/code&gt; · &lt;code&gt;移植&lt;/code&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;这是系列第一篇，讲&lt;strong&gt;怎么把它写出来&lt;/strong&gt;：语言差异怎么绕、以及怎么用。&lt;br&gt;&#xA;后续三篇分别讲优化与误判、基准复核、以及怎样测才算数。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>仓颉服务 - 忆时塔 OOM 追凶记</title>
-				<link>https://ystyle.top/2026/09/09/chronomem-oom-hunt/</link>
-				<pubDate>Wed, 09 Sep 2026 23:30:00 +0800</pubDate>
-				<guid>https://ystyle.top/2026/09/09/chronomem-oom-hunt/</guid>
-				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;一次横跨六个仓颉自研库的排查&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;从一条空 message 的异常，到 662 个 CLOSE_WAIT —— 长连接泄漏如何伪装成存储 OOM&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;code&gt;2026-08-19 → 2026-09-09&lt;/code&gt; · &lt;code&gt;Cangjie&lt;/code&gt; · &lt;code&gt;badger-cj&lt;/code&gt; · &lt;code&gt;mcp-cj&lt;/code&gt; · &lt;code&gt;json-rpc&lt;/code&gt;&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;一条空消息&#34;&gt;&lt;a href=&#34;#一条空消息&#34; class=&#34;headerlink&#34; title=&#34;一条空消息&#34;&gt;&lt;/a&gt;一条空消息&lt;/h2&gt;&#xA;&lt;p&gt;事情的开始，是一条几乎不包含任何信息的报错。&lt;/p&gt;&#xA;&lt;p&gt;我在本地跑着一个常驻的 MCP 服务——一个&lt;strong&gt;基于时序数据库、用于会话记录存储的记忆系统&lt;/strong&gt;（下面就叫它「线上这个服务」）。它会在后台定期执行维护任务。&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

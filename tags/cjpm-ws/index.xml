@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>cjpm-ws on 东方星痕</title>
+		<link>https://ystyle.top/tags/cjpm-ws/</link>
+		<description>Recent content in cjpm-ws on 东方星痕</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 17 Dec 2026 11:20:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://ystyle.top/tags/cjpm-ws/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>一个工作区一个版本号：cjpm-ws 的 lockstep 版本与批量发布</title>
+				<link>https://ystyle.top/2026/12/17/cjpm-ws-lockstep/</link>
+				<pubDate>Thu, 17 Dec 2026 11:20:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/17/cjpm-ws-lockstep/</guid>
+				<description>&lt;p&gt;cjpm-ws 是 cjpm 工作区（&lt;code&gt;[workspace]&lt;/code&gt;）的增强工具，通过 cjpm 的命令扩展机制挂在 &lt;code&gt;cjpm ws&lt;/code&gt; 下面，命令有 &lt;code&gt;init&lt;/code&gt; / &lt;code&gt;check&lt;/code&gt; / &lt;code&gt;sync&lt;/code&gt; / &lt;code&gt;bump&lt;/code&gt; / &lt;code&gt;bundle&lt;/code&gt; / &lt;code&gt;publish&lt;/code&gt; / &lt;code&gt;tag&lt;/code&gt; 七条。它补的是 cjpm 目前缺的三样东西：&lt;strong&gt;统一的版本号（lockstep）&lt;/strong&gt;、&lt;strong&gt;共享依赖对齐&lt;/strong&gt;、&lt;strong&gt;按拓扑序批量发布&lt;/strong&gt;。当前 0.1.7。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

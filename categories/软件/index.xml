@@ -10,9 +10,30 @@
 		
 		
 		
-			<lastBuildDate>Thu, 17 Dec 2026 10:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Thu, 17 Dec 2026 11:20:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>一个工作区一个版本号：cjpm-ws 的 lockstep 版本与批量发布</title>
+				<link>https://ystyle.top/2026/12/17/cjpm-ws-lockstep/</link>
+				<pubDate>Thu, 17 Dec 2026 11:20:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/17/cjpm-ws-lockstep/</guid>
+				<description>&lt;p&gt;cjpm-ws 是 cjpm 工作区（&lt;code&gt;[workspace]&lt;/code&gt;）的增强工具，通过 cjpm 的命令扩展机制挂在 &lt;code&gt;cjpm ws&lt;/code&gt; 下面，命令有 &lt;code&gt;init&lt;/code&gt; / &lt;code&gt;check&lt;/code&gt; / &lt;code&gt;sync&lt;/code&gt; / &lt;code&gt;bump&lt;/code&gt; / &lt;code&gt;bundle&lt;/code&gt; / &lt;code&gt;publish&lt;/code&gt; / &lt;code&gt;tag&lt;/code&gt; 七条。它补的是 cjpm 目前缺的三样东西：&lt;strong&gt;统一的版本号（lockstep）&lt;/strong&gt;、&lt;strong&gt;共享依赖对齐&lt;/strong&gt;、&lt;strong&gt;按拓扑序批量发布&lt;/strong&gt;。当前 0.1.7。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>先发谁、谁要升依赖：cjdep 怎么给一堆本地包排发布顺序</title>
+				<link>https://ystyle.top/2026/12/17/cjdep-publish-order/</link>
+				<pubDate>Thu, 17 Dec 2026 11:10:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/17/cjdep-publish-order/</guid>
+				<description>&lt;p&gt;cjdep 是一个仓颉依赖分析与发布顺序工具（当前 1.4.0）：扫描一个目录下的仓颉包（单项目或 &lt;code&gt;[workspace]&lt;/code&gt;），把本地 &lt;code&gt;path&lt;/code&gt; 依赖和 &lt;code&gt;cjpm.toml&lt;/code&gt; 里声明的版本连成一张依赖图，再对照中心仓，回答三个问题——哪些包需要发布、按什么顺序发、哪些依赖的版本旧了。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>用仓颉分析仓颉：调用图、死代码，和一次 stdx.syntax 重构</title>
+				<link>https://ystyle.top/2026/12/17/codegraph-cj/</link>
+				<pubDate>Thu, 17 Dec 2026 11:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/17/codegraph-cj/</guid>
+				<description>&lt;p&gt;codegraph 是一个用仓颉写的代码静态分析工具。给它一个项目路径，它扫一遍所有 &lt;code&gt;.cj&lt;/code&gt; 文件，输出类依赖图、方法调用链图、未使用代码标记和一份统计报告，文本和 Graphviz DOT 两种格式。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>上下文压缩之后，它还剩下多少记忆？</title>
 				<link>https://ystyle.top/2026/12/17/agent-compaction-summary-template/</link>
@@ -131,27 +152,6 @@
 				<pubDate>Thu, 12 Nov 2026 10:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/2026/11/12/cordis-cj-plugin-isolation/</guid>
 				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;cordis-cj 源码拆解&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;卸载这件事，静态语言从根上就做不了&lt;/em&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;动态语言的插件系统可以「加载 → 卸载 → 再加载」，&lt;br&gt;&#xA;静态语言不行——不是实现得不够好，是运行时结构不允许。&lt;br&gt;&#xA;这篇讲 &lt;a href=&#34;https://atomgit.com/ystyle/cordis-cj&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;cordis-cj&lt;/a&gt;&#xA; 绕开这个限制的办法，以及绕开之后要付的账。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>uhp-cj：把 Agent harness 变成共享基础设施</title>
-				<link>https://ystyle.top/2026/11/11/uhp-cj-protocol-implementation/</link>
-				<pubDate>Wed, 11 Nov 2026 10:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/2026/11/11/uhp-cj-protocol-implementation/</guid>
-				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;uhp-cj 实现笔记&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;协议不是文档，是一堆互相打架的条款&lt;/em&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;这篇讲的是&lt;strong&gt;怎么实现一个别人定的协议&lt;/strong&gt;。&lt;br&gt;&#xA;客户端接一个 Agent 很容易；难的是让一个服务端「说得对、答得对」，&lt;br&gt;&#xA;而且这份「对」不是你说了算——有一套别人的检查在等着你。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>给 DeepSeek Harness 接上 QQ：一只会记住你的鲸鱼娘</title>
-				<link>https://ystyle.top/2026/10/28/dsh-im-qq-whale-girl/</link>
-				<pubDate>Wed, 28 Oct 2026 01:55:00 +0800</pubDate>
-				<guid>https://ystyle.top/2026/10/28/dsh-im-qq-whale-girl/</guid>
-				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;dsh-im + QQ 官方机器人 + 忆时塔 + 鲸鱼娘人设&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;四个现成的东西拼起来，得到一个会在 QQ 里跟你拌嘴、还真的记得你的 AI&lt;/em&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;这篇讲的是&lt;strong&gt;怎么拼&lt;/strong&gt;，不是怎么从零写。&lt;br&gt;&#xA;四块零件都已经是成品：&lt;code&gt;@xmanrui/dsh-im&lt;/code&gt;（IM 桥）、QQ 官方机器人平台、忆时塔（分层时间记忆 MCP）、以及一份鲸鱼娘人设。&lt;br&gt;&#xA;真正需要动脑的地方只有一个：&lt;strong&gt;怎么让人设不崩，同时让记忆不丢&lt;/strong&gt;。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>atelier 怎么用：三种形态、四个概念、一条最短路径</title>
-				<link>https://ystyle.top/2026/10/26/atelier-getting-started/</link>
-				<pubDate>Mon, 26 Oct 2026 17:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/2026/10/26/atelier-getting-started/</guid>
-				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;atelier 源码拆解 · 零&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;先能跑起来，再谈它怎么实现&lt;/em&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://ystyle.top/2026/10/26/atelier-agent-harness/&#34;&gt;第一篇&lt;/a&gt;&#xA;讲它要解决哪六个问题，&lt;br&gt;&#xA;&lt;a href=&#34;https://ystyle.top/2026/10/26/atelier-lessons-in-corrections/&#34;&gt;第二篇&lt;/a&gt;&#xA;讲它踩过的坑。&lt;br&gt;&#xA;但两篇都默认你已经知道它是什么、怎么装、怎么跑——&lt;strong&gt;这篇补上&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;如果你只想知道「这东西跟我有关系吗」，看第一节就够。&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

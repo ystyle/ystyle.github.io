@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用仓颉分析仓颉：调用图、死代码，和一次 stdx.syntax 重构 | 东方星痕</title>
+  
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <link rel="stylesheet" href="/css/chroma-fix.css">
+  
+  <link rel="stylesheet" href="/css/theme-fix.css">
+  
+  
+
+<script>var _hmt = _hmt || []</script>
+<script async src="https://hm.baidu.com/hm.js?10658703a526f24446a8cbedef8d287f"></script>
+
+
+<script>
+(function () {
+  var bp = document.createElement('script');
+  var curProtocol = window.location.protocol.split(':')[0];
+  bp.src = curProtocol === 'https'
+    ? 'https://zz.bdstatic.com/linksubmit/push.js'
+    : 'http://push.zhanzhang.baidu.com/push.js';
+  var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(bp, s);
+})();
+</script>
+
+
+</head>
+<body>
+  
+  <div id="loading" class="active"></div>
+
+  
+
+<aside id="menu">
+  <div class="inner flex-row-vertical">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menu-off">
+      <i class="icon icon-lg icon-close"></i>
+    </a>
+    <div class="brand-wrap" style="background-image:url(/img/brand.jpg)">
+      <div class="brand">
+        <a href="/" class="avatar waves-effect waves-circle waves-light">
+          <img src="/img/avatar.jpg" alt="YSTYLE">
+        </a>
+        <hgroup class="introduce">
+          <h5 class="nickname">YSTYLE</h5>
+          <a class="mail" href="mailto:lxy5266@live.com">lxy5266@live.com</a>
+        </hgroup>
+      </div>
+    </div>
+    <div class="scroll-wrap flex-col">
+      <ul class="nav">
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/">
+            <i class="icon icon-lg icon-home"></i>
+            主页
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/archives">
+            <i class="icon icon-lg icon-archives"></i>
+            归档
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/tags">
+            <i class="icon icon-lg icon-tags"></i>
+            标签
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/categories">
+            <i class="icon icon-lg icon-th-list"></i>
+            分类
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="https://github.com/ystyle" target="_blank">
+            <i class="icon icon-lg icon-github"></i>
+            项目
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="http://www.weibo.com/512308314" target="_blank">
+            <i class="icon icon-lg icon-weibo"></i>
+            微博
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/atom.xml" target="_blank">
+            <i class="icon icon-lg icon-rss"></i>
+            订阅
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/friends">
+            <i class="icon icon-lg icon-link"></i>
+            友链
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+
+
+  <main id="main">
+    
+    <header class="top-header" id="header">
+  <div class="flex-row">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light on" id="menu-toggle">
+      <i class="icon icon-lg icon-navicon"></i>
+    </a>
+    <div class="flex-col header-title ellipsis">用仓颉分析仓颉：调用图、死代码，和一次 stdx.syntax 重构</div>
+    <div class="search-wrap" id="search-wrap">
+      <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="back">
+        <i class="icon icon-lg icon-chevron-left"></i>
+      </a>
+      <input type="text" id="key" class="search-input" autocomplete="off" placeholder="搜索">
+      <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="search">
+        <i class="icon icon-lg icon-search"></i>
+      </a>
+    </div>
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menuShare">
+      <i class="icon icon-lg icon-share-alt"></i>
+    </a>
+  </div>
+</header>
+
+<header class="content-header post-header">
+  <div class="container fade-scale in">
+    <h1 class="title">用仓颉分析仓颉：调用图、死代码，和一次 stdx.syntax 重构</h1>
+    <h5 class="subtitle">
+      <time datetime="2026-12-17T11:00:00&#43;08:00" itemprop="datePublished" class="page-time">2026-12-17</time>
+      <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+    </h5>
+  </div>
+</header>
+
+    
+
+<div class="container body-wrap">
+  
+  <aside class="post-widget">
+    <nav class="post-toc-wrap" id="post-toc">
+      <h4>TOC</h4>
+      
+      
+
+
+
+  
+
+
+<ol class="post-toc">
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e7%94%a8%e6%b3%95">
+    <span class="post-toc-number">1.</span> <span class="post-toc-text">用法</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e5%ae%83%e8%be%93%e5%87%ba%e4%bb%80%e4%b9%88">
+    <span class="post-toc-number">2.</span> <span class="post-toc-text">它输出什么</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e6%80%8e%e4%b9%88%e5%88%a4%e6%96%ad%e6%b2%a1%e7%94%a8%e5%88%b0">
+    <span class="post-toc-number">3.</span> <span class="post-toc-text">怎么判断「没用到」</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#020%e8%a7%a3%e6%9e%90%e5%b1%82%e6%8d%a2%e6%88%90-stdxsyntax">
+    <span class="post-toc-number">4.</span> <span class="post-toc-text">0.2.0：解析层换成 stdx.syntax</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e4%b8%89%e4%b8%aa%e7%9c%9f%e8%b8%a9%e8%bf%87%e7%9a%84%e5%9d%91">
+    <span class="post-toc-number">5.</span> <span class="post-toc-text">三个真踩过的坑</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e9%aa%8c%e8%af%81%e4%b8%8e%e5%ae%89%e8%a3%85">
+    <span class="post-toc-number">6.</span> <span class="post-toc-text">验证与安装</span>
+  </a>
+  
+</li>
+
+  
+</ol>
+
+
+    </nav>
+  </aside>
+  
+
+  <article class="post-article article-type-post fade in" id="post-codegraph-cj" itemprop="blogPost">
+    <div class="post-card">
+      <h1 class="post-card-title">用仓颉分析仓颉：调用图、死代码，和一次 stdx.syntax 重构</h1>
+      <div class="post-meta">
+        <time class="post-time" datetime="2026-12-17T11:00:00&#43;08:00" itemprop="datePublished">2026-12-17</time>
+        
+        
+        <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+        
+      </div>
+
+      <div class="post-content" id="post-content" itemprop="postContent">
+        <p>codegraph 是一个用仓颉写的代码静态分析工具。给它一个项目路径，它扫一遍所有 <code>.cj</code> 文件，输出类依赖图、方法调用链图、未使用代码标记和一份统计报告，文本和 Graphviz DOT 两种格式。</p>
+<p><code>cjpm install codegraph-0.2.0</code> 就能装。仓库在 <a href="https://atomgit.com/ystyle/codegraph-cj" target="_blank" rel="noopener">atomgit.com/ystyle/codegraph-cj</a>
+。</p>
+<h2 id="用法"><a href="#用法" class="headerlink" title="用法"></a>用法</h2>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>codegraph .                <span style="color:#57606a"># 类依赖+调用链</span>
+</span></span><span style="display:flex;"><span>codegraph --stats .        <span style="color:#57606a"># 附统计</span>
+</span></span><span style="display:flex;"><span>codegraph -e Result.get .  <span style="color:#57606a"># 指定入口</span>
+</span></span><span style="display:flex;"><span>codegraph --type call-chain . <span style="color:#57606a"># 调用链</span>
+</span></span><span style="display:flex;"><span>codegraph --output dot --file d.dot .
+</span></span></code></pre></div><p>有 <code>main</code> 就从 <code>main</code> 开始；库项目没有 <code>main</code>，所有 <code>public</code> 函数都当入口；也可以用 <code>-e/--entry</code> 指定入口方法。</p>
+
+<figure class="image-bubble">
+  <div class="img-lightbox">
+    <div class="overlay"></div>
+    <img src="/img/codegraph/01-pipeline.png" alt="codegraph 的流程：扫描、解析、建图、标记未使用">
+  </div>
+  <div class="image-caption">codegraph 的流程：扫描、解析、建图、标记未使用</div>
+</figure>
+<h2 id="它输出什么"><a href="#它输出什么" class="headerlink" title="它输出什么"></a>它输出什么</h2>
+<p>文本格式的调用链大概是这样：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>=== 调用链图 ===
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>└─→ [MAIN] main
+</span></span><span style="display:flex;"><span>      ├─→ Service.init
+</span></span><span style="display:flex;"><span>      │     └─→ Config.load
+</span></span><span style="display:flex;"><span>      └─→ Service.run
+</span></span><span style="display:flex;"><span>            └─→ [未使用] Cache.get
+</span></span></code></pre></div><p>未用到的节点带 <code>[未使用]</code> 前缀；换成 <code>--output dot</code> 之后，它们在 Graphviz 里是红色虚线框。</p>
+<p><code>--stats</code> 加一份统计，拿 cjpm-ws 跑出来的节选：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>=== 代码图统计报告 ===
+</span></span><span style="display:flex;"><span>总类数: 4
+</span></span><span style="display:flex;"><span>总函数数: 80
+</span></span><span style="display:flex;"><span>未使用类数: 0
+</span></span><span style="display:flex;"><span>未使用函数数: 3
+</span></span><span style="display:flex;"><span>最大调用深度: 7
+</span></span><span style="display:flex;"><span>平均依赖数: 2.0
+</span></span></code></pre></div><h2 id="怎么判断没用到"><a href="#怎么判断没用到" class="headerlink" title="怎么判断「没用到」"></a>怎么判断「没用到」</h2>
+<p>图上两类节点：类、函数（<code>main</code> 单独一类）。两类边：<strong>类型依赖</strong>（类的字段引用了另一个类）和<strong>调用</strong>。建完图，从入口点做一次 BFS，走到的节点标成已使用，走不到的就是未使用。</p>
+<p>调用边靠<strong>方法名匹配</strong>：调用处记下简单名（比如 <code>scan</code>），再到函数名索引里找所有同名方法连边。这样跨文件、跨类也能连上，代价是同名方法会一起被连到——两个类都有 <code>scan</code> 时，调了其中一个，另一个也会算「已使用」。这类工具宁可漏报也别误杀：标成未使用的代码是要给人删的。</p>
+<p>README 里列了它抓不到的三种写法：</p>
+<ul>
+<li><strong>通过 HashMap 注册的回调</strong>：<code>AddModifier(&quot;keys&quot;, modKeys)</code> 这类按名字引用函数，追踪不到；</li>
+<li><strong>作为函数参数传递的函数</strong>：例如 <code>all(s, isWhitespace)</code>；</li>
+<li><strong>测试文件</strong>：<code>*_test.cj</code> 默认排除。</li>
+</ul>
+<h2 id="020解析层换成-stdxsyntax"><a href="#020解析层换成-stdxsyntax" class="headerlink" title="0.2.0：解析层换成 stdx.syntax"></a>0.2.0：解析层换成 stdx.syntax</h2>
+<p>0.2.0 在 12 月 16 日发布。改动集中在解析层，图构建、未使用判定和渲染都没动。</p>
+<p>动因很直接：<code>std.ast</code> 这条路得自己读文件、<code>cangjieLex</code> 做词法分析、<code>parseProgram</code> 再 <code>traverse(Visitor)</code>；<code>stdx.syntax</code> 提供 <code>parseFile(path)</code> 直接解析文件，<code>ASTVisitor</code> 的钩子模型也更适合做代码分析。</p>
+<p>老流程是：<code>Scanner</code> → 读文件 → <code>cangjieLex</code> → <code>parseProgram</code> → <code>traverse(Visitor)</code>。现在换成：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Scanner → parseFile → SourceFile
+</span></span><span style="display:flex;"><span>        → walk(ASTVisitor)
+</span></span></code></pre></div><p><code>Scanner</code> 留着：<code>stdx.syntax</code> 的 <code>parsePackage</code> 只能解析单个包目录，不能递归子包，还会把同目录的 <code>*_test.cj</code> 一起读进来；递归扫描和排除规则还是自己来，然后每个文件调一次 <code>parseFile</code>。</p>
+<p>两套 API 的写法对照：</p>
+<table>
+	<thead>
+			<tr>
+					<th>std.ast</th>
+					<th>stdx.syntax</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>class Collector &lt;: Visitor</code></td>
+					<td><code>class Collector &lt;: ASTVisitor</code></td>
+			</tr>
+			<tr>
+					<td><code>visit(ClassDecl)</code> + <code>breakTraverse()</code></td>
+					<td><code>preAction(node)</code> / <code>postAction(node)</code></td>
+			</tr>
+			<tr>
+					<td><code>obj.traverse(this)</code></td>
+					<td><code>walk(root)</code> 自动深度遍历</td>
+			</tr>
+			<tr>
+					<td><code>Node</code> / <code>Program</code> / <code>RefExpr</code></td>
+					<td><code>SyntaxTreeNode</code> / <code>SourceFile</code> / <code>SymbolRef</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>进节点时压栈、出节点时弹栈，维护「当前在哪个类、哪个函数里」。旧 API 遇到调用表达式会截断子树遍历，新写法不再截断，嵌套在参数里的调用也能收进来。</p>
+<h2 id="三个真踩过的坑"><a href="#三个真踩过的坑" class="headerlink" title="三个真踩过的坑"></a>三个真踩过的坑</h2>
+<p><strong><code>b'...'</code> 字节字面量解析不了。</strong> 拿 gjson-cj 验证时，22 个文件里有 16 个被静默跳过——工具照样输出一张看起来正常的图，只是少了大半内容。<code>stdx.syntax</code> 不支持 <code>b'...'</code> 字节字面量（语言侧也计划移除这个写法），处理办法是解析前先扫一遍源码，把字节字面量替换成等长的 <code>0</code> 占位（行列号不变），再喂给 <code>parseFile</code>；同时把解析失败的文件记进 <code>parseErrors</code>，在 stderr 打警告，不再静默忽略。</p>
+<p><strong>顶层初始化里的调用丢了。</strong> 像 <code>let _ = {=&gt; addModifier(...)}()</code> 这种文件顶层的初始化表达式，不在任何函数里，<code>currentFunc</code> 是空的，里面的调用和函数引用全丢，于是通过 modifier 注册的函数被误报未使用。现在给它一个合成的 <code>&lt;module-init&gt;</code> 节点，并作为默认入口点——模块加载时它必然执行。</p>
+<p><strong>方法和类型的归属。</strong> <code>StructDecl</code> / <code>ExtendDecl</code> 里的方法按类型名前缀命名（比如 <code>Result.string</code>），构造调用 <code>Foo()</code> 匹配到 <code>Foo.init</code>。另外，字段类型带泛型参数（<code>ArrayList&lt;Result&gt;</code>）时的依赖以前漏报，这次把 <code>CompositeType</code> 的类型参数也收进来。</p>
+<h2 id="验证与安装"><a href="#验证与安装" class="headerlink" title="验证与安装"></a>验证与安装</h2>
+<p>换完后有 16 个单元测试；构建改成静态链接（<code>--static</code>），产物不再依赖 <code>libstdx.syntax.so</code> 和 <code>LD_LIBRARY_PATH</code>。安装前先切到 cjc 1.2.1 和 stdx 1.2.1 的静态库：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cjvs use 1.2.1
+</span></span><span style="display:flex;"><span>cjvs stdx use 1.2.1.1 static
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">eval</span> <span style="color:#0a3069">&#34;</span><span style="color:#cf222e">$(</span>cjvs env bash<span style="color:#cf222e">)</span><span style="color:#0a3069">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">eval</span> <span style="color:#0a3069">&#34;</span><span style="color:#cf222e">$(</span>cjvs stdx-env bash<span style="color:#cf222e">)</span><span style="color:#0a3069">&#34;</span>
+</span></span><span style="display:flex;"><span>cjpm install codegraph-0.2.0
+</span></span></code></pre></div><p>中心仓包名 <code>codegraph</code>（<a href="https://pkg.cangjie-lang.cn/packages/codegraph" target="_blank" rel="noopener">pkg.cangjie-lang.cn/packages/codegraph</a>
+），当前 0.2.0。实现约 1700 行、测试约 700 行。</p>
+<p>一个跟工具无关的提醒：机器上如果装过 npm 里同名的 <code>codegraph</code>，命令可能先命中它——<code>which codegraph</code> 确认一下路径（我这台机器的 PATH 里 npm 的 bin 排在前面，中过一次）。</p>
+
+      </div>
+
+      <blockquote class="post-copyright">
+        <div class="content">
+          <span class="post-time">
+            Last updated: <time datetime="2026-12-17T11:00:00&#43;08:00" itemprop="dateUpdated">2026-12-17 11:00:00</time>
+          </span><br>
+          本文链接：<a href="/2026/12/17/codegraph-cj/" target="_blank" rel="external">https://ystyle.top/2026/12/17/codegraph-cj/</a><br><span>博客内容遵循 <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">知识共享 署名 - 非商业性 - 相同方式共享 4.0协议</a></span>
+        </div>
+        <footer>
+          <a href="https://ystyle.top/">
+            <img src="/img/avatar.jpg" alt="YSTYLE">
+            YSTYLE
+          </a>
+        </footer>
+      </blockquote>
+
+      <div class="post-footer">
+        
+        <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BB%93%E9%A2%89/">仓颉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cangjie/">Cangjie</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/codegraph/">codegraph</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%9D%99%E6%80%81%E5%88%86%E6%9E%90/">静态分析</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/stdx.syntax/">stdx.syntax</a></li></ul>
+        
+
+        
+        
+        <div class="page-share-wrap">
+          <div class="page-share" id="pageShare">
+  <ul class="reset share-icons">
+    <li>
+      <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcodegraph-cj%2f&title=%e3%80%8a%e7%94%a8%e4%bb%93%e9%a2%89%e5%88%86%e6%9e%90%e4%bb%93%e9%a2%89%ef%bc%9a%e8%b0%83%e7%94%a8%e5%9b%be%e3%80%81%e6%ad%bb%e4%bb%a3%e7%a0%81%ef%bc%8c%e5%92%8c%e4%b8%80%e6%ac%a1%20stdx.syntax%20%e9%87%8d%e6%9e%84%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&pic=https%3a%2f%2fystyle.top%2fimg%2favatar.jpg" data-title="微博">
+        <i class="icon icon-weibo"></i>
+      </a>
+    </li>
+    <li>
+      <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+        <i class="icon icon-weixin"></i>
+      </a>
+    </li>
+    <li>
+      <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcodegraph-cj%2f&title=%e3%80%8a%e7%94%a8%e4%bb%93%e9%a2%89%e5%88%86%e6%9e%90%e4%bb%93%e9%a2%89%ef%bc%9a%e8%b0%83%e7%94%a8%e5%9b%be%e3%80%81%e6%ad%bb%e4%bb%a3%e7%a0%81%ef%bc%8c%e5%92%8c%e4%b8%80%e6%ac%a1%20stdx.syntax%20%e9%87%8d%e6%9e%84%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&source=codegraph%20%e6%98%af%e4%b8%80%e4%b8%aa%e7%94%a8%e4%bb%93%e9%a2%89%e5%86%99%e7%9a%84%e4%bb%a3%e7%a0%81%e9%9d%99%e6%80%81%e5%88%86%e6%9e%90%e5%b7%a5%e5%85%b7%e3%80%82%e7%bb%99%e5%ae%83%e4%b8%80%e4%b8%aa%e9%a1%b9%e7%9b%ae%e8%b7%af%e5%be%84%ef%bc%8c%e5%ae%83%e6%89%ab%e4%b8%80%e9%81%8d%e6%89%80%e6%9c%89%20.cj%20%e6%96%87%e4%bb%b6%ef%bc%8c%e8%be%93%e5%87%ba%e7%b1%bb%e4%be%9d%e8%b5%96%e5%9b%be%e3%80%81%e6%96%b9%e6%b3%95%e8%b0%83%e7%94%a8%e9%93%be%e5%9b%be%e3%80%81%e6%9c%aa%e4%bd%bf%e7%94%a8%e4%bb%a3%e7%a0%81%e6%a0%87%e8%ae%b0%e5%92%8c%e4%b8%80%e4%bb%bd%e7%bb%9f%e8%ae%a1%e6%8a%a5%e5%91%8a%ef%bc%8c%e6%96%87%20%e2%80%a6" data-title=" QQ">
+        <i class="icon icon-qq"></i>
+      </a>
+    </li>
+    <li>
+      <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcodegraph-cj%2f" data-title=" Facebook">
+        <i class="icon icon-facebook"></i>
+      </a>
+    </li>
+    <li>
+      <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=%e3%80%8a%e7%94%a8%e4%bb%93%e9%a2%89%e5%88%86%e6%9e%90%e4%bb%93%e9%a2%89%ef%bc%9a%e8%b0%83%e7%94%a8%e5%9b%be%e3%80%81%e6%ad%bb%e4%bb%a3%e7%a0%81%ef%bc%8c%e5%92%8c%e4%b8%80%e6%ac%a1%20stdx.syntax%20%e9%87%8d%e6%9e%84%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcodegraph-cj%2f&via=https%3a%2f%2fystyle.top%2f" data-title=" Twitter">
+        <i class="icon icon-twitter"></i>
+      </a>
+    </li>
+    <li>
+      
+      <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcodegraph-cj%2f" data-title=" Google+">
+        <i class="icon icon-google-plus"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+
+          <a href="javascript:;" id="shareFab" class="page-share-fab waves-effect waves-circle">
+            <i class="icon icon-share-alt icon-lg"></i>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+
+    
+    
+    
+    <nav class="post-nav flex-row flex-justify-between">
+      
+      <div class="waves-block waves-effect prev">
+        <a href="/2026/12/17/agent-compaction-summary-template/" id="post-prev" class="post-nav-link">
+          <div class="tips"><i class="icon icon-angle-left icon-lg icon-pr"></i> 前一篇</div>
+          <h4 class="title">上下文压缩之后，它还剩下多少记忆？</h4>
+        </a>
+      </div>
+      
+      
+      <div class="waves-block waves-effect next">
+        <a href="/2026/12/17/cjdep-publish-order/" id="post-next" class="post-nav-link">
+          <div class="tips">下一篇 <i class="icon icon-angle-right icon-lg icon-pl"></i></div>
+          <h4 class="title">先发谁、谁要升依赖：cjdep 怎么给一堆本地包排发布顺序</h4>
+        </a>
+      </div>
+      
+    </nav>
+    
+
+    
+    
+
+<section class="comments" id="comments">
+  <div id="gitalk-container"></div>
+  <link rel="stylesheet" href="/css/gitalk.css">
+  <script src="/js/gitalk.min.js"></script>
+  <script>
+    var id = location.pathname
+    if (location.pathname.length > 50) {
+      id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
+    }
+    const gitalk = new Gitalk({
+      clientID: '1f887c79a8b9b9fbec12',
+      clientSecret: '05033003da5f8a5809b903806420690a665b0ea0',
+      repo: 'ystyle.github.io',
+      owner: 'ystyle',
+      admin: ['ystyle'],
+      id: id,
+      title: document.title.split('|')[0],
+      distractionFreeMode: false
+    })
+    gitalk.render('gitalk-container')
+  </script>
+</section>
+
+
+  </article>
+</div>
+
+    
+<footer class="footer">
+  <div class="bottom">
+    <p>
+      <span>Power by <a href="http://ystyle.top/" target="_blank">东方星痕</a></span>
+      <span>东方星痕 &copy; 2015 - 2026</span>
+      <span><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021106688号-1</a></span>
+      <div style="width:300px;margin:0 auto; padding:20px 0;">
+        <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44010502002055" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;">
+          <img src="/img/record-icon.png" style="float:left;" alt="">
+          <p style="float:left;height:20px;line-height:20px;margin: 0px 0px 0px 5px; color:#939393;">
+            粤公网安备 44010502002055号
+          </p>
+        </a>
+      </div>
+    </p>
+  </div>
+</footer>
+
+  </main>
+
+  
+<div class="mask" id="mask"></div>
+<a href="javascript:;" id="gotop" class="waves-effect waves-circle waves-light"><span class="icon icon-lg icon-chevron-up"></span></a>
+
+  <div class="global-share" id="globalShare">
+  <ul class="reset share-icons">
+    <li>
+      <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcodegraph-cj%2f&title=%e3%80%8a%e7%94%a8%e4%bb%93%e9%a2%89%e5%88%86%e6%9e%90%e4%bb%93%e9%a2%89%ef%bc%9a%e8%b0%83%e7%94%a8%e5%9b%be%e3%80%81%e6%ad%bb%e4%bb%a3%e7%a0%81%ef%bc%8c%e5%92%8c%e4%b8%80%e6%ac%a1%20stdx.syntax%20%e9%87%8d%e6%9e%84%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&pic=https%3a%2f%2fystyle.top%2fimg%2favatar.jpg" data-title="微博">
+        <i class="icon icon-weibo"></i>
+      </a>
+    </li>
+    <li>
+      <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+        <i class="icon icon-weixin"></i>
+      </a>
+    </li>
+    <li>
+      <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcodegraph-cj%2f&title=%e3%80%8a%e7%94%a8%e4%bb%93%e9%a2%89%e5%88%86%e6%9e%90%e4%bb%93%e9%a2%89%ef%bc%9a%e8%b0%83%e7%94%a8%e5%9b%be%e3%80%81%e6%ad%bb%e4%bb%a3%e7%a0%81%ef%bc%8c%e5%92%8c%e4%b8%80%e6%ac%a1%20stdx.syntax%20%e9%87%8d%e6%9e%84%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&source=codegraph%20%e6%98%af%e4%b8%80%e4%b8%aa%e7%94%a8%e4%bb%93%e9%a2%89%e5%86%99%e7%9a%84%e4%bb%a3%e7%a0%81%e9%9d%99%e6%80%81%e5%88%86%e6%9e%90%e5%b7%a5%e5%85%b7%e3%80%82%e7%bb%99%e5%ae%83%e4%b8%80%e4%b8%aa%e9%a1%b9%e7%9b%ae%e8%b7%af%e5%be%84%ef%bc%8c%e5%ae%83%e6%89%ab%e4%b8%80%e9%81%8d%e6%89%80%e6%9c%89%20.cj%20%e6%96%87%e4%bb%b6%ef%bc%8c%e8%be%93%e5%87%ba%e7%b1%bb%e4%be%9d%e8%b5%96%e5%9b%be%e3%80%81%e6%96%b9%e6%b3%95%e8%b0%83%e7%94%a8%e9%93%be%e5%9b%be%e3%80%81%e6%9c%aa%e4%bd%bf%e7%94%a8%e4%bb%a3%e7%a0%81%e6%a0%87%e8%ae%b0%e5%92%8c%e4%b8%80%e4%bb%bd%e7%bb%9f%e8%ae%a1%e6%8a%a5%e5%91%8a%ef%bc%8c%e6%96%87%20%e2%80%a6" data-title=" QQ">
+        <i class="icon icon-qq"></i>
+      </a>
+    </li>
+    <li>
+      <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcodegraph-cj%2f" data-title=" Facebook">
+        <i class="icon icon-facebook"></i>
+      </a>
+    </li>
+    <li>
+      <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=%e3%80%8a%e7%94%a8%e4%bb%93%e9%a2%89%e5%88%86%e6%9e%90%e4%bb%93%e9%a2%89%ef%bc%9a%e8%b0%83%e7%94%a8%e5%9b%be%e3%80%81%e6%ad%bb%e4%bb%a3%e7%a0%81%ef%bc%8c%e5%92%8c%e4%b8%80%e6%ac%a1%20stdx.syntax%20%e9%87%8d%e6%9e%84%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcodegraph-cj%2f&via=https%3a%2f%2fystyle.top%2f" data-title=" Twitter">
+        <i class="icon icon-twitter"></i>
+      </a>
+    </li>
+    <li>
+      
+      <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcodegraph-cj%2f" data-title=" Google+">
+        <i class="icon icon-google-plus"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+<div class="page-modal wx-share" id="wxShare">
+  <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
+  <p>扫一扫，分享到微信</p>
+  
+  <img src="" alt="微信分享二维码" id="wxShareQrcode" data-url="https://ystyle.top/2026/12/17/codegraph-cj/">
+</div>
+
+
+  
+<div class="search-panel" id="search-panel">
+  <ul class="search-result" id="search-result"></ul>
+</div>
+<template id="search-tpl">
+<li class="item">
+  <a href="{path}" class="waves-block waves-effect">
+    <div class="title ellipsis" title="{title}">{title}</div>
+    <div class="flex-row flex-middle">
+      <div class="tags ellipsis">
+        {tags}
+      </div>
+      <time class="flex-col time">{date}</time>
+    </div>
+  </a>
+</li>
+</template>
+
+
+  
+  <script src="/js/waves.min.js"></script>
+  <script>
+  var BLOG = { ROOT: '\/', SHARE:  true , REWARD: false };
+  </script>
+  <script src="/js/main.min.js"></script>
+  
+  <script src="/js/search.min.js" defer></script>
+
+  
+  <script src="/js/qrcode.min.js"></script>
+  <script>
+  (function () {
+    var el = document.getElementById('wxShareQrcode');
+    if (!el || typeof qrcode !== 'function') return;
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(el.getAttribute('data-url'));
+      qr.make();
+      el.src = qr.createDataURL(4, 8);
+    } catch (e) {   }
+  })();
+  </script>
+
+  
+  
+<template id="title-change"
+          data-normal="欢迎回来╮(╯▽╰)╭"
+          data-leave="东方星痕的博客"></template>
+<script>
+(function () {
+  var el = document.getElementById('title-change');
+  if (!el) return;
+
+  var LEAVE = el.getAttribute('data-leave');
+  var NORMAL = el.getAttribute('data-normal');
+  var OriginTitile = document.title, titleTime;
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      document.title = LEAVE;
+      clearTimeout(titleTime);
+    } else {
+      document.title = NORMAL;
+      titleTime = setTimeout(function () {
+        document.title = OriginTitile;
+      }, 2000);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

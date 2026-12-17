@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>先发谁、谁要升依赖：cjdep 怎么给一堆本地包排发布顺序 | 东方星痕</title>
+  
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <link rel="stylesheet" href="/css/chroma-fix.css">
+  
+  <link rel="stylesheet" href="/css/theme-fix.css">
+  
+  
+
+<script>var _hmt = _hmt || []</script>
+<script async src="https://hm.baidu.com/hm.js?10658703a526f24446a8cbedef8d287f"></script>
+
+
+<script>
+(function () {
+  var bp = document.createElement('script');
+  var curProtocol = window.location.protocol.split(':')[0];
+  bp.src = curProtocol === 'https'
+    ? 'https://zz.bdstatic.com/linksubmit/push.js'
+    : 'http://push.zhanzhang.baidu.com/push.js';
+  var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(bp, s);
+})();
+</script>
+
+
+</head>
+<body>
+  
+  <div id="loading" class="active"></div>
+
+  
+
+<aside id="menu">
+  <div class="inner flex-row-vertical">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menu-off">
+      <i class="icon icon-lg icon-close"></i>
+    </a>
+    <div class="brand-wrap" style="background-image:url(/img/brand.jpg)">
+      <div class="brand">
+        <a href="/" class="avatar waves-effect waves-circle waves-light">
+          <img src="/img/avatar.jpg" alt="YSTYLE">
+        </a>
+        <hgroup class="introduce">
+          <h5 class="nickname">YSTYLE</h5>
+          <a class="mail" href="mailto:lxy5266@live.com">lxy5266@live.com</a>
+        </hgroup>
+      </div>
+    </div>
+    <div class="scroll-wrap flex-col">
+      <ul class="nav">
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/">
+            <i class="icon icon-lg icon-home"></i>
+            主页
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/archives">
+            <i class="icon icon-lg icon-archives"></i>
+            归档
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/tags">
+            <i class="icon icon-lg icon-tags"></i>
+            标签
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/categories">
+            <i class="icon icon-lg icon-th-list"></i>
+            分类
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="https://github.com/ystyle" target="_blank">
+            <i class="icon icon-lg icon-github"></i>
+            项目
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="http://www.weibo.com/512308314" target="_blank">
+            <i class="icon icon-lg icon-weibo"></i>
+            微博
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/atom.xml" target="_blank">
+            <i class="icon icon-lg icon-rss"></i>
+            订阅
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/friends">
+            <i class="icon icon-lg icon-link"></i>
+            友链
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+
+
+  <main id="main">
+    
+    <header class="top-header" id="header">
+  <div class="flex-row">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light on" id="menu-toggle">
+      <i class="icon icon-lg icon-navicon"></i>
+    </a>
+    <div class="flex-col header-title ellipsis">先发谁、谁要升依赖：cjdep 怎么给一堆本地包排发布顺序</div>
+    <div class="search-wrap" id="search-wrap">
+      <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="back">
+        <i class="icon icon-lg icon-chevron-left"></i>
+      </a>
+      <input type="text" id="key" class="search-input" autocomplete="off" placeholder="搜索">
+      <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="search">
+        <i class="icon icon-lg icon-search"></i>
+      </a>
+    </div>
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menuShare">
+      <i class="icon icon-lg icon-share-alt"></i>
+    </a>
+  </div>
+</header>
+
+<header class="content-header post-header">
+  <div class="container fade-scale in">
+    <h1 class="title">先发谁、谁要升依赖：cjdep 怎么给一堆本地包排发布顺序</h1>
+    <h5 class="subtitle">
+      <time datetime="2026-12-17T11:10:00&#43;08:00" itemprop="datePublished" class="page-time">2026-12-17</time>
+      <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+    </h5>
+  </div>
+</header>
+
+    
+
+<div class="container body-wrap">
+  
+  <aside class="post-widget">
+    <nav class="post-toc-wrap" id="post-toc">
+      <h4>TOC</h4>
+      
+      
+
+
+
+  
+
+
+<ol class="post-toc">
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e5%9b%9b%e6%9d%a1%e5%91%bd%e4%bb%a4">
+    <span class="post-toc-number">1.</span> <span class="post-toc-text">四条命令</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e5%8f%91%e5%b8%83%e9%a1%ba%e5%ba%8f%e6%80%8e%e4%b9%88%e7%ae%97%e5%87%ba%e6%9d%a5">
+    <span class="post-toc-number">2.</span> <span class="post-toc-text">发布顺序怎么算出来</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e4%b8%80%e4%b8%aa%e8%a1%a5%e4%b8%8a%e7%9a%84%e7%9b%b2%e5%8c%ba%e7%89%88%e6%9c%ac%e5%8f%b7%e6%b2%a1%e5%8f%98%e5%86%85%e5%ae%b9%e5%8f%98%e4%ba%86">
+    <span class="post-toc-number">3.</span> <span class="post-toc-text">一个补上的盲区：版本号没变，内容变了</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e5%8f%91%e5%b8%83%e6%89%b9%e6%ac%a1rounds">
+    <span class="post-toc-number">4.</span> <span class="post-toc-text">发布批次：&ndash;rounds</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e5%8f%8d%e5%90%91%e5%bd%b1%e5%93%8d%e9%93%beplan--p">
+    <span class="post-toc-number">5.</span> <span class="post-toc-text">反向影响链：plan -p</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#lint%e5%ba%93%e5%88%ab%e4%bb%a5%e6%ba%90%e7%a0%81%e6%96%b9%e5%bc%8f%e4%be%9d%e8%b5%96-stdx">
+    <span class="post-toc-number">6.</span> <span class="post-toc-text">lint：库别以源码方式依赖 stdx</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e9%85%8d%e7%bd%ae%e4%b8%8e%e8%be%93%e5%87%ba">
+    <span class="post-toc-number">7.</span> <span class="post-toc-text">配置与输出</span>
+  </a>
+  
+</li>
+
+  
+</ol>
+
+
+    </nav>
+  </aside>
+  
+
+  <article class="post-article article-type-post fade in" id="post-cjdep-publish-order" itemprop="blogPost">
+    <div class="post-card">
+      <h1 class="post-card-title">先发谁、谁要升依赖：cjdep 怎么给一堆本地包排发布顺序</h1>
+      <div class="post-meta">
+        <time class="post-time" datetime="2026-12-17T11:10:00&#43;08:00" itemprop="datePublished">2026-12-17</time>
+        
+        
+        <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+        
+      </div>
+
+      <div class="post-content" id="post-content" itemprop="postContent">
+        <p>cjdep 是一个仓颉依赖分析与发布顺序工具（当前 1.4.0）：扫描一个目录下的仓颉包（单项目或 <code>[workspace]</code>），把本地 <code>path</code> 依赖和 <code>cjpm.toml</code> 里声明的版本连成一张依赖图，再对照中心仓，回答三个问题——哪些包需要发布、按什么顺序发、哪些依赖的版本旧了。</p>
+<p>仓库在 <a href="https://atomgit.com/ystyle/cjdep" target="_blank" rel="noopener">atomgit.com/ystyle/cjdep</a>
+，中心仓 <code>ystyle::cjdep</code>：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cjpm install ystyle::cjdep-1.4.0
+</span></span></code></pre></div><h2 id="四条命令"><a href="#四条命令" class="headerlink" title="四条命令"></a>四条命令</h2>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cjdep plan <span style="color:#0550ae">[</span>root<span style="color:#0550ae">]</span>   <span style="color:#57606a"># 顺序/未发布/升级</span>
+</span></span><span style="display:flex;"><span>cjdep graph <span style="color:#0550ae">[</span>root<span style="color:#0550ae">]</span>  <span style="color:#57606a"># 依赖图，--dot</span>
+</span></span><span style="display:flex;"><span>cjdep check <span style="color:#0550ae">[</span>root<span style="color:#0550ae">]</span>  <span style="color:#57606a"># 校验，退出码非 0</span>
+</span></span><span style="display:flex;"><span>cjdep lint <span style="color:#0550ae">[</span>root<span style="color:#0550ae">]</span>   <span style="color:#57606a"># 依赖卫生检查</span>
+</span></span></code></pre></div><p><code>plan</code> 是默认命令。拿一个成员都发过版的 workspace 跑一遍，输出分几段：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>## 二、依赖需升级的包
+</span></span><span style="display:flex;"><span>  （无）
+</span></span><span style="display:flex;"><span>## 四、已发布（无需处理）
+</span></span><span style="display:flex;"><span>  uhp_acp, uhp_opencode, uhp
+</span></span></code></pre></div><p>最后一行是汇总：<code>3 个命中包中 0 需发布（0 版本未发布 + 0 本地有改动），0 项依赖需升级，0 个环</code>。</p>
+<h2 id="发布顺序怎么算出来"><a href="#发布顺序怎么算出来" class="headerlink" title="发布顺序怎么算出来"></a>发布顺序怎么算出来</h2>
+<p>发布顺序是分六步算出来的：</p>
+<ol>
+<li><strong>发现入口包</strong>：root 有 <code>cjpm.toml</code> 就解析，是 <code>[workspace]</code> 就展开 members；没有就递归扫描子目录里的 <code>cjpm.toml</code>。</li>
+<li><strong>递归解析 <code>path</code> 依赖</strong>：相对路径 → 目标 <code>cjpm.toml</code> → 包名、版本、它自己的依赖。</li>
+<li><strong>连成有向图</strong>：用包全名（<code>org::name</code>）把工作区成员、path 目标、同名的 registry 依赖连在一起。</li>
+<li><strong>拓扑排序</strong>：依赖先于依赖者，顺手检出环。</li>
+<li><strong>查中心仓</strong>，给每个本地包判状态：<code>need_publish</code>（这个版本还没发）、<code>version_optional</code>（已发布，但中心仓有更新的版本可选）、<code>already_exists</code>（发过了）、<code>conflict</code>（同名同版本，但 sha256 对不上）。</li>
+<li><strong>看每个依赖</strong>：registry 依赖声明的版本低于中心仓最新 → 提示升级；path 依赖的目标已经发布 → 建议改成显式版本号。</li>
+</ol>
+
+<figure class="image-bubble">
+  <div class="img-lightbox">
+    <div class="overlay"></div>
+    <img src="/img/cjdep/01-plan.png" alt="cjdep 的判断流程">
+  </div>
+  <div class="image-caption">cjdep 的判断流程</div>
+</figure>
+<h2 id="一个补上的盲区版本号没变内容变了"><a href="#一个补上的盲区版本号没变内容变了" class="headerlink" title="一个补上的盲区：版本号没变，内容变了"></a>一个补上的盲区：版本号没变，内容变了</h2>
+<p>上面的判定有个前提——「本地版本号 == 中心仓已有版本」就当作没改动。这个前提在真实开发里被打破过。</p>
+<p>一次实际事故：本地修了 <code>json-rpc</code> 里 <code>receiveLoop</code> 的一个 bug——以前单条消息出错会关掉整个服务——没升版本号，还是 <code>0.7.1</code>，git 已经提交；而 <code>chronomem</code>、<code>mcp-cj</code> 的 <code>cjpm.toml</code> 里写的是 registry 依赖 <code>ystyle::jsonrpc = 0.7.1</code>。<code>cjdep plan</code> 看到本地的 <code>0.7.1</code> 和中心仓一致，判定它不需要发布，没把它列进发布顺序。要是照这个顺序去发 <code>chronomem</code>，它拿到的还是中心仓里的旧版 jsonrpc，那个修复根本不生效。</p>
+<p>修法：给「需要发布」的判定加上<strong>本地 git 改动检测</strong>。最近 tag 之后有 commit，或者工作区有未提交的改动（dirty），也算「需要发布」，并给依赖它的库发联动提示。只统计 <code>.cj</code> 源码改动，且排除 <code>*_test.cj</code>——改 README、改 <code>cjpm.toml</code>、改构建配置不会触发，否则改个文档也要发版。不想查这一项（比如纯离线分析）用 <code>--no-git</code> 关掉。</p>
+<h2 id="发布批次rounds"><a href="#发布批次rounds" class="headerlink" title="发布批次：–rounds"></a>发布批次：&ndash;rounds</h2>
+<p><code>--rounds</code> 把还需要发布的包按依赖关系分层，给出最少几轮能发完。同一轮内互相没有依赖，可以同批发：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>## 最少轮数：2 轮（共 3 个包）
+</span></span><span style="display:flex;"><span>第 1 轮（1 个包）
+</span></span><span style="display:flex;"><span>    uhp: uhp
+</span></span><span style="display:flex;"><span>第 2 轮（2 个包）
+</span></span><span style="display:flex;"><span>    uhp: uhp_acp, uhp_opencode
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>## 临界路径（决定轮数的最长链，2 步）
+</span></span><span style="display:flex;"><span>    uhp → uhp_acp
+</span></span></code></pre></div><p>默认只对「还需发布」的包分层（已发布的视为已满足，不占轮次）；<code>--rounds-all</code> 对全部本地包分层，用来看整张产品发布图的形状。输出还会带一个<strong>交叉点</strong>：被多个产品共同依赖的包。</p>
+<h2 id="反向影响链plan--p"><a href="#反向影响链plan--p" class="headerlink" title="反向影响链：plan -p"></a>反向影响链：plan -p</h2>
+<p><code>cjdep plan -p &lt;包&gt;</code> 只看一个包和相关的影响链：直接依赖它的本地包有几个、谁需要升级声明、谁要跟着发版，以及可选的升级版本。比如对已经发完版的 <code>uhp</code> 跑：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>直接依赖它的本地包: 2 个
+</span></span><span style="display:flex;"><span>  依赖它的 2 个本地包均无需动作
+</span></span><span style="display:flex;"><span>  （声明已覆盖或无需处理）
+</span></span></code></pre></div><h2 id="lint库别以源码方式依赖-stdx"><a href="#lint库别以源码方式依赖-stdx" class="headerlink" title="lint：库别以源码方式依赖 stdx"></a>lint：库别以源码方式依赖 stdx</h2>
+<p>12 月 4 日加了一个 <code>lint</code> 命令，做离线依赖卫生检查。拦的是一种具体写法：<strong>库以源码方式依赖 stdx</strong>。</p>
+<p>原因在链接期：cjpm 的 <code>link-option</code> 不向下游传递。下游工程只声明你这个包时，拿不到 stdx 的 FFI 链接选项，链接就报 <code>DYN_*/CJ_* undefined</code>。库应该改用 <code>[target.&lt;triple&gt;.bin-dependencies]</code> 的 <code>path-option</code> 引用预编译 stdx，由最终产品统一引入 stdx。</p>
+<p>规则名是 <code>stdx-source-dep</code>，没问题时输出 <code>未发现问题（扫描 3 个包）。</code>，有问题时退出码非 0，可以挂在 CI 里。</p>
+<h2 id="配置与输出"><a href="#配置与输出" class="headerlink" title="配置与输出"></a>配置与输出</h2>
+<p>默认不过滤，分析目录下所有本地包。想只分析自己的组织或仓库，用 <code>.cjdep.toml</code>：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span><span style="color:#1f2328">author</span> <span style="color:#1f2328">=</span> <span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;ystyle&#34;</span><span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">repo-prefix</span> <span style="color:#1f2328">=</span> <span style="color:#1f2328">[</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0a3069">&#34;https://atomgit.com/ystyle/&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">]</span>
+</span></span></code></pre></div><p>三个位置的文件按顺序读取并合并，后加载的覆盖同名字段：<code>~/.cjdep.toml</code> → <code>{root}/.cjdep.toml</code> → <code>./.cjdep.toml</code>。命令行上的 <code>--author</code>、<code>--repo-prefix</code>、<code>--exclude-dir</code>、<code>--depth</code> 优先于配置文件，<code>--all</code> 最高，覆盖所有过滤。</p>
+<p>除了文本输出，<code>-j</code> 给 JSON，<code>graph --dot</code> 给 Graphviz DOT，方便脚本和画图用。</p>
+<p>cjdep 实现约 5000 行，带 2106 行测试、107 个 <code>@Test</code>。发版前跑一下 <code>cjdep plan</code>，今天改的包里哪些还没发、谁要跟着升依赖，一眼能看到。</p>
+
+      </div>
+
+      <blockquote class="post-copyright">
+        <div class="content">
+          <span class="post-time">
+            Last updated: <time datetime="2026-12-17T11:10:00&#43;08:00" itemprop="dateUpdated">2026-12-17 11:10:00</time>
+          </span><br>
+          本文链接：<a href="/2026/12/17/cjdep-publish-order/" target="_blank" rel="external">https://ystyle.top/2026/12/17/cjdep-publish-order/</a><br><span>博客内容遵循 <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">知识共享 署名 - 非商业性 - 相同方式共享 4.0协议</a></span>
+        </div>
+        <footer>
+          <a href="https://ystyle.top/">
+            <img src="/img/avatar.jpg" alt="YSTYLE">
+            YSTYLE
+          </a>
+        </footer>
+      </blockquote>
+
+      <div class="post-footer">
+        
+        <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BB%93%E9%A2%89/">仓颉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cangjie/">Cangjie</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/cjdep/">cjdep</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BE%9D%E8%B5%96%E5%88%86%E6%9E%90/">依赖分析</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%8F%91%E5%B8%83/">发布</a></li></ul>
+        
+
+        
+        
+        <div class="page-share-wrap">
+          <div class="page-share" id="pageShare">
+  <ul class="reset share-icons">
+    <li>
+      <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcjdep-publish-order%2f&title=%e3%80%8a%e5%85%88%e5%8f%91%e8%b0%81%e3%80%81%e8%b0%81%e8%a6%81%e5%8d%87%e4%be%9d%e8%b5%96%ef%bc%9acjdep%20%e6%80%8e%e4%b9%88%e7%bb%99%e4%b8%80%e5%a0%86%e6%9c%ac%e5%9c%b0%e5%8c%85%e6%8e%92%e5%8f%91%e5%b8%83%e9%a1%ba%e5%ba%8f%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&pic=https%3a%2f%2fystyle.top%2fimg%2favatar.jpg" data-title="微博">
+        <i class="icon icon-weibo"></i>
+      </a>
+    </li>
+    <li>
+      <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+        <i class="icon icon-weixin"></i>
+      </a>
+    </li>
+    <li>
+      <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcjdep-publish-order%2f&title=%e3%80%8a%e5%85%88%e5%8f%91%e8%b0%81%e3%80%81%e8%b0%81%e8%a6%81%e5%8d%87%e4%be%9d%e8%b5%96%ef%bc%9acjdep%20%e6%80%8e%e4%b9%88%e7%bb%99%e4%b8%80%e5%a0%86%e6%9c%ac%e5%9c%b0%e5%8c%85%e6%8e%92%e5%8f%91%e5%b8%83%e9%a1%ba%e5%ba%8f%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&source=cjdep%20%e6%98%af%e4%b8%80%e4%b8%aa%e4%bb%93%e9%a2%89%e4%be%9d%e8%b5%96%e5%88%86%e6%9e%90%e4%b8%8e%e5%8f%91%e5%b8%83%e9%a1%ba%e5%ba%8f%e5%b7%a5%e5%85%b7%ef%bc%88%e5%bd%93%e5%89%8d%201.4.0%ef%bc%89%ef%bc%9a%e6%89%ab%e6%8f%8f%e4%b8%80%e4%b8%aa%e7%9b%ae%e5%bd%95%e4%b8%8b%e7%9a%84%e4%bb%93%e9%a2%89%e5%8c%85%ef%bc%88%e5%8d%95%e9%a1%b9%e7%9b%ae%e6%88%96%20%5bworkspace%5d%ef%bc%89%ef%bc%8c%e6%8a%8a%e6%9c%ac%e5%9c%b0%20path%20%e4%be%9d%e8%b5%96%e5%92%8c%20%e2%80%a6" data-title=" QQ">
+        <i class="icon icon-qq"></i>
+      </a>
+    </li>
+    <li>
+      <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcjdep-publish-order%2f" data-title=" Facebook">
+        <i class="icon icon-facebook"></i>
+      </a>
+    </li>
+    <li>
+      <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=%e3%80%8a%e5%85%88%e5%8f%91%e8%b0%81%e3%80%81%e8%b0%81%e8%a6%81%e5%8d%87%e4%be%9d%e8%b5%96%ef%bc%9acjdep%20%e6%80%8e%e4%b9%88%e7%bb%99%e4%b8%80%e5%a0%86%e6%9c%ac%e5%9c%b0%e5%8c%85%e6%8e%92%e5%8f%91%e5%b8%83%e9%a1%ba%e5%ba%8f%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcjdep-publish-order%2f&via=https%3a%2f%2fystyle.top%2f" data-title=" Twitter">
+        <i class="icon icon-twitter"></i>
+      </a>
+    </li>
+    <li>
+      
+      <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcjdep-publish-order%2f" data-title=" Google+">
+        <i class="icon icon-google-plus"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+
+          <a href="javascript:;" id="shareFab" class="page-share-fab waves-effect waves-circle">
+            <i class="icon icon-share-alt icon-lg"></i>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+
+    
+    
+    
+    <nav class="post-nav flex-row flex-justify-between">
+      
+      <div class="waves-block waves-effect prev">
+        <a href="/2026/12/17/codegraph-cj/" id="post-prev" class="post-nav-link">
+          <div class="tips"><i class="icon icon-angle-left icon-lg icon-pr"></i> 前一篇</div>
+          <h4 class="title">用仓颉分析仓颉：调用图、死代码，和一次 stdx.syntax 重构</h4>
+        </a>
+      </div>
+      
+      
+      <div class="waves-block waves-effect next">
+        <a href="/2026/12/17/cjpm-ws-lockstep/" id="post-next" class="post-nav-link">
+          <div class="tips">下一篇 <i class="icon icon-angle-right icon-lg icon-pl"></i></div>
+          <h4 class="title">一个工作区一个版本号：cjpm-ws 的 lockstep 版本与批量发布</h4>
+        </a>
+      </div>
+      
+    </nav>
+    
+
+    
+    
+
+<section class="comments" id="comments">
+  <div id="gitalk-container"></div>
+  <link rel="stylesheet" href="/css/gitalk.css">
+  <script src="/js/gitalk.min.js"></script>
+  <script>
+    var id = location.pathname
+    if (location.pathname.length > 50) {
+      id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
+    }
+    const gitalk = new Gitalk({
+      clientID: '1f887c79a8b9b9fbec12',
+      clientSecret: '05033003da5f8a5809b903806420690a665b0ea0',
+      repo: 'ystyle.github.io',
+      owner: 'ystyle',
+      admin: ['ystyle'],
+      id: id,
+      title: document.title.split('|')[0],
+      distractionFreeMode: false
+    })
+    gitalk.render('gitalk-container')
+  </script>
+</section>
+
+
+  </article>
+</div>
+
+    
+<footer class="footer">
+  <div class="bottom">
+    <p>
+      <span>Power by <a href="http://ystyle.top/" target="_blank">东方星痕</a></span>
+      <span>东方星痕 &copy; 2015 - 2026</span>
+      <span><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021106688号-1</a></span>
+      <div style="width:300px;margin:0 auto; padding:20px 0;">
+        <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44010502002055" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;">
+          <img src="/img/record-icon.png" style="float:left;" alt="">
+          <p style="float:left;height:20px;line-height:20px;margin: 0px 0px 0px 5px; color:#939393;">
+            粤公网安备 44010502002055号
+          </p>
+        </a>
+      </div>
+    </p>
+  </div>
+</footer>
+
+  </main>
+
+  
+<div class="mask" id="mask"></div>
+<a href="javascript:;" id="gotop" class="waves-effect waves-circle waves-light"><span class="icon icon-lg icon-chevron-up"></span></a>
+
+  <div class="global-share" id="globalShare">
+  <ul class="reset share-icons">
+    <li>
+      <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcjdep-publish-order%2f&title=%e3%80%8a%e5%85%88%e5%8f%91%e8%b0%81%e3%80%81%e8%b0%81%e8%a6%81%e5%8d%87%e4%be%9d%e8%b5%96%ef%bc%9acjdep%20%e6%80%8e%e4%b9%88%e7%bb%99%e4%b8%80%e5%a0%86%e6%9c%ac%e5%9c%b0%e5%8c%85%e6%8e%92%e5%8f%91%e5%b8%83%e9%a1%ba%e5%ba%8f%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&pic=https%3a%2f%2fystyle.top%2fimg%2favatar.jpg" data-title="微博">
+        <i class="icon icon-weibo"></i>
+      </a>
+    </li>
+    <li>
+      <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+        <i class="icon icon-weixin"></i>
+      </a>
+    </li>
+    <li>
+      <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcjdep-publish-order%2f&title=%e3%80%8a%e5%85%88%e5%8f%91%e8%b0%81%e3%80%81%e8%b0%81%e8%a6%81%e5%8d%87%e4%be%9d%e8%b5%96%ef%bc%9acjdep%20%e6%80%8e%e4%b9%88%e7%bb%99%e4%b8%80%e5%a0%86%e6%9c%ac%e5%9c%b0%e5%8c%85%e6%8e%92%e5%8f%91%e5%b8%83%e9%a1%ba%e5%ba%8f%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&source=cjdep%20%e6%98%af%e4%b8%80%e4%b8%aa%e4%bb%93%e9%a2%89%e4%be%9d%e8%b5%96%e5%88%86%e6%9e%90%e4%b8%8e%e5%8f%91%e5%b8%83%e9%a1%ba%e5%ba%8f%e5%b7%a5%e5%85%b7%ef%bc%88%e5%bd%93%e5%89%8d%201.4.0%ef%bc%89%ef%bc%9a%e6%89%ab%e6%8f%8f%e4%b8%80%e4%b8%aa%e7%9b%ae%e5%bd%95%e4%b8%8b%e7%9a%84%e4%bb%93%e9%a2%89%e5%8c%85%ef%bc%88%e5%8d%95%e9%a1%b9%e7%9b%ae%e6%88%96%20%5bworkspace%5d%ef%bc%89%ef%bc%8c%e6%8a%8a%e6%9c%ac%e5%9c%b0%20path%20%e4%be%9d%e8%b5%96%e5%92%8c%20%e2%80%a6" data-title=" QQ">
+        <i class="icon icon-qq"></i>
+      </a>
+    </li>
+    <li>
+      <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcjdep-publish-order%2f" data-title=" Facebook">
+        <i class="icon icon-facebook"></i>
+      </a>
+    </li>
+    <li>
+      <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=%e3%80%8a%e5%85%88%e5%8f%91%e8%b0%81%e3%80%81%e8%b0%81%e8%a6%81%e5%8d%87%e4%be%9d%e8%b5%96%ef%bc%9acjdep%20%e6%80%8e%e4%b9%88%e7%bb%99%e4%b8%80%e5%a0%86%e6%9c%ac%e5%9c%b0%e5%8c%85%e6%8e%92%e5%8f%91%e5%b8%83%e9%a1%ba%e5%ba%8f%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcjdep-publish-order%2f&via=https%3a%2f%2fystyle.top%2f" data-title=" Twitter">
+        <i class="icon icon-twitter"></i>
+      </a>
+    </li>
+    <li>
+      
+      <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcjdep-publish-order%2f" data-title=" Google+">
+        <i class="icon icon-google-plus"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+<div class="page-modal wx-share" id="wxShare">
+  <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
+  <p>扫一扫，分享到微信</p>
+  
+  <img src="" alt="微信分享二维码" id="wxShareQrcode" data-url="https://ystyle.top/2026/12/17/cjdep-publish-order/">
+</div>
+
+
+  
+<div class="search-panel" id="search-panel">
+  <ul class="search-result" id="search-result"></ul>
+</div>
+<template id="search-tpl">
+<li class="item">
+  <a href="{path}" class="waves-block waves-effect">
+    <div class="title ellipsis" title="{title}">{title}</div>
+    <div class="flex-row flex-middle">
+      <div class="tags ellipsis">
+        {tags}
+      </div>
+      <time class="flex-col time">{date}</time>
+    </div>
+  </a>
+</li>
+</template>
+
+
+  
+  <script src="/js/waves.min.js"></script>
+  <script>
+  var BLOG = { ROOT: '\/', SHARE:  true , REWARD: false };
+  </script>
+  <script src="/js/main.min.js"></script>
+  
+  <script src="/js/search.min.js" defer></script>
+
+  
+  <script src="/js/qrcode.min.js"></script>
+  <script>
+  (function () {
+    var el = document.getElementById('wxShareQrcode');
+    if (!el || typeof qrcode !== 'function') return;
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(el.getAttribute('data-url'));
+      qr.make();
+      el.src = qr.createDataURL(4, 8);
+    } catch (e) {   }
+  })();
+  </script>
+
+  
+  
+<template id="title-change"
+          data-normal="欢迎回来╮(╯▽╰)╭"
+          data-leave="东方星痕的博客"></template>
+<script>
+(function () {
+  var el = document.getElementById('title-change');
+  if (!el) return;
+
+  var LEAVE = el.getAttribute('data-leave');
+  var NORMAL = el.getAttribute('data-normal');
+  var OriginTitile = document.title, titleTime;
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      document.title = LEAVE;
+      clearTimeout(titleTime);
+    } else {
+      document.title = NORMAL;
+      titleTime = setTimeout(function () {
+        document.title = OriginTitile;
+      }, 2000);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

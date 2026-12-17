@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>依赖分析 on 东方星痕</title>
+		<link>https://ystyle.top/tags/%E4%BE%9D%E8%B5%96%E5%88%86%E6%9E%90/</link>
+		<description>Recent content in 依赖分析 on 东方星痕</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 17 Dec 2026 11:10:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://ystyle.top/tags/%E4%BE%9D%E8%B5%96%E5%88%86%E6%9E%90/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>先发谁、谁要升依赖：cjdep 怎么给一堆本地包排发布顺序</title>
+				<link>https://ystyle.top/2026/12/17/cjdep-publish-order/</link>
+				<pubDate>Thu, 17 Dec 2026 11:10:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/17/cjdep-publish-order/</guid>
+				<description>&lt;p&gt;cjdep 是一个仓颉依赖分析与发布顺序工具（当前 1.4.0）：扫描一个目录下的仓颉包（单项目或 &lt;code&gt;[workspace]&lt;/code&gt;），把本地 &lt;code&gt;path&lt;/code&gt; 依赖和 &lt;code&gt;cjpm.toml&lt;/code&gt; 里声明的版本连成一张依赖图，再对照中心仓，回答三个问题——哪些包需要发布、按什么顺序发、哪些依赖的版本旧了。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

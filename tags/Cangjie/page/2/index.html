@@ -171,6 +171,93 @@
   <ul class="post-list">
     
     <li class="post-list-item fade in">
+      <article id="post-holt-cj-一个小图库的边界" class="article-card article-type-post" itemprop="blogPost">
+        <div class="post-meta">
+          <time class="post-time" datetime="2026-10-22T10:00:00&#43;08:00" itemprop="datePublished">2026-10-22</time>
+          
+          <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+          
+        </div>
+        <h3 class="post-title" itemprop="name">
+          <a class="post-title-link" href="/2026/10/22/holt-cj-graph-db/">holt-cj 1.1.0：从 720 行长到 3300 行的图数据库</a>
+        </h3>
+        <div class="post-content" id="post-content" itemprop="postContent">
+          
+          holt-cj 1.1.0 介绍
+能力补齐了，限制也写清楚了
+holt-cj 是基于 badger-cj 的嵌入式图数据库。
+这个库在 1.1.0 里做了一次大改：实现从 720 行长到 3273 行，
+补上了属性索引、变长遍历和图算法。本文按新版重写。
+
+          <a href="/2026/10/22/holt-cj-graph-db/" class="post-more waves-effect waves-button">Continue reading...</a>
+        </div>
+        <div class="post-footer">
+          
+          <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cangjie/">Cangjie</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/holt/">holt</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%9B%BE%E6%95%B0%E6%8D%AE%E5%BA%93/">图数据库</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/">数据库</a></li></ul>
+          
+        </div>
+      </article>
+    </li>
+    
+    <li class="post-list-item fade in">
+      <article id="post-sunku-cj-进程内的Redis" class="article-card article-type-post" itemprop="blogPost">
+        <div class="post-meta">
+          <time class="post-time" datetime="2026-10-22T10:00:00&#43;08:00" itemprop="datePublished">2026-10-22</time>
+          
+          <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+          
+        </div>
+        <h3 class="post-title" itemprop="name">
+          <a class="post-title-link" href="/2026/10/22/sunku-cj-embedded-redis/">sunku-cj：当 Redis 的 API 装进进程内</a>
+        </h3>
+        <div class="post-content" id="post-content" itemprop="postContent">
+          
+          sunku-cj 介绍
+API 可以一模一样，架构位置不能
+sunku-cj 是仓颉生态里的「Redis 兼容本地 KV 数据库」，架在 badger-cj 之上。
+本文不吹它「兼容 Redis」，而是把「同构到什么程度、在哪一层不能同构」讲清楚。
+
+          <a href="/2026/10/22/sunku-cj-embedded-redis/" class="post-more waves-effect waves-button">Continue reading...</a>
+        </div>
+        <div class="post-footer">
+          
+          <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cangjie/">Cangjie</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/sunku/">sunku</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Redis/">Redis</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%BC%93%E5%AD%98/">缓存</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/">数据库</a></li></ul>
+          
+        </div>
+      </article>
+    </li>
+    
+    <li class="post-list-item fade in">
+      <article id="post-时序库的四次静默失效" class="article-card article-type-post" itemprop="blogPost">
+        <div class="post-meta">
+          <time class="post-time" datetime="2026-10-19T11:00:00&#43;08:00" itemprop="datePublished">2026-10-19</time>
+          
+          <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+          
+        </div>
+        <h3 class="post-title" itemprop="name">
+          <a class="post-title-link" href="/2026/10/19/tsdb-silent-failures/">tsdb-cj 的四次静默失效：代码能跑、测试能过，但什么都没发生</a>
+        </h3>
+        <div class="post-content" id="post-content" itemprop="postContent">
+          
+          tsdb-cj 排查实录
+最危险的不是崩溃，是「看起来在工作」
+tsdb-cj 是基于 badger-cj 的嵌入式时序数据库，
+也是忆时塔 分层记忆的存储底座。
+本文不谈它的设计，只讲一次系统性排查里挖出来的四类问题——它们的共同点是：
+代码能跑、测试能过、日志无错，但功能根本没生效。
+
+          <a href="/2026/10/19/tsdb-silent-failures/" class="post-more waves-effect waves-button">Continue reading...</a>
+        </div>
+        <div class="post-footer">
+          
+          <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cangjie/">Cangjie</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/tsdb/">tsdb</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/">数据库</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%8E%92%E6%9F%A5%E5%AE%9E%E5%BD%95/">排查实录</a></li></ul>
+          
+        </div>
+      </article>
+    </li>
+    
+    <li class="post-list-item fade in">
       <article id="post-仓颉文档数据库-1-索引的代价" class="article-card article-type-post" itemprop="blogPost">
         <div class="post-meta">
           <time class="post-time" datetime="2026-10-19T10:00:00&#43;08:00" itemprop="datePublished">2026-10-19</time>
@@ -371,93 +458,6 @@ Cangjie · 基准测试 · badger-cj
         <div class="post-footer">
           
           <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cangjie/">Cangjie</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/badger-cj/">badger-cj</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/">数据库</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/LSM-Tree/">LSM-Tree</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A7%BB%E6%A4%8D/">移植</a></li></ul>
-          
-        </div>
-      </article>
-    </li>
-    
-    <li class="post-list-item fade in">
-      <article id="post-仓颉版BadgerDB移植记-2-优化与误判" class="article-card article-type-post" itemprop="blogPost">
-        <div class="post-meta">
-          <time class="post-time" datetime="2026-10-11T10:00:00&#43;08:00" itemprop="datePublished">2026-10-11</time>
-          
-          <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
-          
-        </div>
-        <h3 class="post-title" itemprop="name">
-          <a class="post-title-link" href="/2026/10/11/badger-cj-perf-and-false-alarm/">把 BadgerDB 移植到仓颉（二）：十次优化与一次误判</a>
-        </h3>
-        <div class="post-content" id="post-content" itemprop="postContent">
-          
-          从 Go 移植 BadgerDB 到仓颉（二）
-十次优化，和一次「我以为是编译器 bug」的乌龙
-Cangjie · 性能优化 · badger-cj
-这是系列第二篇。第一篇讲无锁跳表的实现 ，
-本篇讲怎么把它调快，以及一个把我引向错误方向的排查。
-
-          <a href="/2026/10/11/badger-cj-perf-and-false-alarm/" class="post-more waves-effect waves-button">Continue reading...</a>
-        </div>
-        <div class="post-footer">
-          
-          <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cangjie/">Cangjie</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/badger-cj/">badger-cj</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/">数据库</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/LSM-Tree/">LSM-Tree</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A7%BB%E6%A4%8D/">移植</a></li></ul>
-          
-        </div>
-      </article>
-    </li>
-    
-    <li class="post-list-item fade in">
-      <article id="post-仓颉版BadgerDB移植记-1-无锁跳表" class="article-card article-type-post" itemprop="blogPost">
-        <div class="post-meta">
-          <time class="post-time" datetime="2026-10-10T10:00:00&#43;08:00" itemprop="datePublished">2026-10-10</time>
-          
-          <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
-          
-        </div>
-        <h3 class="post-title" itemprop="name">
-          <a class="post-title-link" href="/2026/10/10/badger-cj-porting-notes/">把 BadgerDB 移植到仓颉（一）：没有裸指针怎么做无锁跳表</a>
-        </h3>
-        <div class="post-content" id="post-content" itemprop="postContent">
-          
-          从 Go 移植 BadgerDB 到仓颉（一）
-仓颉没有裸指针，于是我把节点指针换成了数组下标
-Cangjie · LSM-Tree · badger-cj · 移植
-这是系列第一篇，讲怎么把它写出来：语言差异怎么绕、以及怎么用。
-后续三篇分别讲优化与误判、基准复核、以及怎样测才算数。
-
-          <a href="/2026/10/10/badger-cj-porting-notes/" class="post-more waves-effect waves-button">Continue reading...</a>
-        </div>
-        <div class="post-footer">
-          
-          <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cangjie/">Cangjie</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/badger-cj/">badger-cj</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/">数据库</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/LSM-Tree/">LSM-Tree</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%A7%BB%E6%A4%8D/">移植</a></li></ul>
-          
-        </div>
-      </article>
-    </li>
-    
-    <li class="post-list-item fade in">
-      <article id="post-chronomem-oom-hunt" class="article-card article-type-post" itemprop="blogPost">
-        <div class="post-meta">
-          <time class="post-time" datetime="2026-09-09T23:30:00&#43;08:00" itemprop="datePublished">2026-09-09</time>
-          
-          <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
-          
-        </div>
-        <h3 class="post-title" itemprop="name">
-          <a class="post-title-link" href="/2026/09/09/chronomem-oom-hunt/">仓颉服务 - 忆时塔 OOM 追凶记</a>
-        </h3>
-        <div class="post-content" id="post-content" itemprop="postContent">
-          
-          一次横跨六个仓颉自研库的排查
-从一条空 message 的异常，到 662 个 CLOSE_WAIT —— 长连接泄漏如何伪装成存储 OOM
-2026-08-19 → 2026-09-09 · Cangjie · badger-cj · mcp-cj · json-rpc
-一条空消息 事情的开始，是一条几乎不包含任何信息的报错。
-我在本地跑着一个常驻的 MCP 服务——一个基于时序数据库、用于会话记录存储的记忆系统（下面就叫它「线上这个服务」）。它会在后台定期执行维护任务。
-
-          <a href="/2026/09/09/chronomem-oom-hunt/" class="post-more waves-effect waves-button">Continue reading...</a>
-        </div>
-        <div class="post-footer">
-          
-          <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cangjie/">Cangjie</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/MCP/">MCP</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/badger-cj/">badger-cj</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/json-rpc/">json-rpc</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%8E%92%E6%9F%A5%E5%AE%9E%E5%BD%95/">排查实录</a></li></ul>
           
         </div>
       </article>

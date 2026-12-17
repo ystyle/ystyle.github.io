@@ -10,9 +10,30 @@
 		
 		
 		
-			<lastBuildDate>Thu, 17 Dec 2026 10:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Thu, 17 Dec 2026 11:20:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/tags/%E4%BB%93%E9%A2%89/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>一个工作区一个版本号：cjpm-ws 的 lockstep 版本与批量发布</title>
+				<link>https://ystyle.top/2026/12/17/cjpm-ws-lockstep/</link>
+				<pubDate>Thu, 17 Dec 2026 11:20:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/17/cjpm-ws-lockstep/</guid>
+				<description>&lt;p&gt;cjpm-ws 是 cjpm 工作区（&lt;code&gt;[workspace]&lt;/code&gt;）的增强工具，通过 cjpm 的命令扩展机制挂在 &lt;code&gt;cjpm ws&lt;/code&gt; 下面，命令有 &lt;code&gt;init&lt;/code&gt; / &lt;code&gt;check&lt;/code&gt; / &lt;code&gt;sync&lt;/code&gt; / &lt;code&gt;bump&lt;/code&gt; / &lt;code&gt;bundle&lt;/code&gt; / &lt;code&gt;publish&lt;/code&gt; / &lt;code&gt;tag&lt;/code&gt; 七条。它补的是 cjpm 目前缺的三样东西：&lt;strong&gt;统一的版本号（lockstep）&lt;/strong&gt;、&lt;strong&gt;共享依赖对齐&lt;/strong&gt;、&lt;strong&gt;按拓扑序批量发布&lt;/strong&gt;。当前 0.1.7。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>先发谁、谁要升依赖：cjdep 怎么给一堆本地包排发布顺序</title>
+				<link>https://ystyle.top/2026/12/17/cjdep-publish-order/</link>
+				<pubDate>Thu, 17 Dec 2026 11:10:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/17/cjdep-publish-order/</guid>
+				<description>&lt;p&gt;cjdep 是一个仓颉依赖分析与发布顺序工具（当前 1.4.0）：扫描一个目录下的仓颉包（单项目或 &lt;code&gt;[workspace]&lt;/code&gt;），把本地 &lt;code&gt;path&lt;/code&gt; 依赖和 &lt;code&gt;cjpm.toml&lt;/code&gt; 里声明的版本连成一张依赖图，再对照中心仓，回答三个问题——哪些包需要发布、按什么顺序发、哪些依赖的版本旧了。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>用仓颉分析仓颉：调用图、死代码，和一次 stdx.syntax 重构</title>
+				<link>https://ystyle.top/2026/12/17/codegraph-cj/</link>
+				<pubDate>Thu, 17 Dec 2026 11:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/17/codegraph-cj/</guid>
+				<description>&lt;p&gt;codegraph 是一个用仓颉写的代码静态分析工具。给它一个项目路径，它扫一遍所有 &lt;code&gt;.cj&lt;/code&gt; 文件，输出类依赖图、方法调用链图、未使用代码标记和一份统计报告，文本和 Graphviz DOT 两种格式。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>上下文压缩之后，它还剩下多少记忆？</title>
 				<link>https://ystyle.top/2026/12/17/agent-compaction-summary-template/</link>
