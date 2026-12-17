@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Thu, 17 Dec 2026 14:40:00 +0800</lastBuildDate>
+			<lastBuildDate>Thu, 17 Dec 2026 16:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>预编译依赖：把 stdx 的 bin-dependencies 用法搬进普通仓颉项目</title>
+				<link>https://ystyle.top/2026/12/17/cangjie-prebuilt-bin-dependencies/</link>
+				<pubDate>Thu, 17 Dec 2026 16:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/17/cangjie-prebuilt-bin-dependencies/</guid>
+				<description>&lt;p&gt;中心仓现在可以直接写 &lt;code&gt;stdx = { version = &amp;quot;1.2.0&amp;quot;, output-type = &amp;quot;static&amp;quot; }&lt;/code&gt; 了。但拿它给库用，会有个麻烦：库链接时用到的 FFI 库不会传给下游，每个用这个库的产品都得自己抄一份链接选项。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>一个工作区一个版本号：cjpm-ws 的 lockstep 版本与批量发布</title>
 				<link>https://ystyle.top/2026/12/17/cjpm-ws-lockstep/</link>
@@ -145,13 +152,6 @@
 				<pubDate>Fri, 13 Nov 2026 10:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/2026/11/13/cjreg-private-registry/</guid>
 				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;cjreg · 仓颉私有中心仓与多仓体系&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;官方仓缺的那一半，由它承接&lt;/em&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;「仓颉生态创新开发挑战赛」技术课题作品，获优秀奖。&lt;br&gt;&#xA;仓库 &lt;a href=&#34;https://atomgit.com/ystyle/cjreg&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;atomgit.com/ystyle/cjreg&lt;/a&gt;&#xA;，MIT。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;官方中心仓很好但它不解决这三件事&#34;&gt;&lt;a href=&#34;#官方中心仓很好但它不解决这三件事&#34; class=&#34;headerlink&#34; title=&#34;官方中心仓很好，但它不解决这三件事&#34;&gt;&lt;/a&gt;官方中心仓很好，但它不解决这三件事&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;内网或离线环境没有仓。&lt;/strong&gt; 中心仓在公网。流水线和构建机在网内，断网时得带着依赖跑。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>cordis-cj：静态语言怎么做出能卸载的插件</title>
-				<link>https://ystyle.top/2026/11/12/cordis-cj-plugin-isolation/</link>
-				<pubDate>Thu, 12 Nov 2026 10:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/2026/11/12/cordis-cj-plugin-isolation/</guid>
-				<description>&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;cordis-cj 源码拆解&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p align=&#34;center&#34;&gt;&lt;em&gt;卸载这件事，静态语言从根上就做不了&lt;/em&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;动态语言的插件系统可以「加载 → 卸载 → 再加载」，&lt;br&gt;&#xA;静态语言不行——不是实现得不够好，是运行时结构不允许。&lt;br&gt;&#xA;这篇讲 &lt;a href=&#34;https://atomgit.com/ystyle/cordis-cj&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;cordis-cj&lt;/a&gt;&#xA; 绕开这个限制的办法，以及绕开之后要付的账。&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

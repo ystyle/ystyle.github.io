@@ -4,12 +4,29 @@
   <subtitle>请你给我力量，给我方向， 用风一样的翅膀，更用力的飞翔.</subtitle>
   <link href="/atom.xml" rel="self"/>
   <link href="https://ystyle.top/"/>
-  <updated>2026-12-17T03:20:00.000Z</updated>
+  <updated>2026-12-17T08:00:00.000Z</updated>
   <id>https://ystyle.top/</id>
   <author>
     <name>YSTYLE</name>
   </author>
   <generator uri="https://gohugo.io/">Hugo</generator>
+  <entry>
+    <title>预编译依赖：把 stdx 的 bin-dependencies 用法搬进普通仓颉项目</title>
+    <link href="https://ystyle.top/2026/12/17/cangjie-prebuilt-bin-dependencies/"/>
+    <id>https://ystyle.top/2026/12/17/cangjie-prebuilt-bin-dependencies/</id>
+    <published>2026-12-17T08:00:00.000Z</published>
+    <updated>2026-12-17T08:00:00.000Z</updated>
+    
+    <summary type="html">&lt;p&gt;中心仓现在可以直接写 &lt;code&gt;stdx = { version = &amp;quot;1.2.0&amp;quot;, output-type = &amp;quot;static&amp;quot; }&lt;/code&gt; 了。但拿它给库用，会有个麻烦：库链接时用到的 FFI 库不会传给下游，每个用这个库的产品都得自己抄一份链接选项。&lt;/p&gt;</summary>
+    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
+    <category term="仓颉" scheme="https://ystyle.top/tags/%E4%BB%93%E9%A2%89/"/>
+    <category term="Cangjie" scheme="https://ystyle.top/tags/Cangjie/"/>
+    <category term="cjpm" scheme="https://ystyle.top/tags/cjpm/"/>
+    <category term="stdx" scheme="https://ystyle.top/tags/stdx/"/>
+    <category term="依赖管理" scheme="https://ystyle.top/tags/%E4%BE%9D%E8%B5%96%E7%AE%A1%E7%90%86/"/>
+    <category term="预编译" scheme="https://ystyle.top/tags/%E9%A2%84%E7%BC%96%E8%AF%91/"/>
+    
+  </entry>
   <entry>
     <title>一个工作区一个版本号：cjpm-ws 的 lockstep 版本与批量发布</title>
     <link href="https://ystyle.top/2026/12/17/cjpm-ws-lockstep/"/>
@@ -337,28 +354,6 @@
     <category term="中心仓" scheme="https://ystyle.top/tags/%E4%B8%AD%E5%BF%83%E4%BB%93/"/>
     <category term="bstorm" scheme="https://ystyle.top/tags/bstorm/"/>
     <category term="cjxt" scheme="https://ystyle.top/tags/cjxt/"/>
-    
-  </entry>
-  <entry>
-    <title>cordis-cj：静态语言怎么做出能卸载的插件</title>
-    <link href="https://ystyle.top/2026/11/12/cordis-cj-plugin-isolation/"/>
-    <id>https://ystyle.top/2026/11/12/cordis-cj-plugin-isolation/</id>
-    <published>2026-11-12T02:00:00.000Z</published>
-    <updated>2026-11-12T02:00:00.000Z</updated>
-    
-    <summary type="html">&lt;p align=&#34;center&#34;&gt;&lt;strong&gt;cordis-cj 源码拆解&lt;/strong&gt;&lt;/p&gt;
-&lt;p align=&#34;center&#34;&gt;&lt;em&gt;卸载这件事，静态语言从根上就做不了&lt;/em&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;动态语言的插件系统可以「加载 → 卸载 → 再加载」，&lt;br&gt;
-静态语言不行——不是实现得不够好，是运行时结构不允许。&lt;br&gt;
-这篇讲 &lt;a href=&#34;https://atomgit.com/ystyle/cordis-cj&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;cordis-cj&lt;/a&gt;
- 绕开这个限制的办法，以及绕开之后要付的账。&lt;/p&gt;</summary>
-    <category term="软件" scheme="https://ystyle.top/categories/%E8%BD%AF%E4%BB%B6/"/>
-    <category term="Cangjie" scheme="https://ystyle.top/tags/Cangjie/"/>
-    <category term="cordis" scheme="https://ystyle.top/tags/cordis/"/>
-    <category term="插件系统" scheme="https://ystyle.top/tags/%E6%8F%92%E4%BB%B6%E7%B3%BB%E7%BB%9F/"/>
-    <category term="进程隔离" scheme="https://ystyle.top/tags/%E8%BF%9B%E7%A8%8B%E9%9A%94%E7%A6%BB/"/>
-    <category term="架构" scheme="https://ystyle.top/tags/%E6%9E%B6%E6%9E%84/"/>
     
   </entry>
 </feed>

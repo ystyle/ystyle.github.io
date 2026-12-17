@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>依赖管理 on 东方星痕</title>
+		<link>https://ystyle.top/tags/%E4%BE%9D%E8%B5%96%E7%AE%A1%E7%90%86/</link>
+		<description>Recent content in 依赖管理 on 东方星痕</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 17 Dec 2026 16:00:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://ystyle.top/tags/%E4%BE%9D%E8%B5%96%E7%AE%A1%E7%90%86/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>预编译依赖：把 stdx 的 bin-dependencies 用法搬进普通仓颉项目</title>
+				<link>https://ystyle.top/2026/12/17/cangjie-prebuilt-bin-dependencies/</link>
+				<pubDate>Thu, 17 Dec 2026 16:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/17/cangjie-prebuilt-bin-dependencies/</guid>
+				<description>&lt;p&gt;中心仓现在可以直接写 &lt;code&gt;stdx = { version = &amp;quot;1.2.0&amp;quot;, output-type = &amp;quot;static&amp;quot; }&lt;/code&gt; 了。但拿它给库用，会有个麻烦：库链接时用到的 FFI 库不会传给下游，每个用这个库的产品都得自己抄一份链接选项。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

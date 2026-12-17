@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>预编译依赖：把 stdx 的 bin-dependencies 用法搬进普通仓颉项目 | 东方星痕</title>
+  
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <link rel="stylesheet" href="/css/chroma-fix.css">
+  
+  <link rel="stylesheet" href="/css/theme-fix.css">
+  
+  
+
+<script>var _hmt = _hmt || []</script>
+<script async src="https://hm.baidu.com/hm.js?10658703a526f24446a8cbedef8d287f"></script>
+
+
+<script>
+(function () {
+  var bp = document.createElement('script');
+  var curProtocol = window.location.protocol.split(':')[0];
+  bp.src = curProtocol === 'https'
+    ? 'https://zz.bdstatic.com/linksubmit/push.js'
+    : 'http://push.zhanzhang.baidu.com/push.js';
+  var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(bp, s);
+})();
+</script>
+
+
+</head>
+<body>
+  
+  <div id="loading" class="active"></div>
+
+  
+
+<aside id="menu">
+  <div class="inner flex-row-vertical">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menu-off">
+      <i class="icon icon-lg icon-close"></i>
+    </a>
+    <div class="brand-wrap" style="background-image:url(/img/brand.jpg)">
+      <div class="brand">
+        <a href="/" class="avatar waves-effect waves-circle waves-light">
+          <img src="/img/avatar.jpg" alt="YSTYLE">
+        </a>
+        <hgroup class="introduce">
+          <h5 class="nickname">YSTYLE</h5>
+          <a class="mail" href="mailto:lxy5266@live.com">lxy5266@live.com</a>
+        </hgroup>
+      </div>
+    </div>
+    <div class="scroll-wrap flex-col">
+      <ul class="nav">
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/">
+            <i class="icon icon-lg icon-home"></i>
+            主页
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/archives">
+            <i class="icon icon-lg icon-archives"></i>
+            归档
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/tags">
+            <i class="icon icon-lg icon-tags"></i>
+            标签
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/categories">
+            <i class="icon icon-lg icon-th-list"></i>
+            分类
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="https://github.com/ystyle" target="_blank">
+            <i class="icon icon-lg icon-github"></i>
+            项目
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="http://www.weibo.com/512308314" target="_blank">
+            <i class="icon icon-lg icon-weibo"></i>
+            微博
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/atom.xml" target="_blank">
+            <i class="icon icon-lg icon-rss"></i>
+            订阅
+          </a>
+        </li>
+        
+        
+        
+        <li class="waves-block waves-effect">
+          <a href="/friends">
+            <i class="icon icon-lg icon-link"></i>
+            友链
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+
+
+  <main id="main">
+    
+    <header class="top-header" id="header">
+  <div class="flex-row">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light on" id="menu-toggle">
+      <i class="icon icon-lg icon-navicon"></i>
+    </a>
+    <div class="flex-col header-title ellipsis">预编译依赖：把 stdx 的 bin-dependencies 用法搬进普通仓颉项目</div>
+    <div class="search-wrap" id="search-wrap">
+      <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="back">
+        <i class="icon icon-lg icon-chevron-left"></i>
+      </a>
+      <input type="text" id="key" class="search-input" autocomplete="off" placeholder="搜索">
+      <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="search">
+        <i class="icon icon-lg icon-search"></i>
+      </a>
+    </div>
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menuShare">
+      <i class="icon icon-lg icon-share-alt"></i>
+    </a>
+  </div>
+</header>
+
+<header class="content-header post-header">
+  <div class="container fade-scale in">
+    <h1 class="title">预编译依赖：把 stdx 的 bin-dependencies 用法搬进普通仓颉项目</h1>
+    <h5 class="subtitle">
+      <time datetime="2026-12-17T16:00:00&#43;08:00" itemprop="datePublished" class="page-time">2026-12-17</time>
+      <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+    </h5>
+  </div>
+</header>
+
+    
+
+<div class="container body-wrap">
+  
+  <aside class="post-widget">
+    <nav class="post-toc-wrap" id="post-toc">
+      <h4>TOC</h4>
+      
+      
+
+
+
+  
+
+
+<ol class="post-toc">
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e6%ba%90%e7%a0%81%e4%be%9d%e8%b5%96-stdx%e5%ba%93%e8%bf%99%e4%b8%80%e4%be%a7%e7%9a%84%e9%97%ae%e9%a2%98">
+    <span class="post-toc-number">1.</span> <span class="post-toc-text">源码依赖 stdx，库这一侧的问题</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#bin-dependencies-%e6%98%af%e4%bb%80%e4%b9%88">
+    <span class="post-toc-number">2.</span> <span class="post-toc-text">bin-dependencies 是什么</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e4%b8%80%e4%b8%aa%e7%8e%b0%e6%88%90%e7%9a%84%e4%be%8b%e5%ad%90kaf-cj-higo">
+    <span class="post-toc-number">3.</span> <span class="post-toc-text">一个现成的例子：kaf-cj-higo</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e6%90%ac%e5%88%b0%e6%99%ae%e9%80%9a%e9%a1%b9%e7%9b%ae">
+    <span class="post-toc-number">4.</span> <span class="post-toc-text">搬到普通项目</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e7%bc%ba%e4%b8%80%e4%b8%aa%e7%9b%ae%e5%bd%95%e4%bc%9a%e6%80%8e%e6%a0%b7">
+    <span class="post-toc-number">5.</span> <span class="post-toc-text">缺一个目录会怎样</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e4%bb%a3%e4%bb%b7%e5%92%8c%e8%be%b9%e7%95%8c">
+    <span class="post-toc-number">6.</span> <span class="post-toc-text">代价和边界</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
+  <a class="post-toc-link" href="#%e6%80%8e%e4%b9%88%e9%80%89">
+    <span class="post-toc-number">7.</span> <span class="post-toc-text">怎么选</span>
+  </a>
+  
+</li>
+
+  
+</ol>
+
+
+    </nav>
+  </aside>
+  
+
+  <article class="post-article article-type-post fade in" id="post-cangjie-prebuilt-bin-dependencies" itemprop="blogPost">
+    <div class="post-card">
+      <h1 class="post-card-title">预编译依赖：把 stdx 的 bin-dependencies 用法搬进普通仓颉项目</h1>
+      <div class="post-meta">
+        <time class="post-time" datetime="2026-12-17T16:00:00&#43;08:00" itemprop="datePublished">2026-12-17</time>
+        
+        
+        <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+        
+      </div>
+
+      <div class="post-content" id="post-content" itemprop="postContent">
+        <p>中心仓现在可以直接写 <code>stdx = { version = &quot;1.2.0&quot;, output-type = &quot;static&quot; }</code> 了。但拿它给库用，会有个麻烦：库链接时用到的 FFI 库不会传给下游，每个用这个库的产品都得自己抄一份链接选项。</p>
+<p>我们实际在用的另一条路是 cjvs 的预编译 stdx，配 <code>[target.&lt;triple&gt;.bin-dependencies] path-option</code>。这条路不只对 stdx 成立：一个普通仓颉项目也能把依赖做成预编译的 <code>.cjo</code> + <code>.a</code> 交出去，下游只列目录。</p>
+
+<figure class="image-bubble">
+  <div class="img-lightbox">
+    <div class="overlay"></div>
+    <img src="/img/prebuilt-bin-deps/01-two-paths.png" alt="两条路：源码依赖 stdx vs 预编译目录" title="link-option 不向下游传，bin-dependencies 的 path-option 会">
+  </div>
+  <div class="image-caption">link-option 不向下游传，bin-dependencies 的 path-option 会</div>
+</figure>
+<h2 id="源码依赖-stdx库这一侧的问题"><a href="#源码依赖-stdx库这一侧的问题" class="headerlink" title="源码依赖 stdx，库这一侧的问题"></a>源码依赖 stdx，库这一侧的问题</h2>
+<p>先看直接依赖中心仓源码包的实测结果（cjc/cjpm 1.2.1）：</p>
+<ul>
+<li>只 import <code>stdx.encoding.hex</code>、<code>base64</code> 这类纯仓颉包：一行依赖就能编过。</li>
+<li>用到 <code>stdx.crypto.digest</code>、<code>stdx.encoding.json.stream</code>：<code>output-type = &quot;dynamic&quot;</code> 能编过，运行前要把 <code>target/release/stdx</code> 加进 <code>LD_LIBRARY_PATH</code>。</li>
+<li>同样的 import 改成 <code>output-type = &quot;static&quot;</code>：链接报 <code>undefined reference to DYN_SHA256_Init / CJ_ReadString / CJ_JSON_FloatPrint</code>。要在 <code>[package]</code> 的 <code>compile-option</code> 里补上 <code>-lcangjie-dynamicLoader-opensslFFI</code>、<code>-lstdx.encoding.json.streamFFI</code> 等一串库才过；想要真正不依赖 <code>.so</code>，还得换成 <code>-l:libxxxFFI.a</code> 再加 <code>--static</code>。</li>
+</ul>
+<p>直接用的产品自己补一遍还凑合。麻烦在库：A 的 <code>cjpm.toml</code> 里写 <code>stdx = { version = &quot;1.2.0&quot;, output-type = &quot;static&quot; }</code>，A 再在 <code>compile-option</code> 里补了 FFI，产品 F 只写 <code>a = { path = &quot;../A&quot; }</code>。F 的链接失败，报 <code>undefined reference to DYN_SHA1 / MallocDynMsg / CJ_ReadString / CJ_JSON_FloatPrint</code>，必须把 A 用到的那串 FFI 库在 F 里再抄一遍。A 以后多用了一个 stdx 包，比如从只用 <code>crypto.digest</code> 到也用 <code>net.tls</code>，所有下游会一起在链接期报错，而报错信息不会指向 A。</p>
+<p>官方在 <a href="https://atomgit.com/Cangjie/UsersForum/issues/3573" target="_blank" rel="noopener">Cangjie/UsersForum#3573</a>
+ 的答复确认了这是当前规格：模块内配置的 <code>link-option</code> 只作用于该模块；最终程序 F 通过 A 静态链接 stdx 时，要在 F 里声明实际用到的 FFI 库；A 和 F 对 stdx 的 <code>output-type</code> 还必须一致，一边 static 一边 dynamic 会报 <code>no available artifact of module 'stdx' could match all requirements from these modules</code>。</p>
+<p>另外，走源码构建要把标准库扩展的 C 部分全编一遍：要求 clang 15.x、cmake 4 以下、ninja、openssl 等工具。哪怕只 import <code>stdx.encoding.hex</code>，每次 build 也会重编那些 C 库，实测十秒上下；Arch 这类滚动发行版默认的 clang 23 还会在 <code>-Werror</code> 上直接失败。这些也都在 <a href="https://atomgit.com/Cangjie/UsersForum/issues/3574" target="_blank" rel="noopener">#3574</a>
+ 里开着。</p>
+<h2 id="bin-dependencies-是什么"><a href="#bin-dependencies-是什么" class="headerlink" title="bin-dependencies 是什么"></a>bin-dependencies 是什么</h2>
+<p>cjvs 安装 stdx 时会给你一个预编译目录，<code>CANGJIE_STDX_PATH</code> 指向它（输出形如 <code>~/.config/cjvs/stdx/1.2.1.1/.../static/stdx</code>，中间省略了平台目录）：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6639ba">eval</span> <span style="color:#0a3069">&#34;</span><span style="color:#cf222e">$(</span>cjvs env zsh<span style="color:#cf222e">)</span><span style="color:#0a3069">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">eval</span> <span style="color:#0a3069">&#34;</span><span style="color:#cf222e">$(</span>cjvs stdx-env zsh<span style="color:#cf222e">)</span><span style="color:#0a3069">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">echo</span> <span style="color:#0a3069">&#34;</span><span style="color:#953800">$CANGJIE_STDX_PATH</span><span style="color:#0a3069">&#34;</span>
+</span></span></code></pre></div><p>目录里是每个包一份 <code>stdx.*.cjo</code> 和 <code>libstdx.*.a</code>。在工程 <code>cjpm.toml</code> 的 <code>[target.x86_64-unknown-linux-gnu.bin-dependencies]</code> 段里列上这个目录：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span><span style="color:#1f2328">path-option</span> <span style="color:#1f2328">=</span> <span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;${CANGJIE_STDX_PATH}&#34;</span><span style="color:#1f2328">]</span>
+</span></span></code></pre></div><p>和 <code>[dependencies]</code> 的区别是，cjpm 不会去编译这个目录，只把里面的 <code>.cjo</code> 当成已经编好的模块来解析 <code>import</code>，链接时把 <code>-L &lt;目录&gt;</code> 和对应包的 <code>-l&lt;包名&gt;</code> 加到命令里。所以它不要求消费者有 clang/cmake，也不用担心源码 stdx 的 <code>output-type</code> 冲突。</p>
+<p>还有一个实测确认的区别：<strong><code>link-option</code> 不向下游传，<code>bin-dependencies</code> 的 <code>path-option</code> 会</strong>。库的 <code>cjpm.toml</code> 里声明 <code>path-option = [&quot;${CANGJIE_STDX_PATH}&quot;]</code>，另一个可执行工程只写 <code>greet = { path = &quot;../greet&quot; }</code>，它的链接命令里自动出现 <code>-L …/static/stdx</code> 和 <code>-lstdx.*</code>，消费者完全没写 stdx 配置。所以用预编译 stdx 发布库时，下游只写库名就能链上；要单文件，再在消费者的 <code>compile-option</code> 里加 <code>--static</code>。</p>
+<h2 id="一个现成的例子kaf-cj-higo"><a href="#一个现成的例子kaf-cj-higo" class="headerlink" title="一个现成的例子：kaf-cj-higo"></a>一个现成的例子：kaf-cj-higo</h2>
+<p><code>kaf-cj-higo</code> 是鸿蒙版 TXT → EPUB 工具，基于 cjpm-higo 构建。它没有用 <code>[dependencies]</code> 引用自己的核心库：</p>
+<ul>
+<li><code>entry/cjpm.toml</code> 的 <code>[dependencies]</code> 是空的；</li>
+<li><code>target.aarch64-linux-ohos.bin-dependencies</code> 段的 <code>path-option</code> 里列预编译目录，实际只用得上 <code>kaf_core</code> 一个：</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span><span style="color:#1f2328">path-option</span> <span style="color:#1f2328">=</span> <span style="color:#1f2328">[</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0a3069">&#34;${AARCH64_LIBS}&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0a3069">&#34;${AARCH64_MACRO_LIBS}&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0a3069">&#34;${AARCH64_KIT_LIBS}&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0a3069">&#34;deps/aarch64-linux-ohos/kaf_core&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">]</span>
+</span></span></code></pre></div><ul>
+<li>目录里是编译产物：<code>kaf_core/kaf_core.cjo</code>、<code>kaf_core/libkaf_core.a</code>，以及 dynamic 库对应的 <code>kaf_core/libkaf_core.so</code>；</li>
+<li>源码里只写 <code>import kaf_core.*</code>，不用在 <code>[dependencies]</code> 里声明 <code>kaf_core</code>。</li>
+</ul>
+<p>仓库里原来的配置还列了 <code>epub</code>、<code>sonyflake</code>、<code>zip@ystyle</code>、<code>embed</code>、<code>mustache</code> 五个目录。我把 <code>entry/cjpm.toml</code> 的副本裁到只剩 <code>kaf_core</code> 后重新构建，入口的编译和链接都过了：<code>kaf_core</code> 是 dynamic 库，<code>libkaf_core.so</code> 里已经带着它依赖的 <code>epub</code> 等模块的符号，入口只需要链接 <code>libkaf_core.so</code>。那五个目录在当前 entry 的构建里用不上，保留它们不影响结果，只是多列了。</p>
+<p>起因是 hvigor 的 <code>CangjieHapDependency</code> 扫描 path/git 依赖的传递依赖时，遇到中心仓包会报 <code>00308018</code>。把所有依赖换成预编译目录后，这个扫描环节就绕过去了。这部分是鸿蒙工程自己的事，但 <code>cjpm.toml</code> 的写法不依赖鸿蒙。</p>
+<h2 id="搬到普通项目"><a href="#搬到普通项目" class="headerlink" title="搬到普通项目"></a>搬到普通项目</h2>
+<p>拿一个普通 x86_64 工程做同样的配置。库 <code>greet</code> 有一个根包 <code>greet</code> 和一个子包 <code>greet.fmt</code>，并且用了 <code>stdx.crypto.digest.SHA256</code>，也就是说链接期确实会碰到 stdx：</p>
+<pre tabindex="0"><code class="language-cangjie" data-lang="cangjie">// greet/src/greet.cj
+package greet
+
+import stdx.crypto.digest.SHA256
+import stdx.encoding.hex.toHexString
+import greet.fmt.bracket
+
+public func sha256Hex(s: String): String {
+    let digest = SHA256()
+    digest.write(s.toArray())
+    toHexString(digest.finish())
+}
+
+public func greet(name: String): String {
+    &#34;hello &#34; + bracket(name)
+}
+</code></pre><p>库的 <code>cjpm.toml</code> 里 <code>output-type = &quot;static&quot;</code>，并按上面写 <code>path-option = [&quot;${CANGJIE_STDX_PATH}&quot;]</code>。编译后看产物目录：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>greet/target/release/greet/
+</span></span><span style="display:flex;"><span>  greet.cjo
+</span></span><span style="display:flex;"><span>  greet.fmt.cjo
+</span></span><span style="display:flex;"><span>  libgreet.a
+</span></span><span style="display:flex;"><span>  libgreet.fmt.a
+</span></span></code></pre></div><p>把 <code>.cjo</code> 和 <code>.a</code> 拷到一个给消费者用的目录（多平台时在目录名里带上 triple，这里先简化为 <code>prebuilt/greet</code>）：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#57606a"># 在 greet 目录里 cjpm build 之后，</span>
+</span></span><span style="display:flex;"><span><span style="color:#57606a"># 到 demo 根目录执行</span>
+</span></span><span style="display:flex;"><span>mkdir -p prebuilt/greet
+</span></span><span style="display:flex;"><span>cp greet/target/release/greet/*.cjo <span style="color:#0a3069">\
+</span></span></span><span style="display:flex;"><span>   greet/target/release/greet/*.a <span style="color:#0a3069">\
+</span></span></span><span style="display:flex;"><span>   prebuilt/greet/
+</span></span></code></pre></div><p><code>incremental-cache.json</code> 之类的构建缓存不用带。消费者工程 <code>app</code> 的配置：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span><span style="color:#1f2328">[</span><span style="color:#1f2328">package</span><span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">cjc-version</span> <span style="color:#1f2328">=</span> <span style="color:#0a3069">&#34;1.2.1&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">name</span> <span style="color:#1f2328">=</span> <span style="color:#0a3069">&#34;app&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">output-type</span> <span style="color:#1f2328">=</span> <span style="color:#0a3069">&#34;executable&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">src-dir</span> <span style="color:#1f2328">=</span> <span style="color:#0a3069">&#34;src&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">compile-option</span> <span style="color:#1f2328">=</span> <span style="color:#0a3069">&#34;--static&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">license</span> <span style="color:#1f2328">=</span> <span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;MIT&#34;</span><span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">[</span><span style="color:#1f2328">dependencies</span><span style="color:#1f2328">]</span>
+</span></span></code></pre></div><p>再在 <code>[target.x86_64-unknown-linux-gnu.bin-dependencies]</code> 段里写：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span><span style="color:#1f2328">path-option</span> <span style="color:#1f2328">=</span> <span style="color:#1f2328">[</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0a3069">&#34;../prebuilt/greet&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0a3069">&#34;${CANGJIE_STDX_PATH}&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">]</span>
+</span></span></code></pre></div><p><code>[dependencies]</code> 故意留空。<code>compile-option = &quot;--static&quot;</code> 是给单文件产物用的，让仓颉运行时也静态链进去；注意它不是 <code>cjpm build --static</code>（那样跑会报 <code>can not find the customized key 'static'</code>）。消费者的源码只 <code>import greet.*</code>，不 import stdx：</p>
+<pre tabindex="0"><code class="language-cangjie" data-lang="cangjie">package app
+
+import greet.*
+
+main(): Int64 {
+    println(greet(&#34;cangjie&#34;))
+    println(sha256Hex(&#34;cangjie&#34;))
+    return 0
+}
+</code></pre><p>构建并运行：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>hello [cangjie]
+</span></span><span style="display:flex;"><span>5470888265f4518baa58766f7175df14...
+</span></span></code></pre></div><p>第二行是 <code>cangjie</code> 的 SHA-256（这里截了开头）。<code>ldd target/release/bin/main</code> 只剩 <code>libstdc++</code>、<code>libm</code>、<code>libc</code>、<code>libgcc_s</code>，<code>env -i ./target/release/bin/main</code> 也输出同样的内容。<code>cjpm test</code> 在这个配置下跑过 2/2（测试里调用了 <code>greet</code> 和 <code>sha256Hex</code>）。</p>
+<p><code>cjpm build -V</code> 里最终链接命令的关键部分（路径有省略）：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>-L .../prebuilt/greet
+</span></span><span style="display:flex;"><span>-L .../static/stdx
+</span></span><span style="display:flex;"><span>-lgreet -lgreet.fmt
+</span></span><span style="display:flex;"><span>-lstdx.encoding.hex
+</span></span><span style="display:flex;"><span>-lstdx.crypto.digest
+</span></span><span style="display:flex;"><span>-lstdx.crypto.common
+</span></span><span style="display:flex;"><span>-lstdx.encoding.base64
+</span></span><span style="display:flex;"><span>--static --output-type=exe -o=main
+</span></span></code></pre></div><p>没有 <code>-l...FFI</code>。原因在预编译的 stdx 归档里：<code>nm libstdx.crypto.digest.a</code> 能看到 <code>opensslSymbols.c.o</code> 已经带着 <code>DYN_SHA256_Init</code> 这些符号。这也是为什么这条路不需要下游补 FFI 链接选项。</p>
+<h2 id="缺一个目录会怎样"><a href="#缺一个目录会怎样" class="headerlink" title="缺一个目录会怎样"></a>缺一个目录会怎样</h2>
+<p><code>greet</code> 的源码没有直接 import stdx，但 <code>libgreet.a</code> 里引用了 <code>stdx.crypto.digest</code> 和 <code>stdx.encoding.hex</code>。如果消费者的 <code>path-option</code> 只写 <code>prebuilt/greet</code>、把 <code>${CANGJIE_STDX_PATH}</code> 删掉，链接直接报 <code>undefined reference to ...SHA256.ti</code>，后面跟着一串 <code>stdx.crypto.digest</code> 的符号。</p>
+<p>所以直接列预编译目录时，要不要把传递依赖都列出来，取决于库产物的形态。<code>greet</code> 是静态库，<code>libgreet.a</code> 里只有自己的目标文件，它引用的 stdx 符号要靠 stdx 目录里的归档补上，缺了就链接失败；<code>kaf_core</code> 是 dynamic 库，静态依赖已经链进 <code>libkaf_core.so</code>，消费者只列它一个目录就够。cjpm 不会从中心仓自动取预编译包，也不会读一个裸预编译目录里的依赖关系。</p>
+<p>如果消费者是用源码依赖库（<code>greet = { path = &quot;../greet&quot; }</code>），库的 <code>cjpm.toml</code> 就在依赖图里，它的 <code>bin-dependencies</code> 会被自动带进来，这时下游不用自己再列 stdx 目录。两种接法的区别：</p>
+<table>
+	<thead>
+			<tr>
+					<th>下游怎么接</th>
+					<th>下游 cjpm.toml 要写什么</th>
+					<th>适合什么情况</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>源码依赖库</td>
+					<td><code>greet = { path = &quot;../greet&quot; }</code>，不写 stdx</td>
+					<td>同工作区开发；库的 <code>path-option</code> 会自动传给下游</td>
+			</tr>
+			<tr>
+					<td>只拿预编译目录</td>
+					<td>空的 <code>[dependencies]</code>，<code>path-option</code> 列出需要的目录；静态库要列全传递依赖，dynamic 库看它自己的 <code>.so</code> 是否已含依赖</td>
+					<td>交付预编译产物、构建系统处理不了传递依赖，如 kaf-cj-higo</td>
+			</tr>
+	</tbody>
+</table>
+<p>还有一种折中：把预编译产物包成一个只含空 <code>src</code> 和 <code>bin-dependencies</code> 的壳模块，消费者写一条 <code>path</code>/<code>git</code> 依赖就行。社区里有人给 stdx 做过这种包（单 commit），我在本机验证过 <code>path</code> 依赖的消费方式能构建运行。不过中心仓上的 <code>stdx</code> 模块名已经被官方占用，加 <code>organization</code> 又会让 import 变成 <code>org::stdx.*</code>，所以第三方的壳包只能走私有或本地分发。自己的库没有这个撞名问题，但中心仓怎么处理带预编译制品的壳模块，我没有发过，这里不下结论。</p>
+<h2 id="代价和边界"><a href="#代价和边界" class="headerlink" title="代价和边界"></a>代价和边界</h2>
+<ul>
+<li><strong>制品和工具链绑定</strong>。<code>.cjo</code> / <code>.a</code> 是在特定 cjc 版本、目标平台、编译选项下产出的。这个 demo 用的是 cjc/cjpm 1.2.1、x86_64-unknown-linux-gnu、stdx 1.2.1.1。换 cjc 版本就重新编库、重新拷产物，不要混用。</li>
+<li><strong>多平台要各放一份</strong>。<code>prebuilt/x86_64-unknown-linux-gnu/greet</code>、<code>prebuilt/aarch64-linux-ohos/greet</code>，并在 <code>cjpm.toml</code> 里为每个 triple 各写一个 <code>[target.&lt;triple&gt;.bin-dependencies]</code> 块。</li>
+<li><strong>没有版本号管理</strong>。<code>path-option</code> 只是一串目录，没有中心仓的版本解析、<code>cjpm update</code> 也不管它。升级靠重新生成并替换目录；路径换了，所有消费者的 <code>cjpm.toml</code> 要跟着改。</li>
+<li><strong>静态还是动态，看目录里放了什么</strong>。如果 <code>.a</code> 和 <code>.so</code> 放在同一个目录，链接器会优先选 <code>.so</code>，运行时就要把目录加进 <code>LD_LIBRARY_PATH</code>。要单文件，只放 <code>.a</code>（或者用 <code>-l:libxxx.a</code>），再加上 <code>--static</code>。</li>
+<li><strong>不是发版机制</strong>。它解决的是“我这台构建机、这个平台上的编译产物怎么交给工程”，不解决“给它发个 1.2.0 到中心仓让任何人拉取”。</li>
+</ul>
+<h2 id="怎么选"><a href="#怎么选" class="headerlink" title="怎么选"></a>怎么选</h2>
+<p>库本身带 FFI/native 代码、或者希望下游完全不碰 stdx 链接选项、或者构建系统处理不了传递源码依赖时，用预编译目录 + <code>bin-dependencies</code>。纯仓颉、没有 FFI 的库，下游又是可执行工程，直接用中心仓源码依赖更省事（dynamic 时带上 <code>LD_LIBRARY_PATH</code> 即可）。</p>
+<p>官方在 <a href="https://atomgit.com/Cangjie/UsersForum/issues/3574" target="_blank" rel="noopener">#3574</a>
+ 跟踪“预编译产物按平台自动匹配”。如果这个能力落地，源码依赖也能做到今天用 <code>bin-dependencies</code> 的效果，到时候再迁移。</p>
+<p>以上命令和输出都在 cjc/cjpm 1.2.1、stdx 1.2.1.1、x86_64-unknown-linux-gnu 上实测得到。</p>
+
+      </div>
+
+      <blockquote class="post-copyright">
+        <div class="content">
+          <span class="post-time">
+            Last updated: <time datetime="2026-12-17T16:00:00&#43;08:00" itemprop="dateUpdated">2026-12-17 16:00:00</time>
+          </span><br>
+          本文链接：<a href="/2026/12/17/cangjie-prebuilt-bin-dependencies/" target="_blank" rel="external">https://ystyle.top/2026/12/17/cangjie-prebuilt-bin-dependencies/</a><br><span>博客内容遵循 <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">知识共享 署名 - 非商业性 - 相同方式共享 4.0协议</a></span>
+        </div>
+        <footer>
+          <a href="https://ystyle.top/">
+            <img src="/img/avatar.jpg" alt="YSTYLE">
+            YSTYLE
+          </a>
+        </footer>
+      </blockquote>
+
+      <div class="post-footer">
+        
+        <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BB%93%E9%A2%89/">仓颉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cangjie/">Cangjie</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/cjpm/">cjpm</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/stdx/">stdx</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BE%9D%E8%B5%96%E7%AE%A1%E7%90%86/">依赖管理</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%A2%84%E7%BC%96%E8%AF%91/">预编译</a></li></ul>
+        
+
+        
+        
+        <div class="page-share-wrap">
+          <div class="page-share" id="pageShare">
+  <ul class="reset share-icons">
+    <li>
+      <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcangjie-prebuilt-bin-dependencies%2f&title=%e3%80%8a%e9%a2%84%e7%bc%96%e8%af%91%e4%be%9d%e8%b5%96%ef%bc%9a%e6%8a%8a%20stdx%20%e7%9a%84%20bin-dependencies%20%e7%94%a8%e6%b3%95%e6%90%ac%e8%bf%9b%e6%99%ae%e9%80%9a%e4%bb%93%e9%a2%89%e9%a1%b9%e7%9b%ae%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&pic=https%3a%2f%2fystyle.top%2fimg%2favatar.jpg" data-title="微博">
+        <i class="icon icon-weibo"></i>
+      </a>
+    </li>
+    <li>
+      <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+        <i class="icon icon-weixin"></i>
+      </a>
+    </li>
+    <li>
+      <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcangjie-prebuilt-bin-dependencies%2f&title=%e3%80%8a%e9%a2%84%e7%bc%96%e8%af%91%e4%be%9d%e8%b5%96%ef%bc%9a%e6%8a%8a%20stdx%20%e7%9a%84%20bin-dependencies%20%e7%94%a8%e6%b3%95%e6%90%ac%e8%bf%9b%e6%99%ae%e9%80%9a%e4%bb%93%e9%a2%89%e9%a1%b9%e7%9b%ae%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&source=%e4%b8%ad%e5%bf%83%e4%bb%93%e7%8e%b0%e5%9c%a8%e5%8f%af%e4%bb%a5%e7%9b%b4%e6%8e%a5%e5%86%99%20stdx%20%3d%20%7b%20version%20%3d%20%26quot%3b1.2.0%26quot%3b%2c%20output-type%20%3d%20%e2%80%a6" data-title=" QQ">
+        <i class="icon icon-qq"></i>
+      </a>
+    </li>
+    <li>
+      <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcangjie-prebuilt-bin-dependencies%2f" data-title=" Facebook">
+        <i class="icon icon-facebook"></i>
+      </a>
+    </li>
+    <li>
+      <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=%e3%80%8a%e9%a2%84%e7%bc%96%e8%af%91%e4%be%9d%e8%b5%96%ef%bc%9a%e6%8a%8a%20stdx%20%e7%9a%84%20bin-dependencies%20%e7%94%a8%e6%b3%95%e6%90%ac%e8%bf%9b%e6%99%ae%e9%80%9a%e4%bb%93%e9%a2%89%e9%a1%b9%e7%9b%ae%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcangjie-prebuilt-bin-dependencies%2f&via=https%3a%2f%2fystyle.top%2f" data-title=" Twitter">
+        <i class="icon icon-twitter"></i>
+      </a>
+    </li>
+    <li>
+      
+      <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcangjie-prebuilt-bin-dependencies%2f" data-title=" Google+">
+        <i class="icon icon-google-plus"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+
+          <a href="javascript:;" id="shareFab" class="page-share-fab waves-effect waves-circle">
+            <i class="icon icon-share-alt icon-lg"></i>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+
+    
+    
+    
+    <nav class="post-nav flex-row flex-justify-between">
+      
+      <div class="waves-block waves-effect prev">
+        <a href="/2026/12/17/cjpm-ws-lockstep/" id="post-prev" class="post-nav-link">
+          <div class="tips"><i class="icon icon-angle-left icon-lg icon-pr"></i> 前一篇</div>
+          <h4 class="title">一个工作区一个版本号：cjpm-ws 的 lockstep 版本与批量发布</h4>
+        </a>
+      </div>
+      
+      
+    </nav>
+    
+
+    
+    
+
+<section class="comments" id="comments">
+  <div id="gitalk-container"></div>
+  <link rel="stylesheet" href="/css/gitalk.css">
+  <script src="/js/gitalk.min.js"></script>
+  <script>
+    var id = location.pathname
+    if (location.pathname.length > 50) {
+      id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
+    }
+    const gitalk = new Gitalk({
+      clientID: '1f887c79a8b9b9fbec12',
+      clientSecret: '05033003da5f8a5809b903806420690a665b0ea0',
+      repo: 'ystyle.github.io',
+      owner: 'ystyle',
+      admin: ['ystyle'],
+      id: id,
+      title: document.title.split('|')[0],
+      distractionFreeMode: false
+    })
+    gitalk.render('gitalk-container')
+  </script>
+</section>
+
+
+  </article>
+</div>
+
+    
+<footer class="footer">
+  <div class="bottom">
+    <p>
+      <span>Power by <a href="http://ystyle.top/" target="_blank">东方星痕</a></span>
+      <span>东方星痕 &copy; 2015 - 2026</span>
+      <span><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021106688号-1</a></span>
+      <div style="width:300px;margin:0 auto; padding:20px 0;">
+        <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44010502002055" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;">
+          <img src="/img/record-icon.png" style="float:left;" alt="">
+          <p style="float:left;height:20px;line-height:20px;margin: 0px 0px 0px 5px; color:#939393;">
+            粤公网安备 44010502002055号
+          </p>
+        </a>
+      </div>
+    </p>
+  </div>
+</footer>
+
+  </main>
+
+  
+<div class="mask" id="mask"></div>
+<a href="javascript:;" id="gotop" class="waves-effect waves-circle waves-light"><span class="icon icon-lg icon-chevron-up"></span></a>
+
+  <div class="global-share" id="globalShare">
+  <ul class="reset share-icons">
+    <li>
+      <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcangjie-prebuilt-bin-dependencies%2f&title=%e3%80%8a%e9%a2%84%e7%bc%96%e8%af%91%e4%be%9d%e8%b5%96%ef%bc%9a%e6%8a%8a%20stdx%20%e7%9a%84%20bin-dependencies%20%e7%94%a8%e6%b3%95%e6%90%ac%e8%bf%9b%e6%99%ae%e9%80%9a%e4%bb%93%e9%a2%89%e9%a1%b9%e7%9b%ae%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&pic=https%3a%2f%2fystyle.top%2fimg%2favatar.jpg" data-title="微博">
+        <i class="icon icon-weibo"></i>
+      </a>
+    </li>
+    <li>
+      <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+        <i class="icon icon-weixin"></i>
+      </a>
+    </li>
+    <li>
+      <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcangjie-prebuilt-bin-dependencies%2f&title=%e3%80%8a%e9%a2%84%e7%bc%96%e8%af%91%e4%be%9d%e8%b5%96%ef%bc%9a%e6%8a%8a%20stdx%20%e7%9a%84%20bin-dependencies%20%e7%94%a8%e6%b3%95%e6%90%ac%e8%bf%9b%e6%99%ae%e9%80%9a%e4%bb%93%e9%a2%89%e9%a1%b9%e7%9b%ae%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&source=%e4%b8%ad%e5%bf%83%e4%bb%93%e7%8e%b0%e5%9c%a8%e5%8f%af%e4%bb%a5%e7%9b%b4%e6%8e%a5%e5%86%99%20stdx%20%3d%20%7b%20version%20%3d%20%26quot%3b1.2.0%26quot%3b%2c%20output-type%20%3d%20%e2%80%a6" data-title=" QQ">
+        <i class="icon icon-qq"></i>
+      </a>
+    </li>
+    <li>
+      <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcangjie-prebuilt-bin-dependencies%2f" data-title=" Facebook">
+        <i class="icon icon-facebook"></i>
+      </a>
+    </li>
+    <li>
+      <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=%e3%80%8a%e9%a2%84%e7%bc%96%e8%af%91%e4%be%9d%e8%b5%96%ef%bc%9a%e6%8a%8a%20stdx%20%e7%9a%84%20bin-dependencies%20%e7%94%a8%e6%b3%95%e6%90%ac%e8%bf%9b%e6%99%ae%e9%80%9a%e4%bb%93%e9%a2%89%e9%a1%b9%e7%9b%ae%e3%80%8b%20%e2%80%94%20%e4%b8%9c%e6%96%b9%e6%98%9f%e7%97%95&url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcangjie-prebuilt-bin-dependencies%2f&via=https%3a%2f%2fystyle.top%2f" data-title=" Twitter">
+        <i class="icon icon-twitter"></i>
+      </a>
+    </li>
+    <li>
+      
+      <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https%3a%2f%2fystyle.top%2f2026%2f12%2f17%2fcangjie-prebuilt-bin-dependencies%2f" data-title=" Google+">
+        <i class="icon icon-google-plus"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+<div class="page-modal wx-share" id="wxShare">
+  <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
+  <p>扫一扫，分享到微信</p>
+  
+  <img src="" alt="微信分享二维码" id="wxShareQrcode" data-url="https://ystyle.top/2026/12/17/cangjie-prebuilt-bin-dependencies/">
+</div>
+
+
+  
+<div class="search-panel" id="search-panel">
+  <ul class="search-result" id="search-result"></ul>
+</div>
+<template id="search-tpl">
+<li class="item">
+  <a href="{path}" class="waves-block waves-effect">
+    <div class="title ellipsis" title="{title}">{title}</div>
+    <div class="flex-row flex-middle">
+      <div class="tags ellipsis">
+        {tags}
+      </div>
+      <time class="flex-col time">{date}</time>
+    </div>
+  </a>
+</li>
+</template>
+
+
+  
+  <script src="/js/waves.min.js"></script>
+  <script>
+  var BLOG = { ROOT: '\/', SHARE:  true , REWARD: false };
+  </script>
+  <script src="/js/main.min.js"></script>
+  
+  <script src="/js/search.min.js" defer></script>
+
+  
+  <script src="/js/qrcode.min.js"></script>
+  <script>
+  (function () {
+    var el = document.getElementById('wxShareQrcode');
+    if (!el || typeof qrcode !== 'function') return;
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(el.getAttribute('data-url'));
+      qr.make();
+      el.src = qr.createDataURL(4, 8);
+    } catch (e) {   }
+  })();
+  </script>
+
+  
+  
+<template id="title-change"
+          data-normal="欢迎回来╮(╯▽╰)╭"
+          data-leave="东方星痕的博客"></template>
+<script>
+(function () {
+  var el = document.getElementById('title-change');
+  if (!el) return;
+
+  var LEAVE = el.getAttribute('data-leave');
+  var NORMAL = el.getAttribute('data-normal');
+  var OriginTitile = document.title, titleTime;
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      document.title = LEAVE;
+      clearTimeout(titleTime);
+    } else {
+      document.title = NORMAL;
+      titleTime = setTimeout(function () {
+        document.title = OriginTitile;
+      }, 2000);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

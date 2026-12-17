@@ -10,14 +10,49 @@
 		
 		
 		
-			<lastBuildDate>Thu, 17 Dec 2026 14:40:00 +0800</lastBuildDate>
+			<lastBuildDate>Thu, 17 Dec 2026 16:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>Cangjie</title>
 				<link>https://ystyle.top/tags/Cangjie/</link>
-				<pubDate>Thu, 17 Dec 2026 11:20:00 +0800</pubDate>
+				<pubDate>Thu, 17 Dec 2026 16:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/tags/Cangjie/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>cjpm</title>
+				<link>https://ystyle.top/tags/cjpm/</link>
+				<pubDate>Thu, 17 Dec 2026 16:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/tags/cjpm/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>stdx</title>
+				<link>https://ystyle.top/tags/stdx/</link>
+				<pubDate>Thu, 17 Dec 2026 16:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/tags/stdx/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>仓颉</title>
+				<link>https://ystyle.top/tags/%E4%BB%93%E9%A2%89/</link>
+				<pubDate>Thu, 17 Dec 2026 16:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/tags/%E4%BB%93%E9%A2%89/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>依赖管理</title>
+				<link>https://ystyle.top/tags/%E4%BE%9D%E8%B5%96%E7%AE%A1%E7%90%86/</link>
+				<pubDate>Thu, 17 Dec 2026 16:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/tags/%E4%BE%9D%E8%B5%96%E7%AE%A1%E7%90%86/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>预编译</title>
+				<link>https://ystyle.top/tags/%E9%A2%84%E7%BC%96%E8%AF%91/</link>
+				<pubDate>Thu, 17 Dec 2026 16:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/tags/%E9%A2%84%E7%BC%96%E8%AF%91/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -25,13 +60,6 @@
 				<link>https://ystyle.top/tags/cjpm-ws/</link>
 				<pubDate>Thu, 17 Dec 2026 11:20:00 +0800</pubDate>
 				<guid>https://ystyle.top/tags/cjpm-ws/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>仓颉</title>
-				<link>https://ystyle.top/tags/%E4%BB%93%E9%A2%89/</link>
-				<pubDate>Thu, 17 Dec 2026 11:20:00 +0800</pubDate>
-				<guid>https://ystyle.top/tags/%E4%BB%93%E9%A2%89/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -123,34 +151,6 @@
 				<link>https://ystyle.top/tags/cjxt/</link>
 				<pubDate>Tue, 01 Dec 2026 12:00:00 +0800</pubDate>
 				<guid>https://ystyle.top/tags/cjxt/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>CSS</title>
-				<link>https://ystyle.top/tags/CSS/</link>
-				<pubDate>Tue, 01 Dec 2026 12:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/tags/CSS/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Web</title>
-				<link>https://ystyle.top/tags/Web/</link>
-				<pubDate>Tue, 01 Dec 2026 12:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/tags/Web/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>宏</title>
-				<link>https://ystyle.top/tags/%E5%AE%8F/</link>
-				<pubDate>Tue, 01 Dec 2026 12:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/tags/%E5%AE%8F/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>会话</title>
-				<link>https://ystyle.top/tags/%E4%BC%9A%E8%AF%9D/</link>
-				<pubDate>Mon, 30 Nov 2026 14:00:00 +0800</pubDate>
-				<guid>https://ystyle.top/tags/%E4%BC%9A%E8%AF%9D/</guid>
 				<description></description>
 			</item>
 	</channel>

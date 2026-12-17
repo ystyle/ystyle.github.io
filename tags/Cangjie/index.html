@@ -171,6 +171,31 @@
   <ul class="post-list">
     
     <li class="post-list-item fade in">
+      <article id="post-cangjie-prebuilt-bin-dependencies" class="article-card article-type-post" itemprop="blogPost">
+        <div class="post-meta">
+          <time class="post-time" datetime="2026-12-17T16:00:00&#43;08:00" itemprop="datePublished">2026-12-17</time>
+          
+          <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
+          
+        </div>
+        <h3 class="post-title" itemprop="name">
+          <a class="post-title-link" href="/2026/12/17/cangjie-prebuilt-bin-dependencies/">预编译依赖：把 stdx 的 bin-dependencies 用法搬进普通仓颉项目</a>
+        </h3>
+        <div class="post-content" id="post-content" itemprop="postContent">
+          
+          中心仓现在可以直接写 stdx = { version = &quot;1.2.0&quot;, output-type = &quot;static&quot; } 了。但拿它给库用，会有个麻烦：库链接时用到的 FFI 库不会传给下游，每个用这个库的产品都得自己抄一份链接选项。
+
+          <a href="/2026/12/17/cangjie-prebuilt-bin-dependencies/" class="post-more waves-effect waves-button">Continue reading...</a>
+        </div>
+        <div class="post-footer">
+          
+          <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BB%93%E9%A2%89/">仓颉</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cangjie/">Cangjie</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/cjpm/">cjpm</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/stdx/">stdx</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BE%9D%E8%B5%96%E7%AE%A1%E7%90%86/">依赖管理</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%A2%84%E7%BC%96%E8%AF%91/">预编译</a></li></ul>
+          
+        </div>
+      </article>
+    </li>
+    
+    <li class="post-list-item fade in">
       <article id="post-cjpm-ws-lockstep" class="article-card article-type-post" itemprop="blogPost">
         <div class="post-meta">
           <time class="post-time" datetime="2026-12-17T11:20:00&#43;08:00" itemprop="datePublished">2026-12-17</time>
@@ -414,35 +439,6 @@ Key 设计就是数据模型
         <div class="post-footer">
           
           <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cangjie/">Cangjie</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/atelier/">atelier</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Agent/">Agent</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Harness/">Harness</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%8E%92%E6%9F%A5%E5%AE%9E%E5%BD%95/">排查实录</a></li></ul>
-          
-        </div>
-      </article>
-    </li>
-    
-    <li class="post-list-item fade in">
-      <article id="post-atelier-Agent-Harness" class="article-card article-type-post" itemprop="blogPost">
-        <div class="post-meta">
-          <time class="post-time" datetime="2026-10-26T10:00:00&#43;08:00" itemprop="datePublished">2026-10-26</time>
-          
-          <ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%BD%AF%E4%BB%B6/">软件</a></li></ul>
-          
-        </div>
-        <h3 class="post-title" itemprop="name">
-          <a class="post-title-link" href="/2026/10/26/atelier-agent-harness/">把模型变成 Agent 的那层脚手架：atelier</a>
-        </h3>
-        <div class="post-content" id="post-content" itemprop="postContent">
-          
-          atelier 源码拆解 · 一
-把模型变成 Agent，中间差着一层
-atelier 是一个纯仓颉实现的 Agent Harness——按它自己的说法，
-「把模型变成 Agent 的那层脚手架」。三个成员合计 22947 行（不含测试）、
-1029 个测试用例。
-
-          <a href="/2026/10/26/atelier-agent-harness/" class="post-more waves-effect waves-button">Continue reading...</a>
-        </div>
-        <div class="post-footer">
-          
-          <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cangjie/">Cangjie</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/atelier/">atelier</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Agent/">Agent</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Harness/">Harness</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/LLM/">LLM</a></li></ul>
           
         </div>
       </article>
