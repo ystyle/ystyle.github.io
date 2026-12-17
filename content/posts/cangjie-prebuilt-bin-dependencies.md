@@ -2,7 +2,7 @@
 title: 预编译依赖：把 stdx 的 bin-dependencies 用法搬进普通仓颉项目
 subtitle: 库只交 .cjo 和 .a，下游不抄 FFI 链接选项、不装 C 工具链，还能打出单文件静态产物
 date: 2026-12-17 16:00:00
-lastmod: 2026-12-17 16:00:00
+lastmod: 2026-12-17 16:45:00
 slug: cangjie-prebuilt-bin-dependencies
 categories:
 - 软件
@@ -21,66 +21,9 @@ tags:
 
 ![两条路：源码依赖 stdx vs 预编译目录](/img/prebuilt-bin-deps/01-two-paths.png "link-option 不向下游传，bin-dependencies 的 path-option 会")
 
-## 源码依赖 stdx，库这一侧的问题
+## 五分钟上手
 
-先看直接依赖中心仓源码包的实测结果（cjc/cjpm 1.2.1）：
-
-- 只 import `stdx.encoding.hex`、`base64` 这类纯仓颉包：一行依赖就能编过。
-- 用到 `stdx.crypto.digest`、`stdx.encoding.json.stream`：`output-type = "dynamic"` 能编过，运行前要把 `target/release/stdx` 加进 `LD_LIBRARY_PATH`。
-- 同样的 import 改成 `output-type = "static"`：链接报 `undefined reference to DYN_SHA256_Init / CJ_ReadString / CJ_JSON_FloatPrint`。要在 `[package]` 的 `compile-option` 里补上 `-lcangjie-dynamicLoader-opensslFFI`、`-lstdx.encoding.json.streamFFI` 等一串库才过；想要真正不依赖 `.so`，还得换成 `-l:libxxxFFI.a` 再加 `--static`。
-
-直接用的产品自己补一遍还凑合。麻烦在库：A 的 `cjpm.toml` 里写 `stdx = { version = "1.2.0", output-type = "static" }`，A 再在 `compile-option` 里补了 FFI，产品 F 只写 `a = { path = "../A" }`。F 的链接失败，报 `undefined reference to DYN_SHA1 / MallocDynMsg / CJ_ReadString / CJ_JSON_FloatPrint`，必须把 A 用到的那串 FFI 库在 F 里再抄一遍。A 以后多用了一个 stdx 包，比如从只用 `crypto.digest` 到也用 `net.tls`，所有下游会一起在链接期报错，而报错信息不会指向 A。
-
-官方在 [Cangjie/UsersForum#3573](https://atomgit.com/Cangjie/UsersForum/issues/3573) 的答复确认了这是当前规格：模块内配置的 `link-option` 只作用于该模块；最终程序 F 通过 A 静态链接 stdx 时，要在 F 里声明实际用到的 FFI 库；A 和 F 对 stdx 的 `output-type` 还必须一致，一边 static 一边 dynamic 会报 `no available artifact of module 'stdx' could match all requirements from these modules`。
-
-另外，走源码构建要把标准库扩展的 C 部分全编一遍：要求 clang 15.x、cmake 4 以下、ninja、openssl 等工具。哪怕只 import `stdx.encoding.hex`，每次 build 也会重编那些 C 库，实测十秒上下；Arch 这类滚动发行版默认的 clang 23 还会在 `-Werror` 上直接失败。这些也都在 [#3574](https://atomgit.com/Cangjie/UsersForum/issues/3574) 里开着。
-
-## bin-dependencies 是什么
-
-cjvs 安装 stdx 时会给你一个预编译目录，`CANGJIE_STDX_PATH` 指向它（输出形如 `~/.config/cjvs/stdx/1.2.1.1/.../static/stdx`，中间省略了平台目录）：
-
-```bash
-eval "$(cjvs env zsh)"
-eval "$(cjvs stdx-env zsh)"
-echo "$CANGJIE_STDX_PATH"
-```
-
-目录里是每个包一份 `stdx.*.cjo` 和 `libstdx.*.a`。在工程 `cjpm.toml` 的 `[target.x86_64-unknown-linux-gnu.bin-dependencies]` 段里列上这个目录：
-
-```toml
-path-option = ["${CANGJIE_STDX_PATH}"]
-```
-
-和 `[dependencies]` 的区别是，cjpm 不会去编译这个目录，只把里面的 `.cjo` 当成已经编好的模块来解析 `import`，链接时把 `-L <目录>` 和对应包的 `-l<包名>` 加到命令里。所以它不要求消费者有 clang/cmake，也不用担心源码 stdx 的 `output-type` 冲突。
-
-还有一个实测确认的区别：**`link-option` 不向下游传，`bin-dependencies` 的 `path-option` 会**。库的 `cjpm.toml` 里声明 `path-option = ["${CANGJIE_STDX_PATH}"]`，另一个可执行工程只写 `greet = { path = "../greet" }`，它的链接命令里自动出现 `-L …/static/stdx` 和 `-lstdx.*`，消费者完全没写 stdx 配置。所以用预编译 stdx 发布库时，下游只写库名就能链上；要单文件，再在消费者的 `compile-option` 里加 `--static`。
-
-## 一个现成的例子：kaf-cj-higo
-
-`kaf-cj-higo` 是鸿蒙版 TXT → EPUB 工具，基于 cjpm-higo 构建。它没有用 `[dependencies]` 引用自己的核心库：
-
-- `entry/cjpm.toml` 的 `[dependencies]` 是空的；
-- `target.aarch64-linux-ohos.bin-dependencies` 段的 `path-option` 里列预编译目录，实际只用得上 `kaf_core` 一个：
-
-```toml
-path-option = [
-  "${AARCH64_LIBS}",
-  "${AARCH64_MACRO_LIBS}",
-  "${AARCH64_KIT_LIBS}",
-  "deps/aarch64-linux-ohos/kaf_core",
-]
-```
-
-- 目录里是编译产物：`kaf_core/kaf_core.cjo`、`kaf_core/libkaf_core.a`，以及 dynamic 库对应的 `kaf_core/libkaf_core.so`；
-- 源码里只写 `import kaf_core.*`，不用在 `[dependencies]` 里声明 `kaf_core`。
-
-仓库里原来的配置还列了 `epub`、`sonyflake`、`zip@ystyle`、`embed`、`mustache` 五个目录。我把 `entry/cjpm.toml` 的副本裁到只剩 `kaf_core` 后重新构建，入口的编译和链接都过了：`kaf_core` 是 dynamic 库，`libkaf_core.so` 里已经带着它依赖的 `epub` 等模块的符号，入口只需要链接 `libkaf_core.so`。那五个目录在当前 entry 的构建里用不上，保留它们不影响结果，只是多列了。
-
-起因是 hvigor 的 `CangjieHapDependency` 扫描 path/git 依赖的传递依赖时，遇到中心仓包会报 `00308018`。把所有依赖换成预编译目录后，这个扫描环节就绕过去了。这部分是鸿蒙工程自己的事，但 `cjpm.toml` 的写法不依赖鸿蒙。
-
-## 搬到普通项目
-
-拿一个普通 x86_64 工程做同样的配置。库 `greet` 有一个根包 `greet` 和一个子包 `greet.fmt`，并且用了 `stdx.crypto.digest.SHA256`，也就是说链接期确实会碰到 stdx：
+拿一个普通 x86_64 工程做配置。库 `greet` 有一个根包 `greet` 和一个子包 `greet.fmt`，并且用了 `stdx.crypto.digest.SHA256`，也就是说链接期确实会碰到 stdx：
 
 ```cangjie
 // greet/src/greet.cj
@@ -101,7 +44,23 @@ public func greet(name: String): String {
 }
 ```
 
-库的 `cjpm.toml` 里 `output-type = "static"`，并按上面写 `path-option = ["${CANGJIE_STDX_PATH}"]`。编译后看产物目录：
+**1. 拿到预编译的 stdx 目录。** cjvs 安装 stdx 时会给你一个预编译目录，`CANGJIE_STDX_PATH` 指向它（输出形如 `~/.config/cjvs/stdx/1.2.1.1/.../static/stdx`，中间省略了平台目录）：
+
+```bash
+eval "$(cjvs env zsh)"
+eval "$(cjvs stdx-env zsh)"
+echo "$CANGJIE_STDX_PATH"
+```
+
+目录里是每个包一份 `stdx.*.cjo` 和 `libstdx.*.a`。
+
+**2. 库侧配置。** 库的 `cjpm.toml` 里 `output-type = "static"`，并在 `[target.x86_64-unknown-linux-gnu.bin-dependencies]` 段写：
+
+```toml
+path-option = ["${CANGJIE_STDX_PATH}"]
+```
+
+编译后看产物目录：
 
 ```text
 greet/target/release/greet/
@@ -111,7 +70,7 @@ greet/target/release/greet/
   libgreet.fmt.a
 ```
 
-把 `.cjo` 和 `.a` 拷到一个给消费者用的目录（多平台时在目录名里带上 triple，这里先简化为 `prebuilt/greet`）：
+**3. 把产物交给下游。** 把 `.cjo` 和 `.a` 拷到一个给消费者用的目录（多平台时在目录名里带上 triple，这里先简化为 `prebuilt/greet`）：
 
 ```bash
 # 在 greet 目录里 cjpm build 之后，
@@ -122,7 +81,9 @@ cp greet/target/release/greet/*.cjo \
    prebuilt/greet/
 ```
 
-`incremental-cache.json` 之类的构建缓存不用带。消费者工程 `app` 的配置：
+`incremental-cache.json` 之类的构建缓存不用带。
+
+**4. 下游的 `cjpm.toml`。** 消费者工程 `app` 的配置：
 
 ```toml
 [package]
@@ -181,9 +142,38 @@ hello [cangjie]
 --static --output-type=exe -o=main
 ```
 
-没有 `-l...FFI`。原因在预编译的 stdx 归档里：`nm libstdx.crypto.digest.a` 能看到 `opensslSymbols.c.o` 已经带着 `DYN_SHA256_Init` 这些符号。这也是为什么这条路不需要下游补 FFI 链接选项。
+## 为什么这样能行
 
-## 缺一个目录会怎样
+和 `[dependencies]` 的区别是，cjpm 不会去编译预编译目录，只把里面的 `.cjo` 当成已经编好的模块来解析 `import`，链接时把 `-L <目录>` 和对应包的 `-l<包名>` 加到命令里。所以它不要求消费者有 clang/cmake，也不用担心源码 stdx 的 `output-type` 冲突。
+
+还有一个实测确认的区别：**`link-option` 不向下游传，`bin-dependencies` 的 `path-option` 会**。库的 `cjpm.toml` 里声明 `path-option = ["${CANGJIE_STDX_PATH}"]`，另一个可执行工程只写 `greet = { path = "../greet" }`，它的链接命令里自动出现 `-L …/static/stdx` 和 `-lstdx.*`，消费者完全没写 stdx 配置。所以用预编译 stdx 发布库时，下游只写库名就能链上；要单文件，再在消费者的 `compile-option` 里加 `--static`。
+
+链接命令里没有 `-l...FFI`。原因在预编译的 stdx 归档里：`nm libstdx.crypto.digest.a` 能看到 `opensslSymbols.c.o` 已经带着 `DYN_SHA256_Init` 这些符号。这也是为什么这条路不需要下游补 FFI 链接选项。
+
+## 一个现成的例子：kaf-cj-higo
+
+`kaf-cj-higo` 是鸿蒙版 TXT → EPUB 工具，基于 cjpm-higo 构建。它没有用 `[dependencies]` 引用自己的核心库：
+
+- `entry/cjpm.toml` 的 `[dependencies]` 是空的；
+- `target.aarch64-linux-ohos.bin-dependencies` 段的 `path-option` 里列预编译目录，实际只用得上 `kaf_core` 一个：
+
+```toml
+path-option = [
+  "${AARCH64_LIBS}",
+  "${AARCH64_MACRO_LIBS}",
+  "${AARCH64_KIT_LIBS}",
+  "deps/aarch64-linux-ohos/kaf_core",
+]
+```
+
+- 目录里是编译产物：`kaf_core/kaf_core.cjo`、`kaf_core/libkaf_core.a`，以及 dynamic 库对应的 `kaf_core/libkaf_core.so`；
+- 源码里只写 `import kaf_core.*`，不用在 `[dependencies]` 里声明 `kaf_core`。
+
+仓库里原来的配置还列了 `epub`、`sonyflake`、`zip@ystyle`、`embed`、`mustache` 五个目录。我把 `entry/cjpm.toml` 的副本裁到只剩 `kaf_core` 后重新构建，入口的编译和链接都过了：`kaf_core` 是 dynamic 库，`libkaf_core.so` 里已经带着它依赖的 `epub` 等模块的符号，入口只需要链接 `libkaf_core.so`。那五个目录在当前 entry 的构建里用不上，保留它们不影响结果，只是多列了。
+
+起因是 hvigor 的 `CangjieHapDependency` 扫描 path/git 依赖的传递依赖时，遇到中心仓包会报 `00308018`。把所有依赖换成预编译目录后，这个扫描环节就绕过去了。这部分是鸿蒙工程自己的事，但 `cjpm.toml` 的写法不依赖鸿蒙。
+
+## 容易踩的坑：缺一个目录会怎样
 
 `greet` 的源码没有直接 import stdx，但 `libgreet.a` 里引用了 `stdx.crypto.digest` 和 `stdx.encoding.hex`。如果消费者的 `path-option` 只写 `prebuilt/greet`、把 `${CANGJIE_STDX_PATH}` 删掉，链接直接报 `undefined reference to ...SHA256.ti`，后面跟着一串 `stdx.crypto.digest` 的符号。
 
@@ -197,6 +187,20 @@ hello [cangjie]
 | 只拿预编译目录 | 空的 `[dependencies]`，`path-option` 列出需要的目录；静态库要列全传递依赖，dynamic 库看它自己的 `.so` 是否已含依赖 | 交付预编译产物、构建系统处理不了传递依赖，如 kaf-cj-higo |
 
 还有一种折中：把预编译产物包成一个只含空 `src` 和 `bin-dependencies` 的壳模块，消费者写一条 `path`/`git` 依赖就行。社区里有人给 stdx 做过这种包（单 commit），我在本机验证过 `path` 依赖的消费方式能构建运行。不过中心仓上的 `stdx` 模块名已经被官方占用，加 `organization` 又会让 import 变成 `org::stdx.*`，所以第三方的壳包只能走私有或本地分发。自己的库没有这个撞名问题，但中心仓怎么处理带预编译制品的壳模块，我没有发过，这里不下结论。
+
+## 为什么不直接用源码依赖
+
+直接依赖中心仓源码包的实测结果（cjc/cjpm 1.2.1）：
+
+- 只 import `stdx.encoding.hex`、`base64` 这类纯仓颉包：一行依赖就能编过。
+- 用到 `stdx.crypto.digest`、`stdx.encoding.json.stream`：`output-type = "dynamic"` 能编过，运行前要把 `target/release/stdx` 加进 `LD_LIBRARY_PATH`。
+- 同样的 import 改成 `output-type = "static"`：链接报 `undefined reference to DYN_SHA256_Init / CJ_ReadString / CJ_JSON_FloatPrint`。要在 `[package]` 的 `compile-option` 里补上 `-lcangjie-dynamicLoader-opensslFFI`、`-lstdx.encoding.json.streamFFI` 等一串库才过；想要真正不依赖 `.so`，还得换成 `-l:libxxxFFI.a` 再加 `--static`。
+
+直接用的产品自己补一遍还凑合。麻烦在库：A 的 `cjpm.toml` 里写 `stdx = { version = "1.2.0", output-type = "static" }`，A 再在 `compile-option` 里补了 FFI，产品 F 只写 `a = { path = "../A" }`。F 的链接失败，报 `undefined reference to DYN_SHA1 / MallocDynMsg / CJ_ReadString / CJ_JSON_FloatPrint`，必须把 A 用到的那串 FFI 库在 F 里再抄一遍。A 以后多用了一个 stdx 包，比如从只用 `crypto.digest` 到也用 `net.tls`，所有下游会一起在链接期报错，而报错信息不会指向 A。
+
+官方在 [Cangjie/UsersForum#3573](https://atomgit.com/Cangjie/UsersForum/issues/3573) 的答复确认了这是当前规格：模块内配置的 `link-option` 只作用于该模块；最终程序 F 通过 A 静态链接 stdx 时，要在 F 里声明实际用到的 FFI 库；A 和 F 对 stdx 的 `output-type` 还必须一致，一边 static 一边 dynamic 会报 `no available artifact of module 'stdx' could match all requirements from these modules`。
+
+另外，走源码构建要把标准库扩展的 C 部分全编一遍：要求 clang 15.x、cmake 4 以下、ninja、openssl 等工具。哪怕只 import `stdx.encoding.hex`，每次 build 也会重编那些 C 库，实测十秒上下；Arch 这类滚动发行版默认的 clang 23 还会在 `-Werror` 上直接失败。这些也都在 [#3574](https://atomgit.com/Cangjie/UsersForum/issues/3574) 里开着。
 
 ## 代价和边界
 
