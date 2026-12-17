@@ -222,8 +222,17 @@
   
   <li class="post-toc-item post-toc-level-2">
   
+  <a class="post-toc-link" href="#%e7%ac%ac%e4%b8%89%e6%ac%a1%e5%ae%9e%e6%b5%8b%e6%ad%a3%e5%bc%8f%e7%8e%af%e5%a2%83%e7%9a%84%e9%95%bf%e5%af%b9%e8%af%9d">
+    <span class="post-toc-number">5.</span> <span class="post-toc-text">第三次实测：正式环境的长对话</span>
+  </a>
+  
+</li>
+
+  
+  <li class="post-toc-item post-toc-level-2">
+  
   <a class="post-toc-link" href="#%e8%bf%99%e6%ac%a1%e5%ae%9e%e6%b5%8b%e7%95%99%e4%b8%8b%e7%9a%84%e5%87%a0%e6%9d%a1%e7%bb%8f%e9%aa%8c">
-    <span class="post-toc-number">5.</span> <span class="post-toc-text">这次实测留下的几条经验</span>
+    <span class="post-toc-number">6.</span> <span class="post-toc-text">这次实测留下的几条经验</span>
   </a>
   
 </li>
@@ -377,22 +386,55 @@
 </ul>
 <p>有个小瑕疵：「未完成」里还写着「等对方触发上下文压缩 / 发 <code>/compact</code> 后」——可这次压缩已经发生了。内容没丢，只是时态没跟上，不影响后面的核对。</p>
 <p>还有一点：摘要里确实出现了几个「我」，例如「我只用一两句作答」「我发出九条答案的对照表」。这些都是事实陈述，不是「我觉得 / 我会」那种替自己表态。判断标准应该是<strong>有没有在摘要里替自己表态</strong>，而不是简单统计「我」字出现几次。</p>
+<h2 id="第三次实测正式环境的长对话"><a href="#第三次实测正式环境的长对话" class="headerlink" title="第三次实测：正式环境的长对话"></a>第三次实测：正式环境的长对话</h2>
+<p>前两次都在测试环境里做：第一次压缩区域里几乎只有心跳，第二次是刻意造出来的九道题。正式环境里真正跑过一段时间之后，又碰上一次 <code>73 条 → 2 条</code> 的压缩——这次压缩的是 QQ 线程里一段真实的长对话，摘要正文 2182 字。</p>
+<p>结果如下：</p>
+<ul>
+<li>
+<p>七节全部齐全，顺序不变；</p>
+</li>
+<li>
+<p>「对方说过的话」逐字保留了对方 12-16 15:40 的那句原话：</p>
+<blockquote>
+<p>「不用这个改完了（好像还没更新？不太记得了。不过今天还会有功能一起更新的）」</p>
+</blockquote>
+</li>
+<li>
+<p>当时正在跟踪的几件事都还在：A2A 通道仍是 401、每小时摘要失败、夜间 wiki 蒸馏失败，以及「更新后自动测 A2A」这个承诺；</p>
+</li>
+<li>
+<p>「偏好与边界」写的是「无（本段里主人只有……属信息不是偏好）」。也就是说，它没有把用户说的<strong>信息</strong>当成<strong>偏好</strong>，也没有再把心跳规则混进来；</p>
+</li>
+<li>
+<p>没有「我觉得 / 我懂 / 我想」式表态。摘要里确实有一句「我会自动测一遍 A2A」，但那是在引用对方原话里的承诺，不是摘要自己表态；</p>
+</li>
+<li>
+<p>没有「本次摘要 / 这次压缩」这类元说明；正文里的「摘要」是在说摘要失败这件事，属于事实内容。</p>
+</li>
+</ul>
+<p>这次也暴露了两个小问题：</p>
+<ul>
+<li>「偏好与边界」里用了「本段里……」这种轻微元指代，虽然比「本次摘要」轻，但以后可以改成直接陈述；</li>
+<li>摘要生成于 11:38，当时文中的问题还没有修复，所以「未完成」里的状态在后来看已经过时——这是时效问题，不是摘要质量问题。</li>
+</ul>
+<p>之后再发 <code>/compact</code> 时，回复是「nothing to compact（retain budget covers all）」：上次压缩后只剩两条记录，没有可压缩的内容。这是正常现象，不是失败。</p>
 <h2 id="这次实测留下的几条经验"><a href="#这次实测留下的几条经验" class="headerlink" title="这次实测留下的几条经验"></a>这次实测留下的几条经验</h2>
 <ol>
 <li><strong>摘要模板是在规定「下一轮依据什么继续」。</strong> 所以读者是谁、哪些内容该留、哪些语气不该继承，都要写进模板。</li>
 <li><strong>「消息角色」不等于「来源」。</strong> 系统注入的心跳、面板摘要、工具结果也可能是 <code>user</code> 消息；摘要模板必须明确把它们排除在「对方的话」之外。</li>
 <li><strong>「不写第一人称表态」和「不能出现我」是两回事。</strong> 事实性的「我答完了」可以保留；「我觉得」「我会」才是要禁的。</li>
 <li><strong>验收压缩，最好用有真实用户内容的对话。</strong> 如果压缩区域全是心跳和日志，测到的是巡检摘要，测不到原话引用和关系连续性。</li>
-<li><strong>一次通过不等于长期稳定。</strong> 这次只验证了结构、事实留存和几条明显边界；模板是否会让人设慢慢变平，还要看长期真实对话里的表现。</li>
+<li><strong>一次通过不等于长期稳定。</strong> 三次验证覆盖了结构、事实留存和几条明显边界；模板是否会让人设慢慢变平，还要看长期真实对话里的表现。</li>
+<li><strong>真实长对话也能工作，但元说明约束还可以更严。</strong> 正式环境 <code>73 条 → 2 条</code> 的结果里，七节、原话和故障状态都在；唯一的小瑕疵是「偏好与边界」里用了「本段里……」这种轻微元指代。</li>
 </ol>
-<p>上下文压缩做的是取舍：删掉大部分原文，换一份能继续对话的记录。模板决定了这份记录是「交接给另一个工程师的工单」，还是「自己接着往下聊的笔记」。这次实测说明，至少后者是可以做到的。</p>
+<p>上下文压缩做的是取舍：删掉大部分原文，换一份能继续对话的记录。模板决定了这份记录是「交接给另一个工程师的工单」，还是「自己接着往下聊的笔记」。三次实测说明，至少后者是可以做到的。</p>
 
       </div>
 
       <blockquote class="post-copyright">
         <div class="content">
           <span class="post-time">
-            Last updated: <time datetime="2026-12-17T10:00:00&#43;08:00" itemprop="dateUpdated">2026-12-17 10:00:00</time>
+            Last updated: <time datetime="2026-12-17T14:40:00&#43;08:00" itemprop="dateUpdated">2026-12-17 14:40:00</time>
           </span><br>
           本文链接：<a href="/2026/12/17/agent-compaction-summary-template/" target="_blank" rel="external">https://ystyle.top/2026/12/17/agent-compaction-summary-template/</a><br><span>博客内容遵循 <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">知识共享 署名 - 非商业性 - 相同方式共享 4.0协议</a></span>
         </div>
