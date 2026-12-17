@@ -5,6 +5,9 @@
     <loc>https://ystyle.top/tags/Agent/</loc>
     <lastmod>2026-12-17T10:00:00+08:00</lastmod>
   </url><url>
+    <loc>https://ystyle.top/tags/LLM/</loc>
+    <lastmod>2026-12-17T10:00:00+08:00</lastmod>
+  </url><url>
     <loc>https://ystyle.top/tags/%E4%BB%93%E9%A2%89/</loc>
     <lastmod>2026-12-17T10:00:00+08:00</lastmod>
   </url><url>
@@ -224,9 +227,6 @@
     <loc>https://ystyle.top/tags/%E6%8E%92%E6%9F%A5%E5%AE%9E%E5%BD%95/</loc>
     <lastmod>2026-10-26T11:00:00+08:00</lastmod>
   </url><url>
-    <loc>https://ystyle.top/tags/LLM/</loc>
-    <lastmod>2026-10-26T10:00:00+08:00</lastmod>
-  </url><url>
     <loc>https://ystyle.top/2026/10/26/atelier-agent-harness/</loc>
     <lastmod>2026-10-26T10:00:00+08:00</lastmod>
   </url><url>
@@ -236,7 +236,7 @@
     <loc>https://ystyle.top/2026/10/22/holt-cj-graph-db/</loc>
     <lastmod>2026-10-22T15:30:00+08:00</lastmod>
   </url><url>
-    <loc>https://ystyle.top/tags/Redis/</loc>
+    <loc>https://ystyle.top/tags/redis/</loc>
     <lastmod>2026-10-22T10:00:00+08:00</lastmod>
   </url><url>
     <loc>https://ystyle.top/tags/sunku/</loc>

@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Mon, 26 Oct 2026 10:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Thu, 17 Dec 2026 10:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://ystyle.top/tags/LLM/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>上下文压缩之后，它还剩下多少记忆？</title>
+				<link>https://ystyle.top/2026/12/17/agent-compaction-summary-template/</link>
+				<pubDate>Thu, 17 Dec 2026 10:00:00 +0800</pubDate>
+				<guid>https://ystyle.top/2026/12/17/agent-compaction-summary-template/</guid>
+				<description>&lt;p&gt;starline（星痕的炼金工房）是我的常驻个人 Agent，也接在 QQ 上聊天。它跑久了，上下文总会满：压缩不是把旧消息删掉，而是把它们换成一份摘要——之后每一轮，模型都从这份摘要接着往下想。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>把模型变成 Agent 的那层脚手架：atelier</title>
 				<link>https://ystyle.top/2026/10/26/atelier-agent-harness/</link>
